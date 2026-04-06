@@ -10,7 +10,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { calculateATSScore } from '@/lib/ats-scoring';
 import { Sparkles } from 'lucide-react';
 
-// Import All 9 Precision Templates
+// Import All 12 Precision Templates
+import { SophieTemplate } from '@/features/templates/layouts/SophieTemplate';
+import { KaidaTemplate } from '@/features/templates/layouts/KaidaTemplate';
+import { RobertTemplate } from '@/features/templates/layouts/RobertTemplate';
 import { OliviaTemplate } from '@/features/templates/layouts/OliviaTemplate';
 import { SebastianTemplate } from '@/features/templates/layouts/SebastianTemplate';
 import { MarianaTemplate } from '@/features/templates/layouts/MarianaTemplate';
@@ -27,6 +30,9 @@ const ResumePreview = () => {
 
     const renderTemplate = () => {
         switch (data.templateId) {
+            case 'sophie': return <SophieTemplate data={data} />;
+            case 'kaida': return <KaidaTemplate data={data} />;
+            case 'robert': return <RobertTemplate data={data} />;
             case 'olivia': return <OliviaTemplate data={data} />;
             case 'sebastian': return <SebastianTemplate data={data} />;
             case 'mariana': return <MarianaTemplate data={data} />;
@@ -36,15 +42,15 @@ const ResumePreview = () => {
             case 'daniel': return <DanielTemplate data={data} />;
             case 'john': return <JohnTemplate data={data} />;
             case 'legacy': return <LegacyTemplate data={data} />;
-            default: return <OliviaTemplate data={data} />;
+            default: return <SophieTemplate data={data} />;
         }
     };
     
     return (
         <div className="flex flex-col gap-8 w-full max-w-[850px]">
-            {/* ATS Score Badge */}
-            <div className="flex items-center justify-between glass p-6 rounded-[2rem] border-blue-50 shadow-sm relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            {/* 🛡️ ATS Score Badge - Clay-Glass Hybrid Morphism */}
+            <div className="flex items-center justify-between p-6 rounded-[2.5rem] border border-slate-900/10 bg-white/40 backdrop-blur-2xl shadow-[8px_8px_20px_rgba(180,160,140,0.1),-8px_-8px_20px_rgba(255,255,255,0.8),inset_0_-4px_10px_rgba(37,99,235,0.05),inset_0_4px_10px_rgba(255,255,255,0.4)] relative overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 <div className="flex flex-col gap-1 relative z-10">
                     <span className="text-[9px] font-black uppercase tracking-[0.2em] text-blue-500 flex items-center gap-1.5">
                        <Sparkles className="w-3 h-3" />
@@ -57,17 +63,17 @@ const ResumePreview = () => {
                 </div>
             </div>
 
-            {/* 📄 A4 Paging Engine Wrapper */}
-            <div className="w-full relative shadow-2xl rounded-sm overflow-hidden" 
+            {/* 📄 A4 Paging Engine Wrapper - Architectural Curvature */}
+            <div className="w-full relative shadow-2xl rounded-[2.5rem] overflow-hidden border border-slate-900/[0.03] isolation-isolate z-0" 
                  style={{ 
                     backgroundImage: 'linear-gradient(to bottom, transparent 1122px, #F7F3EE 1122px, #F7F3EE 1130px, transparent 1130px)',
                     backgroundSize: '100% 1130px'
                  }}>
                 
                 {/* Fixed A4 Page 1 Shadow Overlay (Subtle) */}
-                <div className="absolute top-0 left-0 w-full h-[1122px] pointer-events-none ring-1 ring-slate-200/50 z-20" />
+                <div className="absolute inset-0 pointer-events-none ring-1 ring-slate-200/40 z-20 rounded-[2.5rem] overflow-hidden" />
 
-                <div className="w-full min-h-[1123px] transform-gpu z-10 relative bg-white">
+                <div className="w-full min-h-[1123px] z-10 relative bg-white rounded-[2.5rem] overflow-hidden">
                     {renderTemplate()}
                 </div>
 
@@ -87,7 +93,7 @@ export default function BuilderPage() {
     switch (step) {
       case 'template':
         return (
-          <div className="flex flex-col gap-10 pb-32">
+          <div className="flex flex-col gap-10 h-full">
             <header className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
                  <div className="w-10 h-1 font-black bg-blue-600 rounded-full" />
@@ -101,7 +107,7 @@ export default function BuilderPage() {
         );
       case 'sections':
         return (
-          <div className="flex flex-col gap-10 pb-32">
+          <div className="flex flex-col gap-10 h-full">
             <header className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
                  <div className="w-10 h-1 font-black bg-indigo-600 rounded-full" />
@@ -110,16 +116,23 @@ export default function BuilderPage() {
               <h1 className="text-6xl font-black tracking-tighter uppercase leading-[0.9]">Define<br />Flow.</h1>
               <p className="text-slate-400 font-bold text-lg max-w-sm tracking-tight leading-snug">Personalize your journey by selecting the sections that highlight your strengths.</p>
             </header>
-            <SectionSelection onContinue={() => setStep('form')} />
+            <SectionSelection onContinueAction={() => setStep('form')} />
           </div>
         );
       case 'form':
-        return <SectionWizard />;
+        return (
+          <div className="h-full flex flex-col">
+            <SectionWizard />
+          </div>
+        );
     }
   };
 
   return (
-    <WorkspaceLayout preview={<ResumePreview />}>
+    <WorkspaceLayout 
+      preview={<ResumePreview />} 
+      hideSidebarScroll={true}
+    >
       <AnimatePresence mode="wait">
         <motion.div
            key={step}
@@ -127,7 +140,7 @@ export default function BuilderPage() {
            animate={{ opacity: 1, x: 0 }}
            exit={{ opacity: 0, x: 10 }}
            transition={{ duration: 0.5, ease: "circOut" }}
-           className="w-full"
+           className="w-full h-full flex flex-col"
         >
           {renderStep()}
         </motion.div>

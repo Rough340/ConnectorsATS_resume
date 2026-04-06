@@ -22,6 +22,23 @@ export interface Education {
   gpa?: string;
 }
 
+export interface Project {
+  id: string;
+  name: string;
+  description: string;
+  link?: string;
+}
+
+export interface Internship {
+  id: string;
+  role: string;
+  company: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+}
+
 export interface Reference {
   id: string;
   name: string;
@@ -50,11 +67,20 @@ export interface ResumeData {
   optimizedSummary?: string;
   experience: Experience[];
   education: Education[];
+  projects: Project[];
+  internships: Internship[];
   skills: Skill[];
   references: Reference[];
   achievements: string[];
-  hobbies: string[];
   certifications: string[];
+  leadership: string[];
+  publications: string[];
+  volunteering: string[];
+  techProficiency: string[];
+  languages: string[];
+  interests: string[];
+  portfolio: { name: string; url: string }[];
+  affiliations: string[];
   templateId: string;
   selectedSections: string[];
 }
@@ -63,40 +89,99 @@ interface ResumeContextType {
   data: ResumeData;
   updateData: (newData: Partial<ResumeData>) => void;
   updatePersonalInfo: (info: Partial<ResumeData['personalInfo']>) => void;
+  // Standard array operations for key sections
   addExperience: (exp: Experience) => void;
   updateExperience: (id: string, exp: Partial<Experience>) => void;
   removeExperience: (id: string) => void;
   addEducation: (edu: Education) => void;
   updateEducation: (id: string, edu: Partial<Education>) => void;
   removeEducation: (id: string) => void;
-  addReference: (ref: Reference) => void;
-  updateReference: (id: string, ref: Partial<Reference>) => void;
-  removeReference: (id: string) => void;
   addSkill: (skill: Skill) => void;
   updateSkill: (name: string, level: number) => void;
   removeSkill: (name: string) => void;
+  addReference: (ref: Reference) => void;
+  updateReference: (id: string, ref: Partial<Reference>) => void;
+  removeReference: (id: string) => void;
 }
 
 const defaultData: ResumeData = {
   personalInfo: {
-    fullName: '',
-    email: '',
-    phone: '',
-    location: '',
-    linkedin: '',
+    fullName: 'OLIVIA WILSON',
+    email: 'hello@email.com',
+    phone: '+123-456-7890',
+    location: 'City, Country',
+    linkedin: 'linkedin.com/in/user',
     photoUrl: '',
-    jobTitle: '',
+    jobTitle: 'MARKETING MANAGER',
   },
-  summary: '',
-  experience: [],
-  education: [],
-  skills: [],
-  references: [],
-  achobbies: [],
-  certifications: [],
+  summary: 'Experienced and results-driven professional with a proven track record of delivering high-quality solutions and leading impactful initiatives in cross-functional environments.',
+  experience: [
+    {
+      id: '1',
+      jobTitle: 'Senior Marketing Lead',
+      company: 'Growth Digital',
+      location: 'New York, NY',
+      startDate: 'Jan 2021',
+      endDate: 'Present',
+      description: 'Led strategic marketing campaigns that increased user acquisition by 45%.\nManaged a cross-functional team of 12 designers and copywriters.\nDirected $2M+ annual performance marketing budget.',
+    }
+  ],
+  education: [
+    {
+      id: '1',
+      degree: 'M.S. in Strategic Marketing',
+      school: 'Stanford University',
+      location: 'Stanford, CA',
+      graduationDate: 'May 2020',
+    }
+  ],
+  projects: [
+    {
+      id: '1',
+      name: 'Global Rebranding Initiative',
+      description: 'Spearheaded full visual identity overhaul across 4 continents.\nAchieved 30% increase in brand recognition metrics.',
+    }
+  ],
+  internships: [
+    {
+      id: '1',
+      role: 'Junior Analyst',
+      company: 'Innovation Labs',
+      location: 'San Francisco, CA',
+      startDate: 'Jun 2018',
+      endDate: 'Aug 2018',
+      description: 'Assisted in market research and data analysis for early-stage fintech projects.',
+    }
+  ],
+  skills: [
+    { name: 'Strategic Planning', level: 5 },
+    { name: 'Data Analytics', level: 4 },
+    { name: 'Team Leadership', level: 5 },
+    { name: 'Digital Transformation', level: 4 }
+  ],
+  references: [
+    {
+      id: '1',
+      name: 'James Rodriguez',
+      position: 'VP of Marketing',
+      company: 'Universal Tech',
+      phone: '555-0199',
+      email: 'j.rodriguez@tech.com',
+    }
+  ],
+  achievements: ['Won the 2023 Digital Excellence Award', 'Keynote speaker at Global Marketing Summit'],
+  certifications: ['Google Ads Professional', 'HubSpot Inbound Certification'],
+  leadership: ['Chair of the Marketing Ethics Committee', 'Mentor at Women in Tech Network'],
+  publications: ['The Future of Programmatic Advertising (2022)'],
+  volunteering: ['Volunteer at United Way', 'Pro-bono marketing for local NGOs'],
+  techProficiency: ['Salesforce', 'SQL', 'Adobe Creative Suite', 'Google Analytics'],
+  languages: ['English (Native)', 'Spanish (Professional)', 'French (Conversational)'],
+  interests: ['Marathon Running', 'Architecture Photography', 'Sustainable Farming'],
+  portfolio: [{ name: 'Personal Website', url: 'wilsonmarketing.com' }],
+  affiliations: ['American Marketing Association', 'Digital Leaders Club'],
   templateId: 'olivia',
-  selectedSections: ['contact', 'summary', 'experience', 'education', 'skills'],
-} as any;
+  selectedSections: ['contact', 'summary', 'skills', 'experience', 'education'],
+};
 
 const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
 

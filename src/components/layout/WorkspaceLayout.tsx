@@ -7,9 +7,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface WorkspaceLayoutProps {
   children: ReactNode;
   preview: ReactNode;
+  hideSidebarScroll?: boolean;
 }
 
-export const WorkspaceLayout = ({ children, preview }: WorkspaceLayoutProps) => {
+export const WorkspaceLayout = ({ children, preview, hideSidebarScroll }: WorkspaceLayoutProps) => {
   return (
     <div className="min-h-screen bg-[#F7F3EE] text-slate-900 selection:bg-orange-50">
       <Navbar />
@@ -18,14 +19,16 @@ export const WorkspaceLayout = ({ children, preview }: WorkspaceLayoutProps) => 
         <div className="w-full h-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 items-start overflow-hidden">
           
           {/* Left Panel: Input Tray (Glassmorphic) */}
-          <div className="h-full overflow-y-auto pr-6 custom-scrollbar flex flex-col gap-8 pb-32">
+          <div className={`h-full pr-6 custom-scrollbar flex flex-col gap-8 ${
+            hideSidebarScroll ? 'overflow-hidden' : 'overflow-y-auto pb-32'
+          }`}>
             <AnimatePresence mode="wait">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full"
+                className="w-full h-full"
               >
                 {children}
               </motion.div>
@@ -41,7 +44,7 @@ export const WorkspaceLayout = ({ children, preview }: WorkspaceLayoutProps) => 
                initial={{ opacity: 0, scale: 0.98, rotateX: 2 }}
                animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                transition={{ duration: 0.8, delay: 0.2 }}
-               className="relative w-full max-w-[820px] aspect-[210/297] bg-white floating-shadow rounded-[2px] overflow-y-auto custom-scrollbar-preview border border-slate-100/50 max-h-[calc(100vh-180px)]"
+               className="relative w-full max-w-[820px] aspect-[210/297] bg-white floating-shadow rounded-[2.5rem] isolate overflow-y-auto overflow-x-hidden custom-scrollbar-preview border border-slate-100/50 max-h-[calc(100vh-180px)]"
              >
                 {preview}
              </motion.div>

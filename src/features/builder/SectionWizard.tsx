@@ -212,8 +212,9 @@ export const SectionWizard = () => {
     };
 
     return (
-        <div className="flex flex-col gap-12 w-full max-w-3xl">
-            <div className="flex flex-col gap-4">
+        <div className="flex flex-col h-full w-full max-w-3xl overflow-hidden">
+            {/* 🏷️ Static Header Section */}
+            <div className="flex flex-col gap-4 mb-8 shrink-0">
                 <div className="flex justify-between items-end px-2">
                     <h2 className="text-4xl font-black tracking-tighter uppercase">{currentSectionId}</h2>
                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{Math.round(progress)}% Complete</span>
@@ -223,18 +224,32 @@ export const SectionWizard = () => {
                 </div>
             </div>
 
-            <AnimatePresence mode="wait">
-                <motion.div key={currentSectionId} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
-                    {renderSectionInput()}
-                </motion.div>
-            </AnimatePresence>
+            {/* 📜 Scrollable Form Content */}
+            <div className="flex-1 overflow-y-auto pr-4 custom-scrollbar-wizard pb-10">
+                <AnimatePresence mode="wait">
+                    <motion.div key={currentSectionId} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
+                        {renderSectionInput()}
+                    </motion.div>
+                </AnimatePresence>
+            </div>
 
-            <div className="flex items-center justify-between pt-10 border-t border-slate-50">
+            {/* 🧊 Fixed Bottom Navigation Section */}
+            <div className="mt-auto pt-8 flex items-center justify-between border-t border-slate-100/50 bg-[#F7F3EE] backdrop-blur-sm -mx-6 px-6 pb-6 shrink-0">
                 <button onClick={handleBack} disabled={currentSectionIndex === 0} className="h-14 px-10 glass rounded-full text-[10px] font-black uppercase disabled:opacity-0 transition-opacity">Prev Step</button>
                 <button onClick={handleNext} className="h-16 px-14 bg-slate-900 text-white rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-105 transition-all">
                     {currentSectionIndex === activeSections.length - 1 ? 'Finalize' : 'Continue'}
                 </button>
             </div>
+
+            <style jsx global>{`
+                .custom-scrollbar-wizard::-webkit-scrollbar {
+                    width: 4px;
+                }
+                .custom-scrollbar-wizard::-webkit-scrollbar-thumb {
+                    background: rgba(0, 0, 0, 0.05);
+                    border-radius: 10px;
+                }
+            `}</style>
         </div>
     );
 };

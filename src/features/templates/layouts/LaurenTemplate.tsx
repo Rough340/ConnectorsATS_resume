@@ -6,10 +6,10 @@ import { ResumeData } from '@/context/ResumeContext';
 export const LaurenTemplate = ({ data }: { data: ResumeData }) => {
   return (
     <div className="flex flex-col bg-white min-h-full font-serif text-[#333]">
-      {/* Deep Teal Header */}
-      <header className="bg-[#1f4e5f] h-32 w-full flex items-center justify-center relative overflow-hidden">
+      {/* Deep Teal Curved Header */}
+      <header className="bg-[#1f4e5f] h-40 w-full flex items-center justify-center relative overflow-hidden shrink-0">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none" />
-        <div className="flex flex-col items-center gap-2 relative z-10">
+        <div className="flex flex-col items-center gap-2 relative z-10 pb-6">
           <h1 className="text-4xl font-light tracking-[0.35em] text-white uppercase italic leading-none">
             {data.personalInfo.fullName || 'Lauren Chen'}
           </h1>
@@ -17,23 +17,36 @@ export const LaurenTemplate = ({ data }: { data: ResumeData }) => {
             {data.personalInfo.jobTitle || 'Digital Marketing Specialist'}
           </p>
         </div>
+
+        {/* 🎨 The Elegant Curve SVG */}
+        <div className="absolute bottom-0 left-0 w-full leading-none z-10 translate-y-[1px]">
+            <svg 
+              viewBox="0 0 1200 120" 
+              preserveAspectRatio="none" 
+              className="relative block w-full h-12 fill-white"
+            >
+                <path d="M600,112.77C268.63,112.77,0,65.52,0,7.23V120H1200V7.23C1200,65.52,931.37,112.77,600,112.77Z"></path>
+            </svg>
+        </div>
       </header>
 
+      {/* Center Profile Photo Section (Pure white-space flow) */}
+      <div className="flex justify-center py-10 relative z-30">
+          <div className="w-32 h-32 rounded-full border-2 border-slate-100 overflow-hidden shadow-sm bg-slate-50">
+              {data.personalInfo.photoUrl ? (
+                  <img src={data.personalInfo.photoUrl} alt="Profile" className="w-full h-full object-cover" />
+              ) : (
+                  <div className="w-full h-full flex items-center justify-center text-slate-300 text-[10px] font-black uppercase tracking-tighter">Photo</div>
+              )}
+          </div>
+      </div>
+
       {/* Main Body */}
-      <div className="grid grid-cols-[1fr_1.5fr] p-16 gap-16 relative flex-1">
+      <div className="grid grid-cols-2 px-16 pb-16 gap-16 relative flex-1">
           
         {/* Left Column: Summary, Education, Relevant Skills */}
-        <aside className="flex flex-col gap-12 font-sans pt-12">
+        <aside className="flex flex-col gap-12 font-sans pt-4">
             
-            {/* Profile Photo - Absolute overlay */}
-            <div className="absolute top-12 left-1/2 -translate-x-[110%] w-32 h-32 rounded-full border-8 border-white overflow-hidden shadow-xl bg-slate-100 z-20">
-                {data.personalInfo.photoUrl ? (
-                    <img src={data.personalInfo.photoUrl} alt="Profile" className="w-full h-full object-cover" />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-300 text-[10px] font-black uppercase tracking-tighter">Photo</div>
-                )}
-            </div>
-
             <section className="flex flex-col gap-6 items-end text-right">
                 <h2 className="text-xs font-black uppercase tracking-[0.25em] text-[#1f4e5f]">Summary</h2>
                 <div className="w-12 h-1 bg-[#1f4e5f] rounded-full" />
@@ -73,12 +86,12 @@ export const LaurenTemplate = ({ data }: { data: ResumeData }) => {
         </aside>
 
         {/* Vertical Timeline Divider */}
-        <div className="absolute left-[40.4%] top-0 bottom-0 w-[1px] bg-slate-100" />
+        <div className="absolute left-1/2 top-0 bottom-0 w-[1px] bg-slate-100" />
 
         {/* Right Column: Contact, Professional Experience */}
-        <main className="flex flex-col gap-12 font-sans pt-12">
+        <main className="flex flex-col gap-12 font-sans pt-4">
             <section className="flex flex-col gap-6 relative">
-                <div className="absolute -left-[5.1rem] top-1 w-3 h-3 rounded-full bg-[#1f4e5f] border-4 border-white z-10" />
+                <div className="absolute -left-[2.375rem] top-1 w-3 h-3 rounded-full bg-[#1f4e5f] border-4 border-white z-10" />
                 <h2 className="text-xs font-black uppercase tracking-[0.25em] text-[#1f4e5f]">Contact</h2>
                 <div className="w-12 h-1 bg-[#1f4e5f] rounded-full" />
                 <div className="grid grid-cols-1 gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest">
@@ -90,7 +103,7 @@ export const LaurenTemplate = ({ data }: { data: ResumeData }) => {
             </section>
 
             <section className="flex flex-col gap-8 relative">
-                <div className="absolute -left-[5.1rem] top-1 w-3 h-3 rounded-full bg-[#1f4e5f] border-4 border-white z-10" />
+                <div className="absolute -left-[2.375rem] top-1 w-3 h-3 rounded-full bg-[#1f4e5f] border-4 border-white z-10" />
                 <h2 className="text-xs font-black uppercase tracking-[0.25em] text-[#1f4e5f]">Professional Experience</h2>
                 <div className="w-12 h-1 bg-[#1f4e5f] rounded-full" />
                 <div className="flex flex-col gap-12">

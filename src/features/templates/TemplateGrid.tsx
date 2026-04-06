@@ -9,10 +9,14 @@ interface Template {
   id: string;
   name: string;
   category: string;
-  type: 'olivia' | 'sebastian' | 'mariana' | 'ethan' | 'lauren' | 'melissa' | 'daniel' | 'john' | 'legacy';
+  type: 'olivia' | 'sebastian' | 'mariana' | 'ethan' | 'lauren' | 'melissa' | 'daniel' | 'john' | 'legacy' | 'sophie' | 'kaida' | 'robert';
 }
 
 const templates: Template[] = [
+  { id: 'sophie', name: 'Corporate Sophie', category: 'Modern', type: 'sophie' },
+  { id: 'kaida', name: 'Healthcare Kaida', category: 'Modern', type: 'kaida' },
+  { id: 'robert', name: 'Creative Robert', category: 'Artistic', type: 'robert' },
+  { id: 'legacy', name: 'Diamond Legacy', category: 'Executive', type: 'legacy' },
   { id: 'olivia', name: 'Modern Olivia', category: 'Modern', type: 'olivia' },
   { id: 'sebastian', name: 'Minimal Sebastian', category: 'Minimal', type: 'sebastian' },
   { id: 'mariana', name: 'Impact Mariana', category: 'Professional', type: 'mariana' },
@@ -21,7 +25,6 @@ const templates: Template[] = [
   { id: 'melissa', name: 'Premium Melissa', category: 'Professional', type: 'melissa' },
   { id: 'daniel', name: 'Creative Daniel', category: 'Artist', type: 'daniel' },
   { id: 'john', name: 'Techno John', category: 'Developer', type: 'john' },
-  { id: 'legacy', name: 'Diamond Legacy', category: 'Executive', type: 'legacy' },
 ];
 
 export const TemplateGrid = ({ onSelectAction }: { onSelectAction: () => void }) => {
@@ -32,54 +35,159 @@ export const TemplateGrid = ({ onSelectAction }: { onSelectAction: () => void })
   };
 
   return (
-    <div className="flex flex-col gap-12">
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-        {templates.map((template, idx) => (
-          <motion.div
-            key={template.id}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.05 }}
-            onClick={() => handleSelect(template.id)}
-            className={`group relative cursor-pointer clay p-4 bg-white dark:bg-slate-800 transition-all duration-500 border-2 ${
-              data.templateId === template.id 
-                ? 'border-blue-500 shadow-xl scale-[1.02]' 
-                : 'border-transparent hover:border-blue-200'
-            }`}
-          >
-            <div className="aspect-[3/4] bg-slate-50 dark:bg-slate-900 rounded-2xl overflow-hidden shadow-inner flex flex-col relative border border-slate-100">
-               <TemplateMini type={template.type} />
+    <div className="flex flex-col h-full bg-transparent max-w-4xl mx-auto overflow-hidden">
+      {/* 📜 Scrollable Template Grid Container - flex-1 expands to fill space */}
+      <div 
+        className="flex-1 overflow-y-auto pr-4 custom-scrollbar-grid pb-20"
+      >
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+          {templates.map((template, idx) => (
+            <motion.div
+              key={template.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.05 }}
+              onClick={() => handleSelect(template.id)}
+              className={`group relative cursor-pointer clay p-4 bg-white dark:bg-slate-800 transition-all duration-500 border-2 ${
+                data.templateId === template.id 
+                  ? 'border-blue-500 shadow-xl scale-[1.02]' 
+                  : 'border-transparent hover:border-blue-200'
+              }`}
+            >
+              <div className="aspect-[3/4] bg-slate-50 dark:bg-slate-900 rounded-2xl overflow-hidden shadow-inner flex flex-col relative border border-slate-100">
+                 <TemplateMini type={template.type} />
+                
+                 {data.templateId === template.id && (
+                  <div className="absolute top-3 right-3 text-blue-600 bg-white rounded-full shadow-md z-30">
+                     <CheckCircle2 className="w-6 h-6 shadow-sm" />
+                  </div>
+                )}
+
+                 {/* Selection Overlay */}
+                 <div className={`absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 ${
+                    data.templateId === template.id ? 'opacity-10' : ''
+                 }`} />
+              </div>
               
-               {data.templateId === template.id && (
-                <div className="absolute top-3 right-3 text-blue-600 bg-white rounded-full shadow-md">
-                   <CheckCircle2 className="w-6 h-6 shadow-sm" />
-                </div>
-              )}
-            </div>
-            
-            <div className="mt-5 flex flex-col gap-1 px-1">
-              <h4 className="font-black text-xs uppercase tracking-wider text-slate-800">{template.name}</h4>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{template.category} Premium</span>
-            </div>
-          </motion.div>
-        ))}
+              <div className="mt-5 flex flex-col gap-1 px-1">
+                <h3 className="font-black text-xs uppercase tracking-wider text-slate-800">{template.name}</h3>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{template.category} Premium</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      <div className="flex justify-center">
+      {/* 🧊 Fixed Bottom Action Section (mt-auto ensures it anchors at bottom of h-full parent) */}
+      <div className="mt-auto pt-8 flex flex-col items-center justify-center border-t border-slate-100/50 bg-[#F7F3EE] backdrop-blur-sm -mx-6 px-6 pb-6">
         <button 
           onClick={onSelectAction}
           disabled={!data.templateId}
-          className="w-full max-w-sm h-16 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.2em] text-xs shadow-2xl hover:scale-105 transition-all active:scale-95 disabled:opacity-30"
+          className="w-full max-w-sm h-16 bg-slate-950 text-white rounded-[2rem] font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl hover:scale-[1.03] transition-all active:scale-95 disabled:opacity-30 flex items-center justify-center gap-4"
         >
           Use Template
+          <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+             <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+          </div>
         </button>
       </div>
+
+      <style jsx global>{`
+        .custom-scrollbar-grid::-webkit-scrollbar {
+          width: 4px;
+        }
+        .custom-scrollbar-grid::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .custom-scrollbar-grid::-webkit-scrollbar-thumb {
+          background: rgba(0, 0, 0, 0.05);
+          border-radius: 10px;
+        }
+      `}</style>
     </div>
   );
 };
 
 function TemplateMini({ type }: { type: Template['type'] }) {
     switch (type) {
+        case 'sophie':
+            return (
+                <div className="flex flex-col h-full bg-white relative overflow-hidden">
+                    <div className="h-10 w-full flex flex-col items-center justify-center border-b border-slate-50 gap-1 pt-2">
+                        <div className="h-2 w-16 bg-slate-900 rounded-full" />
+                        <div className="h-1 w-20 bg-slate-100 rounded-full" />
+                    </div>
+                    <div className="flex flex-1">
+                        <div className="w-1/3 bg-white p-2 border-r border-slate-50 flex flex-col gap-3">
+                             <div className="h-1 w-full bg-slate-200 rounded-full" />
+                             <div className="h-1 w-full bg-slate-50 rounded-full" />
+                             <div className="h-1.5 w-full bg-slate-900 rounded-full mt-2" />
+                        </div>
+                        <div className="flex-1 p-3 flex flex-col gap-4 relative">
+                             <div className="absolute left-1.5 top-0 bottom-0 w-[0.5px] bg-slate-100" />
+                             <div className="flex flex-col gap-1.5 relative">
+                                <div className="absolute -left-[1.85rem] top-1 w-1.5 h-1.5 rounded-full bg-slate-900" />
+                                <div className="h-1.5 w-full bg-slate-200 rounded-full" />
+                                <div className="h-1 w-3/4 bg-slate-50 rounded-full" />
+                             </div>
+                             <div className="flex flex-col gap-1.5 relative">
+                                <div className="absolute -left-[1.85rem] top-1 w-1.5 h-1.5 rounded-full bg-slate-900" />
+                                <div className="h-1 w-full bg-slate-50 rounded-full" />
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        case 'kaida':
+            return (
+                <div className="flex flex-col h-full bg-white p-3 gap-3">
+                    <div className="flex flex-col gap-2">
+                         <div className="h-3 w-20 bg-slate-900 rounded-full" />
+                         <div className="h-2 w-24 bg-[#ff7979] opacity-40 rounded-full" />
+                    </div>
+                    <div className="flex gap-2 justify-between">
+                         {[1, 2, 3].map(i => (
+                            <div key={i} className="w-4 h-4 rounded-full bg-slate-50 border border-slate-100 shrink-0" />
+                         ))}
+                    </div>
+                    <div className="grid grid-cols-[1.5fr_1fr] flex-1 gap-4 mt-2">
+                        <div className="flex flex-col gap-4">
+                             <div className="h-1 w-full bg-slate-900 rounded-full" />
+                             <div className="flex flex-col gap-1.5">
+                                <div className="h-1.5 w-12 bg-slate-200 rounded-full" />
+                                <div className="h-1 w-full bg-slate-50 rounded-full" />
+                             </div>
+                        </div>
+                        <div className="flex flex-col gap-4">
+                             <div className="h-1 w-full bg-slate-900 rounded-full" />
+                             <div className="h-1 w-full bg-[#ff7979]/10 rounded-full" />
+                        </div>
+                    </div>
+                </div>
+            );
+        case 'robert':
+            return (
+                <div className="flex flex-col h-full bg-white relative overflow-hidden p-3 gap-4">
+                    <div className="absolute top-0 right-0 w-16 h-16 bg-[#e6fcf5] rounded-full -translate-y-1/2 translate-x-1/2 opacity-60" />
+                    <div className="flex justify-between items-start relative z-10">
+                         <div className="h-4 w-24 bg-slate-900 rounded-full" />
+                         <div className="h-2 w-10 bg-slate-100 rounded-full" />
+                    </div>
+                    <div className="h-1 w-full bg-slate-50 rounded-full relative z-10" />
+                    <div className="flex flex-col gap-6 relative z-10 pt-2">
+                         <div className="flex flex-col gap-2 pl-3 relative">
+                            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-blue-800 rounded-full" />
+                            <div className="h-1.5 w-16 bg-slate-200 rounded-full" />
+                            <div className="h-1 w-full bg-slate-50 rounded-full" />
+                         </div>
+                         <div className="flex flex-col gap-2 pl-3 relative">
+                            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-blue-800 rounded-full" />
+                            <div className="h-1.5 w-12 bg-slate-200 rounded-full" />
+                            <div className="h-1 w-full bg-slate-50 rounded-full" />
+                         </div>
+                    </div>
+                </div>
+            );
         case 'olivia':
             return (
                 <div className="flex flex-col h-full bg-white">
