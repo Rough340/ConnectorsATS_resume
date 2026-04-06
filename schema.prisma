@@ -1,0 +1,35 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  password_hash String
+  created_at    DateTime @default(now())
+  resumes       Resume[]
+}
+
+model Resume {
+  id          String   @id @default(cuid())
+  user_id     String
+  template_id String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  sections    Section[]
+  User        User     @relation(fields: [user_id], references: [id])
+}
+
+model Section {
+  id                String  @id @default(cuid())
+  resume_id         String
+  section_type      String
+  raw_content       String
+  optimized_content String?
+  Resume            Resume  @relation(fields: [resume_id], references: [id], onDelete: Cascade)
+}
