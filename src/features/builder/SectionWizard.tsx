@@ -5,7 +5,7 @@ import { useResume, Experience, Reference, Skill } from '@/context/ResumeContext
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ChevronRight, ChevronLeft, Sparkles, Plus, Trash2, MapPin, Mail, Phone, User, Camera, Quote, Trophy, Star, BookOpen, Heart, ArrowLeft, Globe, Briefcase } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Sparkles, Plus, Trash2, MapPin, Mail, Phone, User, Camera, Quote, Trophy, Star, BookOpen, Heart, ArrowLeft, Globe, Briefcase, ArrowUp } from 'lucide-react';
 import { optimizeBullet } from '@/lib/ai/local-ai';
 import { BackButton } from '@/components/ui/BackButton';
  
@@ -48,6 +48,15 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
         addEducation,
         updateEducation,
         removeEducation,
+        addProject,
+        updateProject,
+        removeProject,
+        addInternship,
+        updateInternship,
+        removeInternship,
+        addPortfolio,
+        updatePortfolio,
+        removePortfolio,
         updateData
     } = useResume();
     const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
@@ -204,7 +213,8 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
 
                                     <div className="relative group">
                                         <Input 
-                                            className="h-16 bg-white/80 border-2 border-slate-400 rounded-[2rem] px-8 text-sm font-bold placeholder:text-slate-400 focus-visible:ring-slate-400 shadow-sm"
+                                            id={`achievement-input-${exp.id}`}
+                                            className="h-16 bg-white/80 border-2 border-slate-400 rounded-[2rem] pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 focus-visible:ring-slate-400 shadow-sm w-full"
                                             placeholder="Add an achievement (e.g. Optimized team workflow...)"
                                             onKeyDown={(e: any) => {
                                                 if (e.key === 'Enter' && e.target.value) {
@@ -216,7 +226,20 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                                 }
                                             }}
                                         />
-                                        <div className="absolute right-6 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase text-slate-300 pointer-events-none group-focus-within:text-blue-400 transition-colors">Press Enter to Add</div>
+                                        <button 
+                                            onClick={() => {
+                                                const input = document.getElementById(`achievement-input-${exp.id}`) as HTMLInputElement;
+                                                if (input && input.value) {
+                                                    updateExperience(exp.id, { 
+                                                        description: [...exp.description, input.value] 
+                                                    });
+                                                    input.value = '';
+                                                }
+                                            }}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95 group-focus-within:ring-2 ring-slate-400"
+                                        >
+                                            <ArrowUp className="w-6 h-6 text-white" />
+                                        </button>
                                     </div>
                                 </div>
                                 <div className="flex justify-between items-center mt-6">
@@ -268,18 +291,32 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                 </div>
                             ))}
                         </div>
-                        <div className="flex gap-4">
-                             <Input 
-                                id="new-skill"
-                                className="flex-1 h-16 bg-white/80 border-2 border-slate-400 rounded-3xl px-8 text-sm font-bold placeholder:text-slate-400 shadow-sm" 
-                                placeholder="Add skill (e.g. Photoshop)" 
-                                onKeyDown={(e: any) => {
-                                    if (e.key === 'Enter' && e.target.value) {
-                                        addSkill({ name: e.target.value, level: 3 });
-                                        e.target.value = '';
-                                    }
-                                }}
-                             />
+                        <div className="flex gap-4 w-full">
+                             <div className="relative group flex-1">
+                                <Input 
+                                    id="new-skill"
+                                    className="w-full h-16 bg-white/80 border-2 border-slate-400 rounded-3xl pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 shadow-sm" 
+                                    placeholder="Add skill (e.g. Photoshop)" 
+                                    onKeyDown={(e: any) => {
+                                        if (e.key === 'Enter' && e.target.value) {
+                                            addSkill({ name: e.target.value, level: 3 });
+                                            e.target.value = '';
+                                        }
+                                    }}
+                                />
+                                <button 
+                                    onClick={() => {
+                                        const input = document.getElementById('new-skill') as HTMLInputElement;
+                                        if (input && input.value) {
+                                            addSkill({ name: input.value, level: 3 });
+                                            input.value = '';
+                                        }
+                                    }}
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                                >
+                                    <ArrowUp className="w-6 h-6 text-white" />
+                                </button>
+                             </div>
                         </div>
                     </div>
                 );
@@ -301,16 +338,31 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                 </div>
                             ))}
                         </div>
-                        <Input 
-                            className="h-16 bg-white/80 border-2 border-slate-400 rounded-3xl px-8 text-sm font-bold placeholder:text-slate-400 shadow-sm"
-                            placeholder="Add Certification (e.g. CSM)"
-                            onKeyDown={(e: any) => {
-                                if (e.key === 'Enter' && e.target.value) {
-                                    updateData({ certifications: [...data.certifications, e.target.value] });
-                                    e.target.value = '';
-                                }
-                            }}
-                        />
+                        <div className="relative group">
+                            <Input 
+                                id="new-cert"
+                                className="h-16 bg-white/80 border-2 border-slate-400 rounded-3xl pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 shadow-sm w-full"
+                                placeholder="Add Certification (e.g. CSM)"
+                                onKeyDown={(e: any) => {
+                                    if (e.key === 'Enter' && e.target.value) {
+                                        updateData({ certifications: [...data.certifications, e.target.value] });
+                                        e.target.value = '';
+                                    }
+                                }}
+                            />
+                            <button 
+                                onClick={() => {
+                                    const input = document.getElementById('new-cert') as HTMLInputElement;
+                                    if (input && input.value) {
+                                        updateData({ certifications: [...data.certifications, input.value] });
+                                        input.value = '';
+                                    }
+                                }}
+                                className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                            >
+                                <ArrowUp className="w-6 h-6 text-white" />
+                            </button>
+                        </div>
                     </div>
                 );
             case 'education':
@@ -355,6 +407,147 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                         </button>
                     </div>
                 );
+            case 'projects':
+                return (
+                    <div className="flex flex-col gap-8">
+                        {data.projects.map((proj) => (
+                            <div key={proj.id} className="p-8 bg-white shadow-md rounded-3xl relative border-2 border-slate-400">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                    <FloatingInput label="Project Name" value={proj.name} onChange={(v: string) => updateProject(proj.id, { name: v })} placeholder="AI Recommendation Engine" />
+                                    <FloatingInput label="Live Link" value={proj.link} onChange={(v: string) => updateProject(proj.id, { link: v })} placeholder="https://github.com/..." />
+                                </div>
+                                <div className="flex flex-col gap-2 relative mt-4">
+                                    <div className="flex items-center gap-1.5 ml-2">
+                                        <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Description</label>
+                                    </div>
+                                    <Textarea 
+                                        className="min-h-[100px] bg-white/40 border-2 border-slate-400 rounded-3xl p-6 text-sm focus-visible:ring-slate-400 placeholder:text-slate-400 shadow-sm"
+                                        value={proj.description}
+                                        placeholder="Describe the project logic and your implementation scope..."
+                                        onChange={(e) => updateProject(proj.id, { description: e.target.value })}
+                                    />
+                                </div>
+                                <button onClick={() => removeProject(proj.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-4 mt-6">
+                                    <Trash2 className="w-4 h-4" /> Remove Project
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addProject({ id: Date.now().toString(), name: '', description: '', link: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Project
+                        </button>
+                    </div>
+                );
+            case 'internships':
+                return (
+                    <div className="flex flex-col gap-8">
+                        {data.internships.map((intern) => (
+                            <div key={intern.id} className="p-8 bg-white shadow-md rounded-3xl relative border-2 border-slate-400">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <FloatingInput label="Role" value={intern.role} onChange={(v: string) => updateInternship(intern.id, { role: v })} placeholder="Software Engineering Intern" />
+                                    <FloatingInput label="Company" value={intern.company} onChange={(v: string) => updateInternship(intern.id, { company: v })} placeholder="Google" />
+                                    <MonthYearInput label="Start Date" value={intern.startDate} onChange={(v: any) => updateInternship(intern.id, { startDate: v })} placeholder="May 2022" />
+                                    <MonthYearInput label="End Date" value={intern.endDate} onChange={(v: any) => updateInternship(intern.id, { endDate: v })} placeholder="August 2022" allowPresent />
+                                </div>
+                                <div className="flex flex-col gap-2 relative">
+                                    <div className="flex items-center gap-1.5 ml-2">
+                                        <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Description & Impact</label>
+                                    </div>
+                                    <Textarea 
+                                        className="min-h-[100px] bg-white/40 border-2 border-slate-400 rounded-3xl p-6 text-sm focus-visible:ring-slate-400 placeholder:text-slate-400 shadow-sm"
+                                        value={intern.description}
+                                        placeholder="What did you achieve during this internship?"
+                                        onChange={(e) => updateInternship(intern.id, { description: e.target.value })}
+                                    />
+                                </div>
+                                <button onClick={() => removeInternship(intern.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-6">
+                                    <Trash2 className="w-4 h-4" /> Remove Internship
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addInternship({ id: Date.now().toString(), role: '', company: '', location: '', startDate: '', endDate: '', description: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Internship
+                        </button>
+                    </div>
+                );
+            case 'portfolio':
+                return (
+                    <div className="flex flex-col gap-8">
+                        {data.portfolio.map((port, i) => (
+                            <div key={i} className="p-8 bg-white shadow-md rounded-3xl relative border-2 border-slate-400">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                    <FloatingInput label="Platform / Label" value={port.name} onChange={(v: string) => updatePortfolio(i, { name: v })} placeholder="GitHub" />
+                                    <FloatingInput label="Profile URL" value={port.url} onChange={(v: string) => updatePortfolio(i, { url: v })} placeholder="github.com/..." />
+                                </div>
+                                <button onClick={() => removePortfolio(i)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2">
+                                    <Trash2 className="w-4 h-4" /> Remove Link
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addPortfolio({ name: '', url: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Link
+                        </button>
+                    </div>
+                );
+            case 'achievements':
+            case 'leadership':
+            case 'publications':
+            case 'volunteering':
+            case 'affiliations':
+            case 'tech_proficiency':
+            case 'languages':
+            case 'interests': {
+                const arr = currentSectionId === 'tech_proficiency' ? data.techProficiency : (data as any)[currentSectionId] as string[];
+                return (
+                    <div className="flex flex-col gap-6">
+                        <div className="grid grid-cols-1 gap-4">
+                            {arr.map((item: string, i: number) => (
+                                <div key={i} className="flex items-center justify-between p-6 bg-white shadow-md rounded-3xl border-2 border-slate-400">
+                                    <p className="text-[12px] leading-[1.7] text-slate-500 font-medium whitespace-pre-wrap flex items-start gap-2">
+                                        <span className="text-slate-300 pt-1">•</span>
+                                        <span>{item}</span>
+                                    </p>
+                                    <button onClick={() => {
+                                        const next = [...arr];
+                                        next.splice(i, 1);
+                                        currentSectionId === 'tech_proficiency' 
+                                          ? updateData({ techProficiency: next }) 
+                                          : updateData({ [currentSectionId]: next });
+                                    }}><Trash2 className="w-4 h-4 text-slate-900 hover:text-red-400 transition-colors" /></button>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="relative group">
+                            <Input 
+                                id={`new-${currentSectionId}`}
+                                className="h-16 bg-white/80 border-2 border-slate-400 rounded-3xl pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 shadow-sm w-full"
+                                placeholder={`Add ${currentSectionId.replace('_', ' ')}...`}
+                                onKeyDown={(e: any) => {
+                                    if (e.key === 'Enter' && e.target.value) {
+                                        currentSectionId === 'tech_proficiency' 
+                                          ? updateData({ techProficiency: [...data.techProficiency, e.target.value] }) 
+                                          : updateData({ [currentSectionId]: [...arr, e.target.value] });
+                                        e.target.value = '';
+                                    }
+                                }}
+                            />
+                            <button 
+                                onClick={() => {
+                                    const input = document.getElementById(`new-${currentSectionId}`) as HTMLInputElement;
+                                    if (input && input.value) {
+                                        currentSectionId === 'tech_proficiency' 
+                                          ? updateData({ techProficiency: [...data.techProficiency, input.value] }) 
+                                          : updateData({ [currentSectionId]: [...arr, input.value] });
+                                        input.value = '';
+                                    }
+                                }}
+                                className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                            >
+                                <ArrowUp className="w-6 h-6 text-white" />
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
             default:
                 return (
                     <div className="flex flex-col items-center justify-center py-24 glass rounded-[3rem] border-dashed border-slate-200">

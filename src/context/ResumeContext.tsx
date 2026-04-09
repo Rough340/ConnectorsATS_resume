@@ -104,6 +104,15 @@ interface ResumeContextType {
   addReference: (ref: Reference) => void;
   updateReference: (id: string, ref: Partial<Reference>) => void;
   removeReference: (id: string) => void;
+  addProject: (proj: Project) => void;
+  updateProject: (id: string, proj: Partial<Project>) => void;
+  removeProject: (id: string) => void;
+  addInternship: (intern: Internship) => void;
+  updateInternship: (id: string, intern: Partial<Internship>) => void;
+  removeInternship: (id: string) => void;
+  addPortfolio: (port: { name: string; url: string }) => void;
+  updatePortfolio: (index: number, port: Partial<{ name: string; url: string }>) => void;
+  removePortfolio: (index: number) => void;
 }
 
 const defaultData: ResumeData = {
@@ -258,6 +267,62 @@ export const ResumeProvider = ({ children }: { children: ReactNode }) => {
     }));
   };
 
+  const addProject = (proj: Project) => {
+    setData((prev) => ({ ...prev, projects: [...prev.projects, proj] }));
+  };
+
+  const updateProject = (id: string, proj: Partial<Project>) => {
+    setData((prev) => ({
+      ...prev,
+      projects: prev.projects.map((p) => (p.id === id ? { ...p, ...proj } : p)),
+    }));
+  };
+
+  const removeProject = (id: string) => {
+    setData((prev) => ({
+      ...prev,
+      projects: prev.projects.filter((p) => p.id !== id),
+    }));
+  };
+
+  const addInternship = (intern: Internship) => {
+    setData((prev) => ({ ...prev, internships: [...prev.internships, intern] }));
+  };
+
+  const updateInternship = (id: string, intern: Partial<Internship>) => {
+    setData((prev) => ({
+      ...prev,
+      internships: prev.internships.map((i) => (i.id === id ? { ...i, ...intern } : i)),
+    }));
+  };
+
+  const removeInternship = (id: string) => {
+    setData((prev) => ({
+      ...prev,
+      internships: prev.internships.filter((i) => i.id !== id),
+    }));
+  };
+
+  const addPortfolio = (port: { name: string; url: string }) => {
+    setData((prev) => ({ ...prev, portfolio: [...prev.portfolio, port] }));
+  };
+
+  const updatePortfolio = (index: number, port: Partial<{ name: string; url: string }>) => {
+    setData((prev) => {
+      const nextPortfolio = [...prev.portfolio];
+      nextPortfolio[index] = { ...nextPortfolio[index], ...port };
+      return { ...prev, portfolio: nextPortfolio };
+    });
+  };
+
+  const removePortfolio = (index: number) => {
+    setData((prev) => {
+      const nextPortfolio = [...prev.portfolio];
+      nextPortfolio.splice(index, 1);
+      return { ...prev, portfolio: nextPortfolio };
+    });
+  };
+
   return (
     <ResumeContext.Provider
       value={{
@@ -276,6 +341,15 @@ export const ResumeProvider = ({ children }: { children: ReactNode }) => {
         addSkill,
         updateSkill,
         removeSkill,
+        addProject,
+        updateProject,
+        removeProject,
+        addInternship,
+        updateInternship,
+        removeInternship,
+        addPortfolio,
+        updatePortfolio,
+        removePortfolio,
       }}
     >
       {children}
