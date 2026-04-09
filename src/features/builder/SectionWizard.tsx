@@ -172,8 +172,8 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                                     <FloatingInput label="Job Title" value={exp.jobTitle} onChange={(val: any) => updateExperience(exp.id, { jobTitle: val })} placeholder="Account Executive" />
                                     <FloatingInput label="Company" value={exp.company} onChange={(val: any) => updateExperience(exp.id, { company: val })} placeholder="Procter & Gamble" />
-                                    <FloatingInput label="Start Date" value={exp.startDate} onChange={(val: any) => updateExperience(exp.id, { startDate: val })} placeholder="Jan 2021" />
-                                    <FloatingInput label="End Date" value={exp.endDate} onChange={(val: any) => updateExperience(exp.id, { endDate: val })} placeholder="Present" />
+                                    <MonthYearInput label="Start Date" value={exp.startDate} onChange={(val: any) => updateExperience(exp.id, { startDate: val })} placeholder="January 2021" />
+                                    <MonthYearInput label="End Date" value={exp.endDate} onChange={(val: any) => updateExperience(exp.id, { endDate: val })} placeholder="Present" allowPresent />
                                 </div>
                                 <div className="flex flex-col gap-4 mt-6">
                                     <div className="flex items-center gap-1.5 ml-2">
@@ -322,7 +322,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                     <FloatingInput label="Degree / Field of Study" value={edu.degree} onChange={(v: any) => updateEducation(edu.id, { degree: v })} placeholder="Bachelor of Science in UX Design" />
                                     <FloatingInput label="School / University" value={edu.school} onChange={(v: any) => updateEducation(edu.id, { school: v })} placeholder="Stanford University" />
                                     <FloatingInput label="Location" value={edu.location} onChange={(v: any) => updateEducation(edu.id, { location: v })} placeholder="Stanford, CA" />
-                                    <FloatingInput label="Graduation Date" value={edu.graduationDate} onChange={(v: any) => updateEducation(edu.id, { graduationDate: v })} placeholder="May 2024" />
+                                    <MonthYearInput label="Graduation Date" value={edu.graduationDate} onChange={(v: any) => updateEducation(edu.id, { graduationDate: v })} placeholder="May 2024" allowPresent />
                                 </div>
                                 <button onClick={() => removeEducation(edu.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2">
                                     <Trash2 className="w-4 h-4" /> Remove Education
@@ -438,6 +438,78 @@ function FloatingInput({ label, value, onChange, placeholder, icon, prefix }: an
                     onChange={(e) => onChange(e.target.value)}
                     placeholder={placeholder}
                 />
+            </div>
+        </div>
+    );
+}
+
+function MonthYearInput({ label, value, onChange, placeholder, icon, allowPresent }: any) {
+    const isPresent = value === 'Present';
+    let month = '';
+    let year = '';
+
+    if (!isPresent && value) {
+        const parts = value.split(' ');
+        if (parts.length === 2) {
+            month = parts[0];
+            year = parts[1];
+        } else {
+            year = value;
+        }
+    }
+
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const currentYear = new Date().getFullYear();
+    const years = Array.from({ length: 50 }, (_, i) => (currentYear + 5 - i).toString());
+
+    return (
+        <div className="flex flex-col gap-2 group relative">
+            <div className="flex items-center gap-1.5 ml-2 justify-between">
+                <div className="flex items-center gap-1.5">
+                    {icon}
+                    <label className="text-[10px] font-black uppercase text-slate-400 group-focus-within:text-slate-500 transition-colors tracking-widest leading-none">{label}</label>
+                </div>
+                {allowPresent && (
+                    <label className="flex items-center gap-1 cursor-pointer">
+                        <input type="checkbox" checked={isPresent} onChange={(e) => {
+                            if (e.target.checked) onChange('Present');
+                            else onChange('');
+                        }} className="w-3 h-3 accent-slate-800" />
+                        <span className="text-[10px] font-bold text-slate-400 hover:text-slate-600 transition-colors tracking-widest uppercase">Present</span>
+                    </label>
+                )}
+            </div>
+            
+            <div className="flex gap-2 relative">
+                <div className={`flex-1 flex bg-white/80 border-2 border-slate-400 rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-slate-400 transition-all shadow-sm h-14 ${isPresent ? 'opacity-50 pointer-events-none' : ''}`}>
+                    {isPresent ? (
+                       <div className="flex-1 flex items-center px-6 text-sm font-bold text-slate-400 select-none cursor-not-allowed">Present</div>
+                    ) : (
+                       <>
+                        <select 
+                            className="flex-1 bg-transparent px-4 py-2 outline-none font-bold text-sm text-slate-900 border-r-2 border-slate-200 cursor-pointer appearance-none"
+                            value={month}
+                            onChange={(e) => {
+                                onChange(`${e.target.value} ${year || currentYear}`);
+                            }}
+                        >
+                            <option value="" disabled>Month</option>
+                            {months.map(m => <option key={m} value={m}>{m}</option>)}
+                        </select>
+                        <select 
+                            className="flex-1 bg-transparent pl-4 pr-8 py-2 outline-none font-bold text-sm text-slate-900 cursor-pointer appearance-none"
+                            value={year}
+                            onChange={(e) => {
+                                onChange(`${month || 'January'} ${e.target.value}`);
+                            }}
+                        >
+                            <option value="" disabled>Year</option>
+                            {years.map(y => <option key={y} value={y}>{y}</option>)}
+                        </select>
+                        <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-[10px]">▼</div>
+                       </>
+                    )}
+                </div>
             </div>
         </div>
     );
