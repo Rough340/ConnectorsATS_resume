@@ -117,7 +117,7 @@ export const SectionSelection = ({ onContinueAction }: { onContinueAction: () =>
       </div>
 
       {/* 🧊 Fixed Bottom Action Section */}
-      <div className="mt-auto pt-8 flex flex-col items-center justify-center border-t border-slate-100/50 bg-[#F7F3EE] backdrop-blur-sm -mx-6 px-6 pb-6">
+      <div className="mt-auto pt-8 flex flex-col items-center justify-center border-t border-slate-300 bg-[#F7F3EE] backdrop-blur-sm -mx-6 px-6 pb-6">
         <button 
           onClick={onContinueAction}
           className="w-full max-w-sm h-16 bg-blue-600 text-white rounded-[2rem] font-black uppercase tracking-[0.2em] text-xs shadow-[0_20px_50px_rgba(37,99,235,0.2)] hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2"

@@ -7,7 +7,7 @@ import { Sparkles, Layout, ChevronRight, User } from 'lucide-react';
 export const Navbar = () => {
     return (
         <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-8 pointer-events-none">
-            <nav className="w-full max-w-[1400px] h-16 glass rounded-full flex items-center justify-between px-8 pointer-events-auto backdrop-blur-3xl shadow-sm border-white/50">
+            <nav className="w-full max-w-[1400px] h-16 glass rounded-full flex items-center justify-between px-8 pointer-events-auto backdrop-blur-3xl shadow-sm border border-slate-300">
                 <div className="flex items-center gap-2">
                     <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg">
                         <span className="font-black italic">R</span>

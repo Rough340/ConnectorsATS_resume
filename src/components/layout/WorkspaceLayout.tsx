@@ -44,7 +44,7 @@ export const WorkspaceLayout = ({ children, preview, hideSidebarScroll }: Worksp
                initial={{ opacity: 0, scale: 0.98, rotateX: 2 }}
                animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                transition={{ duration: 0.8, delay: 0.2 }}
-               className="relative w-full max-w-[820px] aspect-[210/297] bg-white floating-shadow rounded-[2.5rem] isolate overflow-y-auto overflow-x-hidden custom-scrollbar-preview border border-slate-100/50 max-h-[calc(100vh-180px)]"
+               className="relative w-full max-w-[820px] isolate overflow-y-auto overflow-x-hidden custom-scrollbar-preview max-h-[calc(100vh-180px)]"
              >
                 {preview}
              </motion.div>

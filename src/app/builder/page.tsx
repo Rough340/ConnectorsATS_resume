@@ -9,6 +9,7 @@ import { SectionWizard } from '@/features/builder/SectionWizard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateATSScore } from '@/lib/ats-scoring';
 import { Sparkles } from 'lucide-react';
+import { BackButton } from '@/components/ui/BackButton';
 
 // Import All 12 Precision Templates
 import { SophieTemplate } from '@/features/templates/layouts/SophieTemplate';
@@ -63,23 +64,33 @@ const ResumePreview = () => {
                 </div>
             </div>
 
-            {/* 📄 A4 Paging Engine Wrapper - Architectural Curvature */}
-            <div className="w-full relative shadow-2xl rounded-[2.5rem] overflow-hidden border border-slate-900/[0.03] isolation-isolate z-0" 
-                 style={{ 
-                    backgroundImage: 'linear-gradient(to bottom, transparent 1122px, #F7F3EE 1122px, #F7F3EE 1130px, transparent 1130px)',
-                    backgroundSize: '100% 1130px'
-                 }}>
+            {/* 📄 A4 High-Fidelity Paging Engine */}
+            <div className="w-full relative group/preview">
+                {/* Architectural Shadow Base */}
+                <div className="absolute inset-0 bg-slate-900/10 blur-3xl transform scale-90 translate-y-12 -z-10 opacity-30" />
                 
-                {/* Fixed A4 Page 1 Shadow Overlay (Subtle) */}
-                <div className="absolute inset-0 pointer-events-none ring-1 ring-slate-200/40 z-20 rounded-[2.5rem] overflow-hidden" />
+                <div className="w-full relative bg-white shadow-[0_4px_20px_rgba(0,0,0,0.15),0_30px_100px_rgba(0,0,0,0.1)] rounded-[2.5rem] overflow-hidden isolate z-10 transition-all duration-500">
+                    <div className="w-full relative min-h-[1123px]">
+                        {renderTemplate()}
+                    </div>
 
-                <div className="w-full min-h-[1123px] z-10 relative bg-white rounded-[2.5rem] overflow-hidden">
-                    {renderTemplate()}
-                </div>
-
-                {/* Page 02+ Indicator (Visible only when overflowing) */}
-                <div className="absolute top-[1122px] left-0 w-full h-8 z-30 flex items-center justify-center pointer-events-none">
-                    <span className="bg-[#F7F3EE] px-4 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.3em] text-slate-400 border border-slate-200/30 shadow-sm">Page 02 Extension</span>
+                    {/* 📐 Precision Break Overlays (A4 Simulation) */}
+                    {[1, 2, 3, 4].map(idx => (
+                        <React.Fragment key={idx}>
+                            <div 
+                                className="absolute left-0 w-full h-8 z-50 pointer-events-none flex items-center"
+                                style={{ top: `${idx * 1122 - 16}px` }}
+                            >
+                                {/* The physical break simulated with the workspace background color or a distinct contrast */}
+                                <div className="w-full h-4 bg-[#F7F3EE] shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),inset_0_-2px_4px_rgba(0,0,0,0.06)] scale-x-110" />
+                                
+                                {/* Aesthetic Page Number Tag */}
+                                <div className="absolute left-1/2 -translate-x-1/2 bg-white px-3 py-0.5 rounded-full border border-slate-200 shadow-sm text-[8px] font-black uppercase tracking-[0.2em] text-slate-300">
+                                   Page {idx + 1}
+                                </div>
+                            </div>
+                        </React.Fragment>
+                    ))}
                 </div>
             </div>
         </div>
@@ -109,9 +120,12 @@ export default function BuilderPage() {
         return (
           <div className="flex flex-col gap-10 h-full">
             <header className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                 <div className="w-10 h-1 font-black bg-indigo-600 rounded-full" />
-                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-600">Step 02</span>
+              <div className="flex items-center gap-6 mb-2">
+                <BackButton onClick={() => setStep('template')} />
+                <div className="flex items-center gap-2">
+                   <div className="w-10 h-1 font-black bg-indigo-600 rounded-full" />
+                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-600">Step 02</span>
+                </div>
               </div>
               <h1 className="text-6xl font-black tracking-tighter uppercase leading-[0.9]">Define<br />Flow.</h1>
               <p className="text-slate-400 font-bold text-lg max-w-sm tracking-tight leading-snug">Personalize your journey by selecting the sections that highlight your strengths.</p>
@@ -122,7 +136,7 @@ export default function BuilderPage() {
       case 'form':
         return (
           <div className="h-full flex flex-col">
-            <SectionWizard />
+            <SectionWizard onBackToSectionsAction={() => setStep('sections')} />
           </div>
         );
     }

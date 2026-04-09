@@ -4,137 +4,223 @@ import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
 
 export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
+  const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
+
+  const renderSidebarSection = (id: string, title: string, content: React.ReactNode) => {
+    if (!isSelected(id)) return null;
+    return (
+      <section className="flex flex-col gap-6" data-section-id={id}>
+        <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-800 border-b border-slate-400 pb-3">{title}</h2>
+        {content}
+      </section>
+    );
+  };
+
+  const renderMainSection = (id: string, title: string, content: React.ReactNode) => {
+    if (!isSelected(id)) return null;
+    return (
+      <section className="flex flex-col gap-8" data-section-id={id}>
+        <h2 className="text-[13px] font-black uppercase tracking-[0.25em] text-[#5c1e1e] border-b border-slate-400 pb-3">{title}</h2>
+        {content}
+      </section>
+    );
+  };
+
   return (
-    <div className="flex flex-col bg-white min-h-full font-sans text-[#444] leading-tight select-none relative overflow-hidden">
+    <div className="flex flex-col bg-white min-h-full font-sans text-[#444] leading-tight rounded-[2.5rem] overflow-hidden relative">
       
-      {/* 🍱 Layered Band Header matching Image 2 */}
-      <div className="w-full h-44 relative z-10 flex flex-col items-end">
-          {/* Band 1: Top Light Pinkish-Grey */}
+      {/* Layered Band Header */}
+      <div className="w-full h-44 relative z-10 flex flex-col items-end shrink-0">
           <div 
              className="absolute top-0 right-0 w-full h-16 bg-[#a88e8e] origin-top-right scale-x-110" 
              style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 70%)' }} 
           />
-          {/* Band 2: Middle Maroon Band */}
           <div 
              className="absolute top-8 right-0 w-[85%] h-24 bg-[#5c1e1e] origin-top-right shadow-lg" 
              style={{ clipPath: 'polygon(0% 15%, 100% 0%, 100% 100%, 5% 100%)' }} 
           />
           
-          {/* Identity Text positioned precisely on Band 2 */}
           <div className="relative z-20 pt-16 pr-16 flex flex-col items-end gap-1 text-right">
              <h1 className="text-4xl font-black tracking-[-0.02em] text-white uppercase leading-none drop-shadow-sm">
-                {data.personalInfo.fullName || 'MELISSA ANDERSON'}
+                {data.personalInfo.fullName || 'OLIVIA Wilson'}
              </h1>
-             <p className="text-[13px] font-bold text-white/80 uppercase tracking-[0.3em] mt-1 pr-1 font-sans">
-                {data.personalInfo.jobTitle || 'Sales Account Executive'}
-             </p>
+              <div className="flex flex-col items-end gap-1">
+                <p className="text-[13px] font-bold text-white/80 uppercase tracking-[0.3em] mt-1 pr-1 font-sans leading-none">
+                   {data.personalInfo.jobTitle || 'MARKETING MANAGER'}
+                </p>
+                {data.personalInfo.affiliation && (
+                  <p className="text-[13px] font-bold text-white/80 uppercase tracking-[0.3em] pr-1 font-sans leading-none opacity-80">
+                     {data.personalInfo.affiliation}
+                  </p>
+                )}
+              </div>
           </div>
       </div>
 
-      {/* 🖼️ Repositioned Photo (Smaller, Left-Overlap) */}
+      {/* Photo Section */}
       <div className="absolute top-10 left-10 z-30">
           <div className="w-40 h-40 rounded-full border-[6px] border-white shadow-xl overflow-hidden bg-white p-1">
-             <div className="w-full h-full rounded-full overflow-hidden bg-slate-100">
+             <div className="w-full h-full rounded-full overflow-hidden bg-slate-300">
                 {data.personalInfo.photoUrl ? (
                     <img src={data.personalInfo.photoUrl} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-300 font-black uppercase text-[10px]">Photo</div>
+                    <div className="w-full h-full flex items-center justify-center text-slate-500 font-black uppercase text-[10px]">Photo</div>
                 )}
              </div>
           </div>
       </div>
 
       <div className="flex flex-1 relative min-h-[900px] -mt-4">
-          {/* Sidebar Area (Left - Pure White) */}
-          <aside className="w-[280px] bg-white p-10 pt-20 flex flex-col gap-12">
-             <section className="flex flex-col gap-6">
-                <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-800 border-b border-slate-100 pb-3">Contact Information</h2>
-                <div className="flex flex-col gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest break-all">
-                   <div className="flex items-center gap-4">
-                      <span className="text-[#5c1e1e] opacity-40">📞</span>
-                      {data.personalInfo.phone || '(123) 456-7890'}
-                   </div>
-                   <div className="flex items-center gap-4">
-                      <span className="text-[#5c1e1e] opacity-40 text-xs">✉️</span>
-                      {data.personalInfo.email || 'email@example.com'}
-                   </div>
-                   <div className="flex items-center gap-4">
-                      <span className="text-[#5c1e1e] opacity-40 text-xs">📍</span>
-                      {data.personalInfo.location || 'Miami, FL'}
-                   </div>
-                </div>
-             </section>
+          {/* Sidebar */}
+          <aside className="w-72 bg-white p-10 pt-20 flex flex-col gap-12 shrink-0">
+             {renderSidebarSection('contact', 'Contact', (
+               <div className="flex flex-col gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest break-all">
+                  <p className="flex items-center gap-4"><span className="text-[#5c1e1e] opacity-80">📞</span> {data.personalInfo.countryCode} {data.personalInfo.phone}</p>
+                  <p className="flex items-center gap-4"><span className="text-[#5c1e1e] opacity-80 text-xs">✉️</span> {data.personalInfo.email}</p>
+                  <p className="flex items-center gap-4"><span className="text-[#5c1e1e] opacity-80 text-xs">📍</span> {data.personalInfo.location}</p>
+               </div>
+             ))}
 
-             <section className="flex flex-col gap-6">
-                <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-800 border-b border-slate-100 pb-3">Key Skills</h2>
-                <ul className="flex flex-col gap-3">
-                   {data.skills.map((skill, i) => (
-                    <li key={i} className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-slate-500">
-                      <div className="w-1.5 h-1.5 bg-[#5c1e1e] rounded-full opacity-30" />
-                      {skill.name}
-                    </li>
-                   ))}
-                </ul>
-             </section>
+             {renderSidebarSection('skills', 'Key Skills', (
+               <ul className="flex flex-col gap-3">
+                  {data.skills.map((skill, i) => (
+                   <li key={i} className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-slate-500 break-inside-avoid">
+                     <div className="w-1.5 h-1.5 bg-[#5c1e1e] rounded-full opacity-60 shadow-sm" />
+                     {skill.name}
+                   </li>
+                  ))}
+               </ul>
+             ))}
+
+             {renderSidebarSection('tech_proficiency', 'Tech Stack', (
+               <div className="flex flex-wrap gap-2 pt-2">
+                  {data.techProficiency.map((tech, i) => <span key={i} className="px-2 py-1 bg-slate-300 border border-slate-400 rounded text-[9px] font-bold text-slate-500 uppercase">{tech}</span>)}
+               </div>
+             ))}
+
+             {renderSidebarSection('languages', 'Languages', (
+               <div className="flex flex-col gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                  {data.languages.map((lang, i) => <p key={i}>{lang}</p>)}
+               </div>
+             ))}
+
+             {renderSidebarSection('interests', 'Passions', (
+               <div className="flex flex-col gap-2 text-[10px] font-bold text-slate-400 italic lowercase">
+                  {data.interests.map((int, i) => <p key={i}>- {int}</p>)}
+               </div>
+             ))}
+
+             {renderSidebarSection('portfolio', 'Profiles', (
+               <div className="flex flex-col gap-3">
+                  {data.portfolio.map((p, i) => (
+                    <div key={i} className="flex flex-col gap-0.5">
+                       <p className="text-[10px] font-black text-slate-800 uppercase leading-none">{p.name}</p>
+                       <p className="text-[9px] text-[#a88e8e] break-all">{p.url}</p>
+                    </div>
+                  ))}
+               </div>
+             ))}
+
+             {renderSidebarSection('affiliations', 'Memberships', (
+               <ul className="flex flex-col gap-1">
+                 {data.affiliations.map((aff, i) => <li key={i} className="text-[9px] font-bold text-slate-400 uppercase italic">- {aff}</li>)}
+               </ul>
+             ))}
           </aside>
 
-          {/* Main Body Area (Right - Blush Off-White) */}
-          <main className="flex-1 bg-[#f9f7f6] p-16 pt-20 flex flex-col gap-14">
-             <section className="flex flex-col gap-6">
-                <h2 className="text-[13px] font-black uppercase tracking-[0.25em] text-[#5c1e1e] border-b border-slate-200 pb-3">About Me</h2>
-                <p className="text-[11px] leading-[2] text-slate-600 font-medium font-sans">
-                    {data.summary || 'Strategic sales executive with a documented history of multi-million dollar portfolio growth and clinical client retention. Focused on creating architectural sales cycles.'}
-                </p>
-             </section>
+          {/* Main Content */}
+          <main className="flex-1 bg-[#f9f7f6] p-16 pt-20 flex flex-col gap-14 overflow-hidden">
+             {renderMainSection('summary', 'About Me', (
+               <p className="text-[11px] leading-[2] text-slate-600 font-medium whitespace-pre-wrap">{data.summary}</p>
+             ))}
 
-             <section className="flex flex-col gap-8">
-                <h2 className="text-[13px] font-black uppercase tracking-[0.25em] text-[#5c1e1e] border-b border-slate-200 pb-3">Professional Experience</h2>
-                <div className="flex flex-col gap-10">
-                   {data.experience.map(exp => (
-                    <div key={exp.id} className="flex flex-col gap-3">
-                        <div className="flex justify-between items-baseline">
+             {renderMainSection('experience', 'Experience', (
+               <div className="flex flex-col gap-12 group">
+                  {data.experience.map(exp => (
+                    <div key={exp.id} className="flex flex-col gap-3 break-inside-avoid">
+                        <div className="flex justify-between items-baseline mb-1">
                            <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{exp.jobTitle}</h3>
                            <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{exp.startDate} - {exp.endDate}</p>
                         </div>
-                        <p className="text-[9px] font-bold text-slate-400 -mt-1 uppercase tracking-tight italic opacity-70 px-1 border-l border-slate-200 ml-1">{exp.company}</p>
-                        <div className="text-[11px] leading-[1.8] text-slate-500 font-medium font-sans pl-2 list-item ml-4">
-                           {exp.optimizedDescription || exp.description}
-                        </div>
-                    </div>
-                   ))}
-                </div>
-             </section>
-
-             <div className="grid grid-cols-1 gap-12">
-                <section className="flex flex-col gap-8">
-                    <h2 className="text-[13px] font-black uppercase tracking-[0.25em] text-[#5c1e1e] border-b border-slate-200 pb-3">Education History</h2>
-                    <div className="flex flex-col gap-6">
-                       {data.education.map(edu => (
-                        <div key={edu.id} className="flex flex-col gap-1">
-                            <p className="text-[10px] font-black text-slate-800 uppercase tracking-widest">{edu.degree}</p>
-                            <div className="flex gap-2 items-center">
-                                <p className="text-[9px] font-bold text-slate-400 italic">{edu.school}</p>
-                                <span className="text-slate-100">|</span>
-                                <p className="text-[9px] font-black text-slate-300 uppercase tracking-tighter">{edu.graduationDate}</p>
-                            </div>
-                        </div>
-                       ))}
-                    </div>
-                </section>
-
-                {data.certifications.length > 0 && (
-                   <section className="flex flex-col gap-8">
-                       <h2 className="text-[13px] font-black uppercase tracking-[0.25em] text-[#5c1e1e] border-b border-slate-200 pb-3">Professional Development</h2>
-                       <ul className="flex flex-col gap-3">
-                           {data.certifications.map((cert, i) => (
-                               <li key={i} className="text-[10px] font-bold text-slate-600 uppercase tracking-widest flex items-center gap-4 group">
-                                   <div className="w-5 h-5 rounded border border-slate-200 flex items-center justify-center text-[8px] text-[#5c1e1e] bg-white shadow-sm">✓</div>
-                                   {cert}
-                               </li>
+                        <div className="flex flex-col gap-2 pl-6 border-l border-slate-400 ml-1">
+                           {exp.description.map((point, i) => (
+                              <p key={i} className="text-[11px] leading-[1.8] text-slate-500 font-medium">• {point}</p>
                            ))}
-                       </ul>
-                   </section>
-                )}
+                        </div>
+                    </div>
+                  ))}
+               </div>
+             ))}
+
+             {renderMainSection('internships', 'Internships', (
+               <div className="flex flex-col gap-8">
+                  {data.internships.map(intern => (
+                    <div key={intern.id} className="flex flex-col gap-2 break-inside-avoid">
+                        <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{intern.role} / {intern.company}</h3>
+                        <p className="text-[11px] leading-[1.8] text-slate-500 font-medium italic mb-2 tracking-tight">"{intern.description}"</p>
+                    </div>
+                  ))}
+               </div>
+             ))}
+
+             {renderMainSection('projects', 'Key Projects', (
+               <div className="flex flex-col gap-8">
+                  {data.projects.map(proj => (
+                    <div key={proj.id} className="flex flex-col gap-2 break-inside-avoid">
+                        <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-tight">{proj.name}</h3>
+                        <p className="text-[11px] leading-[1.8] text-slate-500 font-medium">{proj.description}</p>
+                    </div>
+                  ))}
+               </div>
+             ))}
+
+             {renderMainSection('education', 'Academic Flow', (
+                <div className="flex flex-col gap-8">
+                  {data.education.map(edu => (
+                    <div key={edu.id} className="flex flex-col gap-1 break-inside-avoid">
+                        <p className="text-[11px] font-black text-slate-800 uppercase tracking-widest leading-none">{edu.degree}</p>
+                        <p className="text-[10px] font-bold text-slate-400 italic mb-2 uppercase">{edu.school} | {edu.graduationDate}</p>
+                    </div>
+                  ))}
+                </div>
+             ))}
+
+             <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12">
+                {renderMainSection('achievements', 'Honors', (
+                  <ul className="flex flex-col gap-3">
+                    {data.achievements.map((ach, i) => <li key={i} className="text-[10px] font-black text-slate-600 uppercase tracking-widest flex items-center gap-4"><div className="w-1.5 h-1.5 bg-[#5c1e1e] rounded-full opacity-30" /> {ach}</li>)}
+                  </ul>
+                ))}
+                {renderMainSection('leadership', 'Leadership', (
+                  <ul className="flex flex-col gap-3">
+                    {data.leadership.map((lead, i) => <li key={i} className="text-[10px] font-bold text-slate-500 uppercase tracking-tight leading-relaxed">• {lead}</li>)}
+                  </ul>
+                ))}
+                {renderMainSection('publications', 'Research', (
+                   <ul className="flex flex-col gap-3">
+                    {data.publications.map((pub, i) => <li key={i} className="text-[10px] text-slate-500 italic uppercase leading-relaxed">• {pub}</li>)}
+                   </ul>
+                ))}
+                {renderMainSection('volunteering', 'Cause', (
+                   <ul className="flex flex-col gap-3">
+                    {data.volunteering.map((vol, i) => <li key={i} className="text-[10px] font-black text-slate-400 uppercase flex items-center gap-2 italic">• {vol}</li>)}
+                   </ul>
+                ))}
+                {renderMainSection('certifications', 'Certification', (
+                   <ul className="flex flex-col gap-3">
+                    {data.certifications.map((cert, i) => <li key={i} className="text-[10px] font-bold text-slate-600 uppercase flex items-center gap-4"><div className="w-4 h-4 rounded border border-slate-400 flex items-center justify-center text-[8px] text-[#5c1e1e] bg-white">✓</div> {cert}</li>)}
+                   </ul>
+                ))}
+                {renderMainSection('references', 'Testimony', (
+                   <div className="flex flex-col gap-8">
+                     {data.references.map(ref => (
+                      <div key={ref.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                         <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-widest leading-none">{ref.name}</h4>
+                         <p className="text-[10px] font-bold text-slate-400 italic mb-1 uppercase">{ref.position} / {ref.company}</p>
+                      </div>
+                     ))}
+                   </div>
+                ))}
              </div>
           </main>
       </div>
