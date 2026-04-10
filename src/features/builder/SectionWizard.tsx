@@ -7,7 +7,7 @@ import { allSections } from '@/features/onboarding/SectionSelection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ChevronRight, ChevronLeft, Sparkles, Plus, Minus, Trash2, MapPin, Mail, Phone, User, Camera, Quote, Trophy, Star, BookOpen, Heart, ArrowLeft, Globe, Briefcase, ArrowUp } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Sparkles, Plus, Minus, Trash2, MapPin, Mail, Phone, User, Camera, Quote, Trophy, Star, BookOpen, Heart, ArrowLeft, Globe, Briefcase, ArrowUp, Calendar, Code } from 'lucide-react';
 import { optimizeBullet } from '@/lib/ai/local-ai';
 import { BackButton } from '@/components/ui/BackButton';
  
@@ -56,9 +56,33 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
         addInternship,
         updateInternship,
         removeInternship,
+        addVolunteering,
+        updateVolunteering,
+        removeVolunteering,
+        addPublication,
+        updatePublication,
+        removePublication,
+        addAchievement,
+        updateAchievement,
+        removeAchievement,
         addPortfolio,
         updatePortfolio,
         removePortfolio,
+        addLanguage,
+        updateLanguage,
+        removeLanguage,
+        addLeadership,
+        updateLeadership,
+        removeLeadership,
+        addCertification,
+        updateCertification,
+        removeCertification,
+        addTechProficiency,
+        updateTechProficiency,
+        removeTechProficiency,
+        addAffiliation,
+        updateAffiliation,
+        removeAffiliation,
         updateData
     } = useResume();
     const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
@@ -71,7 +95,9 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
         setMounted(true);
     }, []);
 
-    const activeSections = data.selectedSections;
+    const activeSections = [...data.selectedSections].sort((a, b) => 
+        allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
+    );
     const currentSectionId = activeSections[currentSectionIndex];
     const currentGlobalIndex = allSections.findIndex(s => s.id === currentSectionId);
     
@@ -93,10 +119,6 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
             newActiveSections = newActiveSections.filter(s => s !== id);
         } else {
             newActiveSections.push(id);
-            // Re-sort based on allSections original order
-            newActiveSections.sort((a, b) => 
-                allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
-            );
         }
 
         updateData({ selectedSections: newActiveSections });
@@ -529,6 +551,48 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                         </button>
                     </div>
                 );
+            case 'achievements':
+                return (
+                    <div className="flex flex-col gap-14">
+                        {data.achievements.map((ach) => (
+                            <div key={ach.id} className="flex flex-col gap-8 p-10 bg-white shadow-2xl rounded-[3rem] border-2 border-slate-400 relative">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 ring-offset-2">
+                                    <div className="md:col-span-1">
+                                        <FloatingInput label="Achievement Name/Title" value={ach.title} onChange={(v: string) => updateAchievement(ach.id, { title: v })} placeholder="e.g. Employee of the Month" icon={<Trophy className="w-3.5 h-3.5 text-slate-400" />} />
+                                    </div>
+                                    <FloatingInput label="Date" value={ach.date} onChange={(v: string) => updateAchievement(ach.id, { date: v })} placeholder="e.g. Dec 2023" icon={<Calendar className="w-3.5 h-3.5 text-slate-400" />} />
+                                    <FloatingInput label="Venue" value={ach.venue} onChange={(v: string) => updateAchievement(ach.id, { venue: v })} placeholder="e.g. New York, NY" icon={<MapPin className="w-3.5 h-3.5 text-slate-400" />} />
+                                </div>
+
+                                <div className="flex flex-col gap-4">
+                                    <div className="flex items-center justify-between ml-2">
+                                        <div className="flex items-center gap-1.5 focus-within:text-blue-500 transition-colors">
+                                            <Sparkles className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Description</label>
+                                        </div>
+                                    </div>
+                                    <Textarea 
+                                        value={ach.description}
+                                        onChange={(e) => updateAchievement(ach.id, { description: e.target.value })}
+                                        placeholder="Describe your achievement. Use Enter for new paragraphs."
+                                        className="min-h-32 py-5 px-8 bg-slate-50 border-2 border-slate-200 rounded-[2rem] text-sm font-medium focus:border-blue-500 focus:bg-white transition-all shadow-inner resize-none overflow-hidden"
+                                        onInput={(e: any) => {
+                                            e.target.style.height = 'auto';
+                                            e.target.style.height = e.target.scrollHeight + 'px';
+                                        }}
+                                    />
+                                </div>
+
+                                <button onClick={() => removeAchievement(ach.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-2">
+                                    <Trash2 className="w-4 h-4" /> Remove Achievement
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addAchievement({ id: Date.now().toString(), title: '', awardDate: '', description: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Achievement
+                        </button>
+                    </div>
+                );
             case 'internships':
                 return (
                     <div className="flex flex-col gap-8">
@@ -540,23 +604,70 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                     <MonthYearInput label="Start Date" value={intern.startDate} onChange={(v: any) => updateInternship(intern.id, { startDate: v })} placeholder="May 2022" />
                                     <MonthYearInput label="End Date" value={intern.endDate} onChange={(v: any) => updateInternship(intern.id, { endDate: v })} placeholder="August 2022" allowPresent />
                                 </div>
-                                <div className="flex flex-col gap-2 relative">
+                                <div className="flex flex-col gap-4 mt-6">
                                     <div className="flex items-center gap-1.5 ml-2">
+                                        <Quote className="w-4 h-4 text-slate-400" />
                                         <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Description & Impact</label>
                                     </div>
-                                    <Textarea 
-                                        className="min-h-[100px] bg-white/40 border-2 border-slate-400 rounded-3xl p-6 text-sm focus-visible:ring-slate-400 placeholder:text-slate-400 shadow-sm"
-                                        value={intern.description}
-                                        placeholder="What did you achieve during this internship?"
-                                        onChange={(e) => updateInternship(intern.id, { description: e.target.value })}
-                                    />
+                                    
+                                    <div className="flex flex-col gap-3">
+                                        {Array.isArray(intern.description) && intern.description.map((point, idx) => (
+                                            <div key={idx} className="flex items-start justify-between p-4 glass rounded-[1.5rem] bg-white/40 group/point">
+                                                <div className="flex gap-3">
+                                                    <span className="text-blue-500 font-black pt-1">•</span>
+                                                    <span className="text-sm font-medium text-slate-600 leading-relaxed">{point}</span>
+                                                </div>
+                                                <button 
+                                                    onClick={() => {
+                                                        const nextPoints = [...intern.description];
+                                                        nextPoints.splice(idx, 1);
+                                                        updateInternship(intern.id, { description: nextPoints });
+                                                    }}
+                                                    className="opacity-0 group-hover/point:opacity-100 transition-opacity p-1 hover:text-red-500"
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div className="relative group">
+                                        <Input 
+                                            id={`internship-description-input-${intern.id}`}
+                                            className="h-16 bg-white/80 border-2 border-slate-400 rounded-[2rem] pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 focus-visible:ring-slate-400 shadow-sm w-full"
+                                            placeholder="Add an achievement (e.g. Led a team of 5...)"
+                                            onKeyDown={(e: any) => {
+                                                if (e.key === 'Enter' && e.target.value) {
+                                                    e.preventDefault();
+                                                    updateInternship(intern.id, { 
+                                                        description: [...(Array.isArray(intern.description) ? intern.description : []), e.target.value] 
+                                                    });
+                                                    e.target.value = '';
+                                                }
+                                            }}
+                                        />
+                                        <button 
+                                            onClick={() => {
+                                                const input = document.getElementById(`internship-description-input-${intern.id}`) as HTMLInputElement;
+                                                if (input && input.value) {
+                                                    updateInternship(intern.id, { 
+                                                        description: [...(Array.isArray(intern.description) ? intern.description : []), input.value] 
+                                                    });
+                                                    input.value = '';
+                                                }
+                                            }}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                                        >
+                                            <ArrowUp className="w-6 h-6 text-white" />
+                                        </button>
+                                    </div>
                                 </div>
                                 <button onClick={() => removeInternship(intern.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-6">
                                     <Trash2 className="w-4 h-4" /> Remove Internship
                                 </button>
                             </div>
                         ))}
-                        <button onClick={() => addInternship({ id: Date.now().toString(), role: '', company: '', location: '', startDate: '', endDate: '', description: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                        <button onClick={() => addInternship({ id: Date.now().toString(), role: '', company: '', location: '', startDate: '', endDate: '', description: [] })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
                             <Plus className="w-4 h-4" /> Add Internship
                         </button>
                     </div>
@@ -580,15 +691,492 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                         </button>
                     </div>
                 );
-            case 'achievements':
-            case 'leadership':
-            case 'publications':
-            case 'volunteering':
-            case 'affiliations':
-            case 'tech_proficiency':
             case 'languages':
+                return (
+                    <div className="flex flex-col gap-8">
+                        {data.languages.map((lang, i) => (
+                            <div key={i} className="p-8 bg-white shadow-md rounded-3xl relative border-2 border-slate-400 group/lang">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                    <FloatingInput 
+                                        label="Language" 
+                                        value={lang.name} 
+                                        onChange={(v: string) => updateLanguage(i, { name: v })} 
+                                        placeholder="e.g. English" 
+                                        icon={<Globe className="w-3.5 h-3.5" />}
+                                    />
+                                    <div className="flex flex-col gap-2 group">
+                                        <div className="flex items-center gap-1.5 ml-2">
+                                            <Star className="w-3.5 h-3.5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 group-focus-within:text-blue-500 transition-colors tracking-widest leading-none">Proficiency</label>
+                                        </div>
+                                        <div className="relative">
+                                            <select 
+                                                value={lang.level} 
+                                                onChange={(e) => updateLanguage(i, { level: e.target.value })}
+                                                className="w-full h-16 bg-white/80 border-2 border-slate-400 rounded-3xl px-8 text-sm font-bold shadow-sm outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer pr-12"
+                                            >
+                                                <option value="Native">Native</option>
+                                                <option value="Fluent">Fluent</option>
+                                                <option value="Professional">Professional</option>
+                                                <option value="Conversational">Conversational</option>
+                                                <option value="Basic">Basic</option>
+                                            </select>
+                                            <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                                                <Plus className="w-4 h-4 rotate-45" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onClick={() => removeLanguage(i)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2">
+                                    <Trash2 className="w-4 h-4" /> Remove Language
+                                </button>
+                            </div>
+                        ))}
+                        <button 
+                            onClick={() => addLanguage({ name: '', level: 'Native' })} 
+                            className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest hover:bg-white/50 transition-colors"
+                        >
+                            <Plus className="w-4 h-4" /> Add Language
+                        </button>
+                    </div>
+                );
+            case 'volunteering':
+                return (
+                    <div className="flex flex-col gap-14">
+                        {data.volunteering.map((vol) => (
+                            <div key={vol.id} className="flex flex-col gap-8 p-10 bg-white shadow-2xl rounded-[3rem] border-2 border-slate-400 relative">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 ring-offset-2">
+                                    <FloatingInput label="Role" value={vol.role} onChange={(v: string) => updateVolunteering(vol.id, { role: v })} placeholder="e.g. Volunteer Coordinator" icon={<User className="w-3.5 h-3.5" />} />
+                                    <FloatingInput label="Organization" value={vol.organization} onChange={(v: string) => updateVolunteering(vol.id, { organization: v })} placeholder="e.g. Red Cross" icon={<Briefcase className="w-3.5 h-3.5" />} />
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+                                    <FloatingInput label="Start Date" value={vol.startDate} onChange={(v: string) => updateVolunteering(vol.id, { startDate: v })} placeholder="Jan 2023" />
+                                    <div className="flex flex-col gap-4">
+                                        <FloatingInput label="End Date" value={vol.endDate} onChange={(v: string) => updateVolunteering(vol.id, { endDate: v })} placeholder="Present" />
+                                        <label className="flex items-center gap-3 cursor-pointer group/present ml-2">
+                                            <input 
+                                                type="checkbox" 
+                                                checked={vol.endDate === "Present"}
+                                                onChange={(e) => updateVolunteering(vol.id, { endDate: e.target.checked ? "Present" : "" })}
+                                                className="w-5 h-5 rounded-lg border-2 border-slate-300 text-blue-600 focus:ring-blue-500 transition-all cursor-pointer"
+                                            />
+                                            <span className="text-[10px] font-black uppercase text-slate-400 group-hover:text-slate-600 transition-colors tracking-widest">I currently volunteer here</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col gap-4">
+                                    <div className="flex items-center justify-between ml-2">
+                                        <div className="flex items-center gap-1.5 focus-within:text-blue-500 transition-colors">
+                                            <Quote className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Your Contributions</label>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col gap-4">
+                                        {vol.description.map((point, i) => (
+                                            <div key={i} className="group relative">
+                                                <div className="relative">
+                                                    <Textarea 
+                                                        value={point}
+                                                        onChange={(e) => {
+                                                            const next = [...vol.description];
+                                                            next[i] = e.target.value;
+                                                            updateVolunteering(vol.id, { description: next });
+                                                        }}
+                                                        placeholder="Managed a team of 10..."
+                                                        className="min-h-24 py-5 pl-12 pr-16 bg-slate-50 border-2 border-slate-200 rounded-3xl text-sm font-medium focus:border-blue-500 focus:bg-white transition-all shadow-inner resize-none overflow-hidden"
+                                                        onInput={(e: any) => {
+                                                            e.target.style.height = 'auto';
+                                                            e.target.style.height = e.target.scrollHeight + 'px';
+                                                        }}
+                                                    />
+                                                    <span className="absolute left-5 top-6 text-slate-300 font-bold">•</span>
+                                                    <div className="absolute right-3 top-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                        <button 
+                                                            onClick={async () => {
+                                                                setIsOptimizing(true);
+                                                                const optimized = await optimizeBullet(point);
+                                                                if (optimized) {
+                                                                    const next = [...vol.description];
+                                                                    next[i] = optimized;
+                                                                    updateVolunteering(vol.id, { description: next });
+                                                                }
+                                                                setIsOptimizing(false);
+                                                            }}
+                                                            className="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center text-white hover:bg-blue-700 shadow-lg active:scale-95 transition-all"
+                                                            title="AI Optimize"
+                                                        >
+                                                            <Sparkles className={`w-3.5 h-3.5 ${isOptimizing ? 'animate-spin' : ''}`} />
+                                                        </button>
+                                                        <button 
+                                                            onClick={() => {
+                                                                const next = [...vol.description];
+                                                                next.splice(i, 1);
+                                                                updateVolunteering(vol.id, { description: next });
+                                                            }}
+                                                            className="w-8 h-8 bg-white border-2 border-slate-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-red-500 hover:border-red-100 shadow-sm active:scale-95 transition-all"
+                                                        >
+                                                            <Trash2 className="w-3.5 h-3.5" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                        <button 
+                                            onClick={() => {
+                                                const next = [...vol.description, ''];
+                                                updateVolunteering(vol.id, { description: next });
+                                            }}
+                                            className="h-14 border-2 border-dashed border-slate-300 rounded-2xl flex items-center justify-center gap-3 text-slate-400 text-[10px] uppercase font-bold tracking-widest hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50/30 transition-all"
+                                        >
+                                            <Plus className="w-3.5 h-3.5" /> Add New Point
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button onClick={() => removeVolunteering(vol.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-6">
+                                    <Trash2 className="w-4 h-4" /> Remove Volunteering
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addVolunteering({ id: Date.now().toString(), role: '', organization: '', startDate: '', endDate: '', description: [] })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Volunteering
+                        </button>
+                    </div>
+                );
+            case 'publications':
+                return (
+                    <div className="flex flex-col gap-14">
+                        {data.publications.map((pub) => (
+                            <div key={pub.id} className="flex flex-col gap-8 p-10 bg-white shadow-2xl rounded-[3rem] border-2 border-slate-400 relative">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 ring-offset-2">
+                                    <div className="flex flex-col gap-2 group">
+                                        <div className="flex items-center gap-1.5 ml-2">
+                                            <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 group-focus-within:text-blue-500 transition-colors tracking-widest leading-none">Publication Type</label>
+                                        </div>
+                                        <select 
+                                            className="h-14 bg-white/80 border-2 border-slate-400 rounded-3xl px-6 text-sm font-bold focus:ring-2 focus:ring-slate-400 outline-none transition-all shadow-sm"
+                                            value={pub.type}
+                                            onChange={(e) => updatePublication(pub.id, { type: e.target.value })}
+                                        >
+                                            <option value="Research Paper">Research Paper</option>
+                                            <option value="Book">Book</option>
+                                            <option value="Journal">Journal</option>
+                                            <option value="Other">Other Publication</option>
+                                        </select>
+                                    </div>
+                                    <FloatingInput label="Title" value={pub.title} onChange={(v: string) => updatePublication(pub.id, { title: v })} placeholder="e.g. Effect of climate change on..." icon={<Quote className="w-3.5 h-3.5 text-slate-400" />} />
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                    <FloatingInput label="Publisher" value={pub.publisher} onChange={(v: string) => updatePublication(pub.id, { publisher: v })} placeholder="e.g. Nature" icon={<Briefcase className="w-3.5 h-3.5 text-slate-400" />} />
+                                    <FloatingInput label="Date" value={pub.date} onChange={(v: string) => updatePublication(pub.id, { date: v })} placeholder="March 2024" icon={<MapPin className="w-3.5 h-3.5 text-slate-400" />} />
+                                    <FloatingInput label="URL / DOI" value={pub.url} onChange={(v: string) => updatePublication(pub.id, { url: v })} placeholder="https://doi.org/..." icon={<Globe className="w-3.5 h-3.5 text-slate-400" />} />
+                                </div>
+
+                                <div className="flex flex-col gap-4">
+                                    <div className="flex items-center justify-between ml-2">
+                                        <div className="flex items-center gap-1.5 focus-within:text-blue-500 transition-colors">
+                                            <Sparkles className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Description</label>
+                                        </div>
+                                    </div>
+                                    <Textarea 
+                                        value={pub.description}
+                                        onChange={(e) => updatePublication(pub.id, { description: e.target.value })}
+                                        placeholder="Provide a summary of your publication. Use Enter for new paragraphs."
+                                        className="min-h-32 py-5 px-8 bg-slate-50 border-2 border-slate-200 rounded-[2rem] text-sm font-medium focus:border-blue-500 focus:bg-white transition-all shadow-inner resize-none overflow-hidden"
+                                        onInput={(e: any) => {
+                                            e.target.style.height = 'auto';
+                                            e.target.style.height = e.target.scrollHeight + 'px';
+                                        }}
+                                    />
+                                </div>
+
+                                <button onClick={() => removePublication(pub.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-2">
+                                    <Trash2 className="w-4 h-4" /> Remove Publication
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addPublication({ id: Date.now().toString(), type: 'Research Paper', title: '', publisher: '', date: '', description: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Publication
+                        </button>
+                    </div>
+                );
+            case 'leadership':
+                return (
+                    <div className="flex flex-col gap-14">
+                        {data.leadership.map((lead) => (
+                            <div key={lead.id} className="flex flex-col gap-8 p-10 bg-white shadow-2xl rounded-[3rem] border-2 border-slate-400 relative">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 ring-offset-2">
+                                    <FloatingInput label="Role" value={lead.role} onChange={(v: string) => updateLeadership(lead.id, { role: v })} placeholder="e.g. President / Captain" icon={<User className="w-3.5 h-3.5 text-slate-400" />} />
+                                    <FloatingInput label="Organization" value={lead.organization} onChange={(v: string) => updateLeadership(lead.id, { organization: v })} placeholder="e.g. Student Council / Sports Club" icon={<Briefcase className="w-3.5 h-3.5 text-slate-400" />} />
+                                </div>
+
+                                <div className="flex flex-col gap-6 pt-4 border-t border-slate-100">
+                                    <div className="flex items-center justify-between ml-2">
+                                        <div className="flex items-center gap-1.5 focus-within:text-blue-500 transition-colors">
+                                            <Sparkles className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Key Accomplishments</label>
+                                        </div>
+                                        <button 
+                                            onClick={async () => {
+                                                setIsOptimizing(true);
+                                                const consolidated = lead.description.join(' ');
+                                                const optimized = await optimizeBullet('lead', consolidated);
+                                                if (optimized) {
+                                                    // Simple heuristic: split back into bullets if AI returned a list
+                                                    const points = optimized.split('\n').filter(p => p.trim()).map(p => p.replace(/^[•\-\*]\s*/, '').trim());
+                                                    updateLeadership(lead.id, { description: points });
+                                                }
+                                                setIsOptimizing(false);
+                                            }}
+                                            className="px-4 py-2 glass rounded-full text-[9px] font-black uppercase text-blue-600 border border-blue-100 flex items-center gap-2 hover:bg-blue-50 transition-all shadow-sm active:scale-95 disabled:opacity-50"
+                                            disabled={isOptimizing}
+                                        >
+                                            {isOptimizing ? 'Optimizing...' : <><Sparkles className="w-3 h-3" /> AI Summarize</>}
+                                        </button>
+                                    </div>
+                                    
+                                    <div className="flex flex-col gap-3">
+                                        {lead.description.map((point, i) => (
+                                            <div key={i} className="flex flex-col gap-2">
+                                                <div className="flex gap-3 group/item items-start">
+                                                    <div className="mt-6 w-1.5 h-1.5 rounded-full bg-slate-300" />
+                                                    <div className="flex-1 relative">
+                                                        <Input 
+                                                            value={point}
+                                                            onChange={(e) => {
+                                                                const next = [...lead.description];
+                                                                next[i] = e.target.value;
+                                                                updateLeadership(lead.id, { description: next });
+                                                            }}
+                                                            placeholder="Add a leadership achievement..."
+                                                            className="h-14 bg-white border-2 border-slate-200 rounded-2xl px-6 text-sm font-medium focus:ring-0 focus:border-blue-500 transition-all shadow-sm"
+                                                        />
+                                                        <button 
+                                                            onClick={async () => {
+                                                                setIsOptimizing(true);
+                                                                const optimized = await optimizeBullet('lead', point);
+                                                                if (optimized) {
+                                                                    const next = [...lead.description];
+                                                                    next[i] = optimized;
+                                                                    updateLeadership(lead.id, { description: next });
+                                                                }
+                                                                setIsOptimizing(false);
+                                                            }}
+                                                            className="absolute right-12 top-1/2 -translate-y-1/2 p-2 hover:bg-blue-50 rounded-lg text-blue-500 opacity-0 group-hover/item:opacity-100 transition-all"
+                                                        >
+                                                            <Sparkles className="w-3.5 h-3.5" />
+                                                        </button>
+                                                        <button 
+                                                            onClick={() => {
+                                                                const next = [...lead.description];
+                                                                next.splice(i, 1);
+                                                                updateLeadership(lead.id, { description: next });
+                                                            }}
+                                                            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 hover:bg-red-50 rounded-lg text-red-500 opacity-0 group-hover/item:opacity-100 transition-all"
+                                                        >
+                                                            <Trash2 className="w-3.5 h-3.5" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                        <button 
+                                            onClick={() => {
+                                                const next = [...lead.description, ''];
+                                                updateLeadership(lead.id, { description: next });
+                                            }}
+                                            className="h-14 border-2 border-dashed border-slate-300 rounded-2xl flex items-center justify-center gap-3 text-slate-400 text-[10px] uppercase font-bold tracking-widest hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50/30 transition-all"
+                                        >
+                                            <Plus className="w-3.5 h-3.5" /> Add New Point
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button onClick={() => removeLeadership(lead.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-2">
+                                    <Trash2 className="w-4 h-4" /> Remove Leadership Role
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addLeadership({ id: Date.now().toString(), role: '', organization: '', description: [] })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                            <Plus className="w-4 h-4" /> Add Leadership Role
+                        </button>
+                    </div>
+                );
+            case 'tech_proficiency':
+                return (
+                    <div className="flex flex-col gap-6">
+                        <div className="grid grid-cols-1 gap-4">
+                            {data.techProficiency.map((tech, i) => (
+                                <div key={i} className="flex items-center gap-6 p-6 bg-white shadow-md rounded-3xl border-2 border-slate-400">
+                                    <div className="flex-1">
+                                        <div className="flex items-center gap-1.5 ml-2 mb-2">
+                                            <Code className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Skill / Technology</label>
+                                        </div>
+                                        <Input 
+                                            value={tech.name}
+                                            onChange={(e) => updateTechProficiency(i, { name: e.target.value })}
+                                            placeholder="e.g. React / TypeScript"
+                                            className="h-12 bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 text-sm font-bold focus:border-blue-500 focus:bg-white transition-all shadow-inner"
+                                        />
+                                    </div>
+                                    <div className="w-32">
+                                        <div className="flex items-center gap-1.5 ml-2 mb-2">
+                                            <Star className="w-3.5 h-3.5 text-slate-400" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Level</label>
+                                        </div>
+                                        <select 
+                                            value={tech.level}
+                                            onChange={(e) => updateTechProficiency(i, { level: parseInt(e.target.value) })}
+                                            className="w-full h-12 bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 text-sm font-bold focus:border-blue-500 focus:bg-white transition-all shadow-inner outline-none cursor-pointer"
+                                        >
+                                            {[...Array(10)].map((_, idx) => (
+                                                <option key={idx + 1} value={idx + 1}>{idx + 1}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <button onClick={() => removeTechProficiency(i)} className="p-3 hover:bg-red-50 rounded-2xl text-red-400 transition-all active:scale-95 mt-4">
+                                        <Trash2 className="w-5 h-5" />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                        <button 
+                            onClick={() => addTechProficiency({ name: '', level: 5 })}
+                            className="w-full h-16 border-2 border-dashed border-slate-400 rounded-[2rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50/30 transition-all"
+                        >
+                            <Plus className="w-4 h-4" /> Add Tech Proficiency
+                        </button>
+                    </div>
+                );
+            case 'affiliations':
+                return (
+                    <div className="flex flex-col gap-10">
+                        {data.affiliations.map((aff) => (
+                            <div key={aff.id} className="p-8 bg-white shadow-xl rounded-[2.5rem] border-2 border-slate-100 flex flex-col gap-6 relative group overflow-hidden">
+                                <div className="absolute top-0 left-0 w-2 h-full bg-slate-900 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                
+                                <div className="flex flex-col gap-4">
+                                    <div className="grid grid-cols-1 gap-4">
+                                        <div className="flex flex-col gap-1.5 ml-2">
+                                            <div className="flex items-center gap-1.5">
+                                                <Briefcase className="w-3.5 h-3.5 text-slate-400" />
+                                                <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Organization Name</label>
+                                            </div>
+                                            <Input 
+                                                value={aff.organization}
+                                                onChange={(e) => updateAffiliation(aff.id, { organization: e.target.value })}
+                                                placeholder="e.g. IEEE / Local Tech Club"
+                                                className="h-14 bg-slate-50 border-2 border-slate-200 rounded-2xl px-6 text-sm font-bold focus:border-slate-900 focus:bg-white transition-all"
+                                            />
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div className="flex flex-col gap-1.5 ml-2">
+                                                <div className="flex items-center gap-1.5">
+                                                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                                                    <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Start Date</label>
+                                                </div>
+                                                <Input 
+                                                    value={aff.startDate}
+                                                    onChange={(e) => updateAffiliation(aff.id, { startDate: e.target.value })}
+                                                    placeholder="e.g. Jan 2020"
+                                                    className="h-14 bg-slate-50 border-2 border-slate-200 rounded-2xl px-6 text-sm font-bold focus:border-slate-900 focus:bg-white transition-all"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col gap-1.5 ml-2">
+                                                <div className="flex items-center gap-1.5">
+                                                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                                                    <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">End Date</label>
+                                                </div>
+                                                <Input 
+                                                    value={aff.endDate}
+                                                    onChange={(e) => updateAffiliation(aff.id, { endDate: e.target.value })}
+                                                    placeholder="e.g. Present"
+                                                    className="h-14 bg-slate-50 border-2 border-slate-200 rounded-2xl px-6 text-sm font-bold focus:border-slate-900 focus:bg-white transition-all"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Bullet Points */}
+                                    <div className="flex flex-col gap-4 mt-2">
+                                        <div className="flex items-center gap-1.5 ml-2">
+                                            <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                                            <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Achievements & Details</label>
+                                        </div>
+                                        {aff.description.map((point, index) => (
+                                            <div key={index} className="flex gap-3 items-start group/point">
+                                                <div className="flex-1 relative">
+                                                    <Textarea 
+                                                        value={point}
+                                                        onChange={(e) => {
+                                                            const next = [...aff.description];
+                                                            next[index] = e.target.value;
+                                                            updateAffiliation(aff.id, { description: next });
+                                                        }}
+                                                        placeholder="Describe your impact or contribution..."
+                                                        className="min-h-[80px] bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-xs font-medium leading-relaxed resize-none focus:border-blue-500 focus:bg-white transition-all shadow-inner"
+                                                    />
+                                                    <div className="absolute right-2 bottom-2 flex gap-1 opacity-0 group-hover/point:opacity-100 transition-opacity">
+                                                        <button 
+                                                            onClick={async () => {
+                                                                setIsOptimizing(true);
+                                                                const optimized = await optimizeBullet(point);
+                                                                const next = [...aff.description];
+                                                                next[index] = optimized;
+                                                                updateAffiliation(aff.id, { description: next });
+                                                                setIsOptimizing(false);
+                                                            }}
+                                                            disabled={!point || isOptimizing}
+                                                            className="p-2 hover:bg-blue-50 text-blue-500 rounded-xl transition-colors disabled:opacity-30"
+                                                            title="AI Optimize"
+                                                        >
+                                                            <Sparkles className="w-3.5 h-3.5" />
+                                                        </button>
+                                                        <button 
+                                                            onClick={() => {
+                                                                const next = aff.description.filter((_, i) => i !== index);
+                                                                updateAffiliation(aff.id, { description: next });
+                                                            }}
+                                                            className="p-2 hover:bg-red-50 text-red-400 rounded-xl transition-colors"
+                                                            title="Remove Point"
+                                                        >
+                                                            <Minus className="w-3.5 h-3.5" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                        <button 
+                                            onClick={() => {
+                                                const next = [...aff.description, ''];
+                                                updateAffiliation(aff.id, { description: next });
+                                            }}
+                                            className="h-14 border-2 border-dashed border-slate-300 rounded-2xl flex items-center justify-center gap-3 text-slate-400 text-[10px] uppercase font-bold tracking-widest hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50/30 transition-all"
+                                        >
+                                            <Plus className="w-3.5 h-3.5" /> Add New Point
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button onClick={() => removeAffiliation(aff.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-2">
+                                    <Trash2 className="w-4 h-4" /> Remove Affiliation
+                                </button>
+                            </div>
+                        ))}
+                        <button onClick={() => addAffiliation({ id: Date.now().toString(), organization: '', startDate: '', endDate: '', description: [''] })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50/30 transition-all">
+                            <Plus className="w-4 h-4" /> Add Affiliation
+                        </button>
+                    </div>
+                );
             case 'interests': {
-                const arr = currentSectionId === 'tech_proficiency' ? data.techProficiency : (data as any)[currentSectionId] as string[];
+                const arr = (data as any)[currentSectionId] as string[];
                 return (
                     <div className="flex flex-col gap-6">
                         <div className="grid grid-cols-1 gap-4">
@@ -601,9 +1189,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                     <button onClick={() => {
                                         const next = [...arr];
                                         next.splice(i, 1);
-                                        currentSectionId === 'tech_proficiency' 
-                                          ? updateData({ techProficiency: next }) 
-                                          : updateData({ [currentSectionId]: next });
+                                        updateData({ [currentSectionId]: next });
                                     }}><Trash2 className="w-4 h-4 text-slate-900 hover:text-red-400 transition-colors" /></button>
                                 </div>
                             ))}
@@ -612,12 +1198,10 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                             <Input 
                                 id={`new-${currentSectionId}`}
                                 className="h-16 bg-white/80 border-2 border-slate-400 rounded-3xl pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 shadow-sm w-full"
-                                placeholder={`Add ${currentSectionId.replace('_', ' ')}...`}
+                                placeholder={`Add ${currentSectionId.replace(/_/g, ' ')}...`}
                                 onKeyDown={(e: any) => {
                                     if (e.key === 'Enter' && e.target.value) {
-                                        currentSectionId === 'tech_proficiency' 
-                                          ? updateData({ techProficiency: [...data.techProficiency, e.target.value] }) 
-                                          : updateData({ [currentSectionId]: [...arr, e.target.value] });
+                                        updateData({ [currentSectionId]: [...arr, e.target.value] });
                                         e.target.value = '';
                                     }
                                 }}
@@ -626,9 +1210,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                 onClick={() => {
                                     const input = document.getElementById(`new-${currentSectionId}`) as HTMLInputElement;
                                     if (input && input.value) {
-                                        currentSectionId === 'tech_proficiency' 
-                                          ? updateData({ techProficiency: [...data.techProficiency, input.value] }) 
-                                          : updateData({ [currentSectionId]: [...arr, input.value] });
+                                        updateData({ [currentSectionId]: [...arr, input.value] });
                                         input.value = '';
                                     }
                                 }}
@@ -673,7 +1255,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                         {/* 🏷️ Section Header (Moved inside to sync with content) */}
                         <div className="flex flex-col gap-3">
                             <div className="flex items-center gap-4">
-                                <h2 className="text-5xl font-black tracking-tighter uppercase text-slate-900">{currentSectionId}</h2>
+                                <h2 className="text-5xl font-black tracking-tighter uppercase text-slate-900">{currentSectionId.replace(/_/g, ' ')}</h2>
                             </div>
                             <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                                 <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} className="h-full bg-slate-900 rounded-full" />

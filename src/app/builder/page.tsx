@@ -38,7 +38,7 @@ const ResumePreview = () => {
             if (!instances.length) return;
 
             const PAGE_HEIGHT = 1122; // Physical A4 height in pixels
-            const TOP_PADDING = 32; // Breathing room when pushed to next page
+            const TOP_PADDING = 48; // Breathing room when pushed to next page
             const BOTTOM_MARGIN = 32; // Standardized spacing buffer to prevent premature page breaking
 
             instances.forEach(instance => {
@@ -61,11 +61,17 @@ const ResumePreview = () => {
                     
                     const topBoundary = Math.floor(offsetTop / PAGE_HEIGHT);
                     const bottomBoundary = Math.floor((offsetTop + height - 1 + BOTTOM_MARGIN) / PAGE_HEIGHT);
+                    const localOffset = offsetTop % PAGE_HEIGHT;
 
-                    // If the element bridges across a page break (augmented by bottom margin buffer)
+                    // Case 1: The element bridges across a page break (augmented by bottom margin buffer)
                     if (bottomBoundary > topBoundary && height < PAGE_HEIGHT) {
                         const nextPageStart = (topBoundary + 1) * PAGE_HEIGHT;
                         const shift = (nextPageStart - offsetTop) + TOP_PADDING;
+                        el.style.marginTop = `${shift}px`;
+                    } 
+                    // Case 2: The element starts too close to the top of a non-first page
+                    else if (topBoundary > 0 && localOffset < TOP_PADDING) {
+                        const shift = TOP_PADDING - localOffset;
                         el.style.marginTop = `${shift}px`;
                     }
                 });

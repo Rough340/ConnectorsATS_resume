@@ -57,6 +57,11 @@ export const SectionSelection = ({ onContinueAction }: { onContinueAction: () =>
       ? data.selectedSections.filter((s) => s !== id)
       : [...data.selectedSections, id];
     
+    // Always sort sections based on the order in allSections
+    newSections.sort((a, b) => 
+      allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
+    );
+    
     updateData({ selectedSections: newSections });
   };
 

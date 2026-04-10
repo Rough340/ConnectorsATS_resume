@@ -93,14 +93,29 @@ export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
              ))}
 
              {renderSidebarSection('tech_proficiency', 'Tech Stack', (
-               <div className="flex flex-wrap gap-2 pt-2">
-                  {data.techProficiency.map((tech, i) => <span key={i} className="px-2 py-1 bg-slate-300 border border-slate-400 rounded text-[9px] font-bold text-slate-500 uppercase">{tech}</span>)}
-               </div>
-             ))}
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {data.techProficiency.map((tech, i) => (
+                    <div key={i} className="px-2 py-1 bg-white border border-slate-300 rounded text-[9px] font-black text-slate-500 uppercase flex flex-col gap-1 min-w-[80px]">
+                      <span>{tech.name}</span>
+                      <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-blue-600 rounded-full" 
+                          style={{ width: `${(tech.level / 10) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
 
              {renderSidebarSection('languages', 'Languages', (
                <div className="flex flex-col gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                  {data.languages.map((lang, i) => <p key={i}>{lang}</p>)}
+                  {data.languages.map((lang, i) => (
+                <div key={i} className="flex flex-col gap-0.5">
+                  <p>{lang.name}</p>
+                  <p className="text-[9px] uppercase tracking-tighter opacity-70 font-black">{lang.level}</p>
+                </div>
+              ))}
                </div>
              ))}
 
@@ -122,10 +137,24 @@ export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
              ))}
 
              {renderSidebarSection('affiliations', 'Memberships', (
-               <ul className="flex flex-col gap-1">
-                 {data.affiliations.map((aff, i) => <li key={i} className="text-[9px] font-bold text-slate-400 uppercase italic">- {aff}</li>)}
-               </ul>
-             ))}
+                <div className="flex flex-col gap-4 mt-2">
+                  {data.affiliations.map(aff => (
+                    <div key={aff.id} className="flex flex-col gap-1">
+                      <div className="flex justify-between items-baseline">
+                        <h3 className="text-[11px] font-black text-slate-700 uppercase tracking-widest">{aff.organization}</h3>
+                        {(aff.startDate || aff.endDate) && (
+                          <span className="text-[9px] font-bold text-slate-400 uppercase">{aff.startDate}{aff.startDate && aff.endDate && ' - '}{aff.endDate}</span>
+                        )}
+                      </div>
+                      <div className="flex flex-col gap-1 ml-2">
+                        {aff.description.map((point, i) => (
+                          <p key={i} className="text-[10px] leading-relaxed text-slate-500 font-medium whitespace-pre-wrap">• {point}</p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
           </aside>
 
           {/* Main Content */}
@@ -156,8 +185,21 @@ export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
                <div className="flex flex-col gap-8">
                   {data.internships.map(intern => (
                     <div key={intern.id} className="flex flex-col gap-2">
-                        <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{intern.role} / {intern.company}</h3>
+                        {(intern.role || intern.company) && (
+                     <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{intern.role}{intern.role && intern.company && ' / '}{intern.company}</h3>
+                   )}
+                        {Array.isArray(intern.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {intern.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.8] text-slate-500 font-medium italic mb-2 tracking-tight">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>"{desc}"</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
                         <p className="text-[11px] leading-[1.8] text-slate-500 font-medium italic mb-2 tracking-tight">"{intern.description}"</p>
+                      )}
                     </div>
                   ))}
                </div>
@@ -198,25 +240,96 @@ export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
 
              <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12">
                 {renderMainSection('achievements', 'Honors', (
-                  <ul className="flex flex-col gap-3">
-                    {data.achievements.map((ach, i) => <li key={i} className="text-[10px] font-black text-slate-600 uppercase tracking-widest flex items-center gap-4"><div className="w-1.5 h-1.5 bg-[#5c1e1e] rounded-full opacity-30" /> {ach}</li>)}
-                  </ul>
-                ))}
+            <div className="flex flex-col gap-6 font-sans">
+              {data.achievements.map(ach => (
+                <div key={ach.id} className="flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-0.5">
+                    <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-wide">
+                      {ach.title}
+                    </h3>
+                    {(ach.date || ach.venue) && (
+                      <p className="text-[9px] text-slate-400 italic mb-1 uppercase font-bold">
+                        {ach.date}{ach.date && ach.venue && ' | '}{ach.venue}
+                      </p>
+                    )}
+                  </div>
+                  {ach.description && (
+                    <div className="ml-4 border-l-2 border-slate-100 pl-4">
+                      <p className="text-[10px] leading-[1.6] text-slate-500 font-medium whitespace-pre-wrap">{ach.description}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
                 {renderMainSection('leadership', 'Leadership', (
-                  <ul className="flex flex-col gap-3">
-                    {data.leadership.map((lead, i) => <li key={i} className="text-[10px] font-bold text-slate-500 uppercase tracking-tight leading-relaxed">• {lead}</li>)}
-                  </ul>
-                ))}
+            <div className="flex flex-col gap-6 font-sans">
+              {data.leadership.map(lead => (
+                <div key={lead.id} className="flex flex-col gap-1">
+                  {(lead.role || lead.organization) && (
+                    <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-wide">
+                      {lead.role}{lead.role && lead.organization && ' | '}{lead.organization}
+                    </h3>
+                  )}
+                  <div className="flex flex-col gap-1.5 ml-4">
+                    {lead.description.map((point, i) => (
+                      <p key={i} className="text-[11px] text-slate-500 font-medium">• {point}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
                 {renderMainSection('publications', 'Research', (
-                   <ul className="flex flex-col gap-3">
-                    {data.publications.map((pub, i) => <li key={i} className="text-[10px] text-slate-500 italic uppercase leading-relaxed">• {pub}</li>)}
-                   </ul>
-                ))}
-                {renderMainSection('volunteering', 'Cause', (
-                   <ul className="flex flex-col gap-3">
-                    {data.volunteering.map((vol, i) => <li key={i} className="text-[10px] font-black text-slate-400 uppercase flex items-center gap-2 italic">• {vol}</li>)}
-                   </ul>
-                ))}
+            <div className="flex flex-col gap-6 font-sans">
+              {data.publications.map(pub => (
+                <div key={pub.id} className="flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] font-black text-blue-600 uppercase tracking-widest leading-none mb-1 opacity-70">{pub.type}</span>
+                    <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-wide">
+                      {pub.title}
+                    </h3>
+                    <p className="text-[9px] text-slate-400 italic mb-1 uppercase font-bold">
+                      {pub.publisher}{pub.publisher && pub.date && ' | '}{pub.date}
+                    </p>
+                    {pub.url && (
+                      <a href={pub.url} target="_blank" rel="noopener noreferrer" className="text-[9px] text-blue-500 hover:underline break-all mb-1">
+                        {pub.url}
+                      </a>
+                    )}
+                  </div>
+                  {pub.description && (
+                    <div className="ml-4 border-l-2 border-slate-100 pl-4">
+                      <p className="text-[10px] leading-[1.6] text-slate-500 font-medium whitespace-pre-wrap">{pub.description}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+                {renderMainSection('volunteering', 'Volunteering', 'V', (
+            <div className="flex flex-col gap-6 font-sans">
+              {data.volunteering.map(vol => (
+                <div key={vol.id} className="flex flex-col gap-1">
+                  {(vol.role || vol.organization) && (
+                    <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-wide">
+                      {vol.role}{vol.role && vol.organization && ' | '}{vol.organization}
+                    </h3>
+                  )}
+                  {(vol.startDate || vol.endDate) && (
+                    <p className="text-[10px] text-slate-400 italic mb-1">
+                      {vol.startDate}{vol.startDate && vol.endDate && ' - '}{vol.endDate}
+                    </p>
+                  )}
+                  <div className="flex flex-col gap-1.5 ml-4">
+                    {vol.description.map((point, i) => (
+                      <p key={i} className="text-[11px] leading-[1.6] text-slate-600 font-medium">• {point}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
                 {renderMainSection('certifications', 'Certification', (
                    <ul className="flex flex-col gap-3">
                     {data.certifications.map((cert, i) => <li key={i} className="text-[10px] font-bold text-slate-600 uppercase flex items-center gap-4"><div className="w-4 h-4 rounded border border-slate-400 flex items-center justify-center text-[8px] text-[#5c1e1e] bg-white">✓</div> {cert}</li>)}
