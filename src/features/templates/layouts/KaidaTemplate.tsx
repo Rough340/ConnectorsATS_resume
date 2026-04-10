@@ -78,7 +78,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('experience', 'Professional Trajectory', (
               <div className="flex flex-col gap-10">
                  {data.experience.map(exp => (
-                  <div key={exp.id} className="flex flex-col gap-4 relative break-inside-avoid">
+                  <div key={exp.id} className="flex flex-col gap-4 relative">
                       <div className="flex flex-col gap-1">
                            <h3 className="text-2xl font-black text-slate-800 uppercase tracking-tight">{exp.jobTitle}</h3>
                            <p className="text-lg font-bold text-[#ff7979] uppercase tracking-wider">{exp.company}</p>
@@ -99,7 +99,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('internships', 'Internships', (
               <div className="flex flex-col gap-8">
                  {data.internships.map(intern => (
-                  <div key={intern.id} className="flex flex-col gap-2 break-inside-avoid">
+                  <div key={intern.id} className="flex flex-col gap-2">
                       <div className="flex justify-between items-baseline">
                          <h3 className="text-xl font-black text-slate-800 uppercase">{intern.role}</h3>
                          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{intern.startDate} - {intern.endDate}</span>
@@ -114,9 +114,20 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('projects', 'Key Analytics', (
               <div className="flex flex-col gap-10">
                  {data.projects.map(proj => (
-                  <div key={proj.id} className="flex flex-col gap-2 p-6 bg-slate-50/30 rounded-2xl border border-slate-400 font-sans break-inside-avoid">
+                  <div key={proj.id} className="flex flex-col gap-2 p-6 bg-slate-50/30 rounded-2xl border border-slate-400 font-sans">
                       <h3 className="text-lg font-black text-slate-800 uppercase tracking-widest">{proj.name}</h3>
-                      <p className="text-[12px] leading-[1.75] text-slate-600 font-medium">{proj.description}</p>
+                      {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[12px] leading-[1.75] text-slate-600 font-medium">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[12px] leading-[1.75] text-slate-600 font-medium">{proj.description}</p>
+                      )}
                   </div>
                  ))}
               </div>
@@ -124,7 +135,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
 
             {renderSection('achievements', 'Achievements', (
               <ul className="flex flex-col gap-4">
-                {data.achievements.map((ach, i) => <li key={i} className="text-[12px] text-slate-600 font-bold uppercase tracking-wider bg-slate-300 p-4 rounded-xl shadow-sm border border-slate-400 break-inside-avoid">• {ach}</li>)}
+                {data.achievements.map((ach, i) => <li key={i} className="text-[12px] text-slate-600 font-bold uppercase tracking-wider bg-slate-300 p-4 rounded-xl shadow-sm border border-slate-400">• {ach}</li>)}
               </ul>
             ))}
 
@@ -146,7 +157,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('skills', 'Expertise', (
               <ul className="flex flex-col gap-4">
                  {data.skills.map((skill, i) => (
-                  <li key={i} className="flex flex-col gap-2 break-inside-avoid">
+                  <li key={i} className="flex flex-col gap-2">
                       <div className="flex justify-between items-center text-[10px] font-black text-slate-800 uppercase tracking-widest">
                         <span>{skill.name}</span>
                         <span className="text-[#ff7979]">{skill.level}/5</span>
@@ -162,7 +173,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('education', 'Foundation', (
               <div className="flex flex-col gap-10 border-l border-slate-400 pl-6">
                  {data.education.map(edu => (
-                  <div key={edu.id} className="flex flex-col gap-1.5 relative break-inside-avoid">
+                  <div key={edu.id} className="flex flex-col gap-1.5 relative">
                       <div className="absolute -left-[27px] top-1.5 w-2 h-2 rounded-full bg-[#ff7979] border-2 border-white ring-4 ring-slate-50" />
                       <h3 className="text-sm font-black text-slate-800 uppercase leading-none">{edu.degree}</h3>
                       <p className="text-[11px] font-bold text-[#ff7979] uppercase tracking-widest italic">{edu.school}</p>
@@ -175,7 +186,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('certifications', 'Certification', (
               <ul className="flex flex-col gap-4">
                  {data.certifications.map((cert, i) => (
-                  <li key={i} className="text-[10px] font-black text-slate-600 uppercase tracking-widest bg-slate-300 px-4 py-3 rounded-lg border-l-4 border-slate-900 shadow-sm break-inside-avoid">{cert}</li>
+                  <li key={i} className="text-[10px] font-black text-slate-600 uppercase tracking-widest bg-slate-300 px-4 py-3 rounded-lg border-l-4 border-slate-900 shadow-sm">{cert}</li>
                  ))}
               </ul>
             ))}
@@ -215,7 +226,7 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('references', 'Endorsements', (
               <div className="flex flex-col gap-8 pb-12 mt-4 font-sans">
                  {data.references.map(ref => (
-                  <div key={ref.id} className="flex flex-col gap-0.5 border-r border-slate-400 pr-4 text-right break-inside-avoid">
+                  <div key={ref.id} className="flex flex-col gap-0.5 border-r border-slate-400 pr-4 text-right">
                       <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{ref.name}</h4>
                       <p className="text-[9px] font-bold text-slate-400 italic mb-1">{ref.position} / {ref.company}</p>
                       <p className="text-[9px] font-black text-[#ff7979]">{ref.email}</p>

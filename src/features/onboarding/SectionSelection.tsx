@@ -6,7 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { motion } from 'framer-motion';
 import { Lock, User, Briefcase, GraduationCap, Code, Globe, Trophy, Award, BookOpen, Quote, LucideIcon, Rocket, Shield, Heart, Cpu, Languages, Smile, Link, Landmark } from 'lucide-react';
 
-interface Section {
+export interface Section {
   id: string;
   name: string;
   description: string;
@@ -15,11 +15,11 @@ interface Section {
   mandatory?: boolean;
 }
 
-const allSections: Section[] = [
+export const allSections: Section[] = [
   { id: 'contact', name: 'Contact Information', description: 'Essential communication details', icon: User, color: 'text-blue-500', mandatory: true },
   { id: 'summary', name: 'Professional Summary', description: 'Your professional elevator pitch', icon: () => <SparkleIcon />, color: 'text-blue-600', mandatory: true },
   { id: 'skills', name: 'Skills', description: 'Your technical expertise', icon: Code, color: 'text-teal-500', mandatory: true },
-  { id: 'experience', name: 'Work Experience', description: 'Previous professional roles', icon: Briefcase, color: 'text-indigo-500', mandatory: true },
+  { id: 'experience', name: 'Work Experience', description: 'Previous professional roles', icon: Briefcase, color: 'text-indigo-500', mandatory: false },
   { id: 'education', name: 'Education', description: 'Academic background & credentials', icon: GraduationCap, color: 'text-purple-500', mandatory: true },
   { id: 'projects', name: 'Projects', description: 'Key initiatives & personal work', icon: Globe, color: 'text-sky-500', mandatory: false },
   { id: 'certifications', name: 'Certifications', description: 'Professional qualifications', icon: Award, color: 'text-emerald-500', mandatory: false },

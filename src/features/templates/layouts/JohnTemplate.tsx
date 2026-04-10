@@ -67,7 +67,7 @@ export const JohnTemplate = ({ data }: { data: ResumeData }) => {
               {renderMainSection('experience', 'Experience', (
                 <div className="flex flex-col gap-8">
                    {data.experience.map((exp, i) => (
-                    <div key={exp.id} className="flex flex-col gap-3 break-inside-avoid">
+                    <div key={exp.id} className="flex flex-col gap-3">
                        <div className="flex flex-col gap-1">
                           <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{exp.startDate} - {exp.endDate}</span>
                           <div className="flex">
@@ -90,7 +90,7 @@ export const JohnTemplate = ({ data }: { data: ResumeData }) => {
               {renderMainSection('internships', 'Internships', (
                 <div className="flex flex-col gap-6">
                    {data.internships.map(intern => (
-                    <div key={intern.id} className="flex flex-col gap-1 break-inside-avoid">
+                    <div key={intern.id} className="flex flex-col gap-1">
                        <h3 className="text-[11px] font-black text-slate-800 uppercase">{intern.role} / {intern.company}</h3>
                        <p className="text-[10px] leading-[1.6] text-slate-500 italic">{intern.description}</p>
                     </div>
@@ -101,9 +101,20 @@ export const JohnTemplate = ({ data }: { data: ResumeData }) => {
               {renderMainSection('projects', 'Projects', (
                 <div className="flex flex-col gap-6">
                    {data.projects.map(proj => (
-                    <div key={proj.id} className="flex flex-col gap-1 break-inside-avoid">
+                    <div key={proj.id} className="flex flex-col gap-1">
                        <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{proj.name}</h3>
-                       <p className="text-[11px] leading-[1.6] text-slate-500">{proj.description}</p>
+                       {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.6] text-slate-500">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[11px] leading-[1.6] text-slate-500">{proj.description}</p>
+                      )}
                     </div>
                    ))}
                 </div>
@@ -112,7 +123,7 @@ export const JohnTemplate = ({ data }: { data: ResumeData }) => {
               {renderMainSection('education', 'Education', (
                 <div className="flex flex-col gap-0 relative pl-4 border-l border-slate-400 ml-2">
                   {data.education.map(edu => (
-                    <div key={edu.id} className="flex flex-col gap-1.5 relative mb-6 break-inside-avoid">
+                    <div key={edu.id} className="flex flex-col gap-1.5 relative mb-6">
                        <div className="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full bg-[#84cc16] border-2 border-white ring-2 ring-slate-50" />
                        <div className="flex justify-between items-baseline">
                           <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">{edu.degree}</h3>
@@ -191,7 +202,7 @@ export const JohnTemplate = ({ data }: { data: ResumeData }) => {
                   {renderSidebarSection('skills', 'Skills', (
                     <div className="flex flex-col gap-3">
                        {data.skills.map((skill, i) => (
-                          <div key={i} className="flex items-center justify-between group break-inside-avoid">
+                          <div key={i} className="flex items-center justify-between group">
                              <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider font-sans">{skill.name}</span>
                              <div className="flex gap-1.5">
                                 {[1,2,3,4,5].map(d => (
@@ -235,7 +246,7 @@ export const JohnTemplate = ({ data }: { data: ResumeData }) => {
                   {renderSidebarSection('references', 'Testimony', (
                     <div className="flex flex-col gap-6">
                        {data.references.map(ref => (
-                        <div key={ref.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                        <div key={ref.id} className="flex flex-col gap-0.5">
                            <h4 className="text-[10px] font-black text-slate-300 uppercase">{ref.name}</h4>
                            <p className="text-[9px] font-bold text-slate-500 italic">{ref.position} / {ref.company}</p>
                         </div>

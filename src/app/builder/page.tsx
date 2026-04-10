@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
 import { useResume } from '@/context/ResumeContext';
 import { TemplateGrid } from '@/features/templates/TemplateGrid';
@@ -28,6 +28,59 @@ import { LegacyTemplate } from '@/features/templates/layouts/LegacyTemplate';
 const ResumePreview = () => {
     const { data } = useResume();
     const score = calculateATSScore(data);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const [numPages, setNumPages] = useState(1);
+
+    // Dynamically measure the height of the resume and enforce physical page breaks
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            const instances = document.querySelectorAll('.resume-template-instance');
+            if (!instances.length) return;
+
+            const PAGE_HEIGHT = 1122; // Physical A4 height in pixels
+            const TOP_PADDING = 32; // Breathing room when pushed to next page
+            const BOTTOM_MARGIN = 32; // Standardized spacing buffer to prevent premature page breaking
+
+            instances.forEach(instance => {
+                // Target atomic text nodes to prevent individual lines from splitting in half
+                const nodes = instance.querySelectorAll('.break-inside-avoid, li, p, h2, h3, h4');
+                
+                // First pass: reset all margins
+                nodes.forEach(node => {
+                    (node as HTMLElement).style.marginTop = '0px';
+                });
+
+                // Second pass: apply pagination shifts (causes synchronous reflows to correctly cascade)
+                nodes.forEach(node => {
+                    const el = node as HTMLElement;
+                    const instanceRect = instance.getBoundingClientRect();
+                    const elRect = el.getBoundingClientRect();
+                    
+                    const offsetTop = elRect.top - instanceRect.top;
+                    const height = elRect.height;
+                    
+                    const topBoundary = Math.floor(offsetTop / PAGE_HEIGHT);
+                    const bottomBoundary = Math.floor((offsetTop + height - 1 + BOTTOM_MARGIN) / PAGE_HEIGHT);
+
+                    // If the element bridges across a page break (augmented by bottom margin buffer)
+                    if (bottomBoundary > topBoundary && height < PAGE_HEIGHT) {
+                        const nextPageStart = (topBoundary + 1) * PAGE_HEIGHT;
+                        const shift = (nextPageStart - offsetTop) + TOP_PADDING;
+                        el.style.marginTop = `${shift}px`;
+                    }
+                });
+            });
+
+            // Remeasure total layout height from the hidden unconstrained container
+            if (contentRef.current) {
+                const totalHeight = contentRef.current.scrollHeight;
+                const pages = Math.ceil(totalHeight / PAGE_HEIGHT);
+                setNumPages(pages > 0 ? pages : 1);
+            }
+        }, 100);
+
+        return () => clearTimeout(timer);
+    }, [data]); 
 
     const renderTemplate = () => {
         switch (data.templateId) {
@@ -48,9 +101,9 @@ const ResumePreview = () => {
     };
     
     return (
-        <div className="flex flex-col gap-8 w-full max-w-[850px]">
+        <div className="flex flex-col gap-10 w-full max-w-[850px] relative">
             {/* 🛡️ ATS Score Badge - Clay-Glass Hybrid Morphism */}
-            <div className="flex items-center justify-between p-6 rounded-[2.5rem] border border-slate-900/10 bg-white/40 backdrop-blur-2xl shadow-[8px_8px_20px_rgba(180,160,140,0.1),-8px_-8px_20px_rgba(255,255,255,0.8),inset_0_-4px_10px_rgba(37,99,235,0.05),inset_0_4px_10px_rgba(255,255,255,0.4)] relative overflow-hidden group">
+            <div className="flex items-center justify-between p-6 rounded-[2.5rem] border border-slate-900/10 bg-white/40 backdrop-blur-2xl shadow-[8px_8px_20px_rgba(180,160,140,0.1),-8px_-8px_20px_rgba(255,255,255,0.8),inset_0_-4px_10px_rgba(37,99,235,0.05),inset_0_4px_10px_rgba(255,255,255,0.4)] relative overflow-hidden group shrink-0">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 <div className="flex flex-col gap-1 relative z-10">
                     <span className="text-[9px] font-black uppercase tracking-[0.2em] text-blue-500 flex items-center gap-1.5">
@@ -64,34 +117,37 @@ const ResumePreview = () => {
                 </div>
             </div>
 
-            {/* 📄 A4 High-Fidelity Paging Engine */}
-            <div className="w-full relative group/preview">
-                {/* Architectural Shadow Base */}
-                <div className="absolute inset-0 bg-slate-900/10 blur-3xl transform scale-90 translate-y-12 -z-10 opacity-30" />
-                
-                <div className="w-full relative bg-white shadow-[0_4px_20px_rgba(0,0,0,0.15),0_30px_100px_rgba(0,0,0,0.1)] rounded-[2.5rem] overflow-hidden isolate z-10 transition-all duration-500">
-                    <div className="w-full relative min-h-[1123px]">
-                        {renderTemplate()}
-                    </div>
-
-                    {/* 📐 Precision Break Overlays (A4 Simulation) */}
-                    {[1, 2, 3, 4].map(idx => (
-                        <React.Fragment key={idx}>
-                            <div 
-                                className="absolute left-0 w-full h-8 z-50 pointer-events-none flex items-center"
-                                style={{ top: `${idx * 1122 - 16}px` }}
-                            >
-                                {/* The physical break simulated with the workspace background color or a distinct contrast */}
-                                <div className="w-full h-4 bg-[#F7F3EE] shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),inset_0_-2px_4px_rgba(0,0,0,0.06)] scale-x-110" />
-                                
-                                {/* Aesthetic Page Number Tag */}
-                                <div className="absolute left-1/2 -translate-x-1/2 bg-white px-3 py-0.5 rounded-full border border-slate-200 shadow-sm text-[8px] font-black uppercase tracking-[0.2em] text-slate-300">
-                                   Page {idx + 1}
-                                </div>
-                            </div>
-                        </React.Fragment>
-                    ))}
+            {/* Hidden Measurement Container: Stretches exactly to parent width to measure true unconstrained height */}
+            <div style={{ position: 'absolute', visibility: 'hidden', zIndex: -50, top: 0, left: 0, right: 0, pointerEvents: 'none' }}>
+                <div ref={contentRef} className="w-full bg-white resume-template-instance">
+                    {renderTemplate()}
                 </div>
+            </div>
+
+            {/* 📄 A4 High-Fidelity Paging Engine - Slices into physical separated cards */}
+            <div className="w-full flex flex-col gap-12 group/preview pb-16">
+                {Array.from({ length: numPages }).map((_, idx) => (
+                    <div key={idx} className="w-full relative group">
+                        {/* Architectural Shadow Base for each page */}
+                        <div className="absolute inset-0 bg-slate-900/10 blur-3xl transform scale-90 translate-y-8 -z-10 opacity-30" />
+                        
+                        {/* Physical Page Box */}
+                        <div className="w-full relative bg-white shadow-[0_4px_24px_rgba(0,0,0,0.12),0_16px_56px_rgba(0,0,0,0.08)] rounded-[2.5rem] overflow-hidden isolate z-10 border-2 border-slate-300 h-[1122px] transition-all duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.16),0_24px_80px_rgba(0,0,0,0.12)]">
+                            
+                            {/* Dynamically translated content slice */}
+                            <div className="w-full absolute top-0 left-0 resume-template-instance" style={{ transform: `translateY(-${idx * 1122}px)` }}>
+                                {renderTemplate()}
+                            </div>
+                        </div>
+
+                        {/* Aesthetic Page Number Tag placed in the gap BETWEEN pages */}
+                        {numPages > 1 && idx < numPages - 1 && (
+                            <div className="absolute top-[calc(100%+24px)] left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#fdfbf9] px-4 py-1.5 rounded-full border-2 border-slate-200 shadow-sm text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 z-50">
+                               Page {idx + 1}
+                            </div>
+                        )}
+                    </div>
+                ))}
             </div>
         </div>
     );

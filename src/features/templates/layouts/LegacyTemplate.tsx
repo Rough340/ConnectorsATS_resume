@@ -55,7 +55,7 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
           {renderSection('experience', 'Experience', (
             <div className="flex flex-col gap-8">
               {data.experience.map((exp, idx) => (
-                <div key={exp.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                <div key={exp.id} className="flex flex-col gap-0.5">
                   <h3 className="text-[11px] font-black text-slate-900 uppercase tracking-tight">{exp.jobTitle}</h3>
                   <div className="text-[10px] font-black text-blue-500 uppercase tracking-tight">{exp.company}</div>
                   <div className="flex items-center gap-3 text-[9px] font-bold text-slate-400 uppercase tracking-tighter mt-0.5 mb-1.5">
@@ -74,7 +74,7 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
           {renderSection('internships', 'Internships', (
             <div className="flex flex-col gap-8">
               {data.internships.map(intern => (
-                <div key={intern.id} className="flex flex-col gap-1 break-inside-avoid">
+                <div key={intern.id} className="flex flex-col gap-1">
                   <h3 className="text-[11px] font-black text-slate-900 uppercase">{intern.role} / {intern.company}</h3>
                   <p className="text-[9px] font-bold text-slate-400 uppercase italic mb-1">{intern.startDate} - {intern.endDate}</p>
                   <p className="text-[10px] leading-[1.5] text-slate-600 italic">{intern.description}</p>
@@ -86,9 +86,20 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
           {renderSection('projects', 'Projects', (
             <div className="flex flex-col gap-6">
               {data.projects.map(proj => (
-                <div key={proj.id} className="flex flex-col gap-1 break-inside-avoid">
+                <div key={proj.id} className="flex flex-col gap-1">
                   <h3 className="text-[11px] font-black text-slate-900 uppercase leading-none">{proj.name}</h3>
-                  <p className="text-[10px] leading-[1.5] text-slate-600 font-medium">{proj.description}</p>
+                  {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[10px] leading-[1.5] text-slate-600 font-medium">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[10px] leading-[1.5] text-slate-600 font-medium">{proj.description}</p>
+                      )}
                 </div>
               ))}
             </div>
@@ -124,7 +135,7 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
           {renderSection('skills', 'Skills', (
             <div className="grid grid-cols-1 gap-y-2 pt-1">
                {data.skills.map(s => (
-                <div key={s.name} className="flex flex-col gap-1 break-inside-avoid">
+                <div key={s.name} className="flex flex-col gap-1">
                   <div className="flex justify-between items-center pr-2">
                      <span className="text-[9px] font-black text-slate-700 uppercase tracking-widest">{s.name}</span>
                      <div className="flex gap-1">
@@ -139,7 +150,7 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
           {renderSection('education', 'Education', (
             <div className="flex flex-col gap-4 mt-1">
                {data.education.map(edu => (
-                <div key={edu.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                <div key={edu.id} className="flex flex-col gap-0.5">
                    <h4 className="text-[10px] font-black text-slate-800 uppercase tracking-tight">{edu.degree}</h4>
                    <p className="text-[9px] font-black text-blue-500 uppercase">{edu.school}</p>
                    <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mt-1">📅 {edu.graduationDate}</p>
@@ -186,7 +197,7 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
           {renderSection('references', 'Testimony', (
             <div className="flex flex-col gap-6 pb-12">
                 {data.references.map(ref => (
-                    <div key={ref.id} className="flex flex-col gap-0.5 border-l-2 border-slate-400 pl-4 break-inside-avoid">
+                    <div key={ref.id} className="flex flex-col gap-0.5 border-l-2 border-slate-400 pl-4">
                         <h3 className="text-[10px] font-black text-slate-900 uppercase leading-none">{ref.name}</h3>
                         <p className="text-[9px] font-bold text-slate-400 italic mb-1">{ref.position} / {ref.company}</p>
                     </div>

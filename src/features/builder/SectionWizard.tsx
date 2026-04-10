@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useResume, Experience, Reference, Skill } from '@/context/ResumeContext';
+import { allSections } from '@/features/onboarding/SectionSelection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ChevronRight, ChevronLeft, Sparkles, Plus, Trash2, MapPin, Mail, Phone, User, Camera, Quote, Trophy, Star, BookOpen, Heart, ArrowLeft, Globe, Briefcase, ArrowUp } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Sparkles, Plus, Minus, Trash2, MapPin, Mail, Phone, User, Camera, Quote, Trophy, Star, BookOpen, Heart, ArrowLeft, Globe, Briefcase, ArrowUp } from 'lucide-react';
 import { optimizeBullet } from '@/lib/ai/local-ai';
 import { BackButton } from '@/components/ui/BackButton';
  
@@ -61,11 +63,56 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
     } = useResume();
     const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
     const [isOptimizing, setIsOptimizing] = useState(false);
+    const [mounted, setMounted] = useState(false);
+    const [hoveredSectionId, setHoveredSectionId] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     const activeSections = data.selectedSections;
     const currentSectionId = activeSections[currentSectionIndex];
+    const currentGlobalIndex = allSections.findIndex(s => s.id === currentSectionId);
+    
     const progress = ((currentSectionIndex + 1) / activeSections.length) * 100;
+
+    const navToTimelineSection = (id: string) => {
+        if (!activeSections.includes(id)) return;
+        const idx = activeSections.indexOf(id);
+        setCurrentSectionIndex(idx);
+    };
+
+    const toggleTimelineSection = (id: string, e: React.MouseEvent) => {
+        e.stopPropagation();
+        const sectionDef = allSections.find(s => s.id === id);
+        if (sectionDef?.mandatory) return;
+
+        let newActiveSections = [...activeSections];
+        if (newActiveSections.includes(id)) {
+            newActiveSections = newActiveSections.filter(s => s !== id);
+        } else {
+            newActiveSections.push(id);
+            // Re-sort based on allSections original order
+            newActiveSections.sort((a, b) => 
+                allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
+            );
+        }
+
+        updateData({ selectedSections: newActiveSections });
+
+        // Fix the currentSectionIndex if needed
+        if (id === currentSectionId && activeSections.includes(id)) {
+            // we removed the active section, fall back
+            setCurrentSectionIndex(Math.max(0, currentSectionIndex - 1));
+        } else {
+            // find where the current section ended up in the new array
+            const newIndex = newActiveSections.indexOf(currentSectionId);
+            if (newIndex !== -1) {
+                setCurrentSectionIndex(newIndex);
+            }
+        }
+    };
 
     // Log to debug indexing if needed
     // console.log('Current Step:', currentSectionIndex, 'Id:', currentSectionId);
@@ -420,19 +467,64 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                     <div className="flex items-center gap-1.5 ml-2">
                                         <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Description</label>
                                     </div>
-                                    <Textarea 
-                                        className="min-h-[100px] bg-white/40 border-2 border-slate-400 rounded-3xl p-6 text-sm focus-visible:ring-slate-400 placeholder:text-slate-400 shadow-sm"
-                                        value={proj.description}
-                                        placeholder="Describe the project logic and your implementation scope..."
-                                        onChange={(e) => updateProject(proj.id, { description: e.target.value })}
-                                    />
+                                    <div className="flex flex-col gap-3 mt-4">
+                                        {proj.description.map((point, idx) => (
+                                            <div key={idx} className="flex items-start justify-between p-4 glass rounded-[1.5rem] bg-white/40 group/point">
+                                                <div className="flex gap-3">
+                                                    <span className="text-blue-500 font-black pt-1">•</span>
+                                                    <span className="text-sm font-medium text-slate-600 leading-relaxed">{point}</span>
+                                                </div>
+                                                <button 
+                                                    onClick={() => {
+                                                        const nextPoints = [...proj.description];
+                                                        nextPoints.splice(idx, 1);
+                                                        updateProject(proj.id, { description: nextPoints });
+                                                    }}
+                                                    className="opacity-0 group-hover/point:opacity-100 transition-opacity p-1 hover:text-red-500"
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div className="relative group mt-2">
+                                        <Input 
+                                            id={`project-description-input-${proj.id}`}
+                                            className="h-16 bg-white/80 border-2 border-slate-400 rounded-[2rem] pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 focus-visible:ring-slate-400 shadow-sm w-full"
+                                            placeholder="Add a project detail (e.g. Developed a React frontend...)"
+                                            onKeyDown={(e: any) => {
+                                                if (e.key === 'Enter' && e.target.value) {
+                                                    e.preventDefault();
+                                                    updateProject(proj.id, { 
+                                                        description: [...proj.description, e.target.value] 
+                                                    });
+                                                    e.target.value = '';
+                                                }
+                                            }}
+                                        />
+                                        <button 
+                                            onClick={() => {
+                                                const input = document.getElementById(`project-description-input-${proj.id}`) as HTMLInputElement;
+                                                if (input && input.value) {
+                                                    updateProject(proj.id, { 
+                                                        description: [...proj.description, input.value] 
+                                                    });
+                                                    input.value = '';
+                                                }
+                                            }}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                                        >
+                                            <ArrowUp className="w-6 h-6 text-white" />
+                                        </button>
+                                    </div>
                                 </div>
                                 <button onClick={() => removeProject(proj.id)} className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5 ml-2 mt-4 mt-6">
                                     <Trash2 className="w-4 h-4" /> Remove Project
                                 </button>
                             </div>
                         ))}
-                        <button onClick={() => addProject({ id: Date.now().toString(), name: '', description: '', link: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                        <button onClick={() => addProject({ id: Date.now().toString(), name: '', description: [], link: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
                             <Plus className="w-4 h-4" /> Add Project
                         </button>
                     </div>
@@ -602,6 +694,91 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                     {currentSectionIndex === activeSections.length - 1 ? 'Finalize' : 'Continue'}
                 </button>
             </div>
+
+            {/* 📍 Right-Hand Floating Timeline HUD (Rendered outside to escape layout bounds) */}
+            {mounted && createPortal(
+                <div className="fixed right-6 lg:right-8 xl:right-12 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 z-[100] xl:flex hidden pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar-wizard px-16 py-4 group/timeline">
+                    {/* The elegant connecting line */}
+                    <div className="absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-[2.5px] bg-slate-200 -z-10" />
+                    
+                    {/* 🏷️ Central Vertical Section Name (Vertical Center of Line) */}
+                    {(hoveredSectionId !== null || currentSectionId) && (
+                        <div className="absolute left-[70%] top-1/2 -translate-y-1/2 whitespace-nowrap [writing-mode:vertical-rl] [text-orientation:upright] pointer-events-none drop-shadow-sm select-none">
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={hoveredSectionId || currentSectionId}
+                                    initial={{ opacity: 0, scale: 0.9, x: 10 }}
+                                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                                    exit={{ opacity: 0, scale: 1.1, x: -10 }}
+                                    transition={{ duration: 0.3, ease: "easeOut" }}
+                                    className={`text-2xl font-black uppercase tracking-[0.4em] ${
+                                        hoveredSectionId !== null ? 'text-slate-400' : 'text-blue-600'
+                                    }`}
+                                >
+                                    {(hoveredSectionId || currentSectionId).replace('_', ' ')}
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    )}
+
+                    {allSections.map((section, idx) => {
+                        const isSelected = activeSections.includes(section.id);
+                        const isActive = section.id === currentSectionId;
+                        const isCompleted = isSelected && activeSections.indexOf(section.id) < currentSectionIndex;
+                        const isHovered = hoveredSectionId === section.id;
+                        
+                        return (
+                            <div 
+                                key={section.id} 
+                                onMouseEnter={() => setHoveredSectionId(section.id)}
+                                onMouseLeave={() => setHoveredSectionId(null)}
+                                className="relative flex items-center justify-center h-10 w-10 shrink-0 group"
+                            >
+                                {/* Invisible Hover Bridge (prevents mouseLeave when moving to button) */}
+                                <div className="absolute right-0 w-24 h-full z-0" />
+
+                                <button 
+                                    onClick={() => navToTimelineSection(section.id)}
+                                    className={`relative z-10 flex items-center justify-center outline-none h-full w-full ${!isSelected ? 'cursor-default' : 'cursor-pointer'}`}
+                                >
+                                    {/* Circle Node */}
+                                    <div className={`transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-full flex items-center justify-center ${
+                                        isActive 
+                                            ? 'w-10 h-10 bg-[#F7F3EE] border-[3px] border-blue-600 shadow-[0_0_30px_rgba(37,99,235,0.2)] z-10' 
+                                            : isSelected
+                                                ? isCompleted 
+                                                    ? 'w-6 h-6 bg-[#F7F3EE] border-[2px] border-green-500 hover:bg-green-50 hover:scale-110' 
+                                                    : 'w-6 h-6 bg-[#F7F3EE] border-[2px] border-green-500 hover:bg-green-50 hover:scale-110'
+                                                : 'w-6 h-6 bg-transparent border-[2px] border-slate-800 hover:scale-110'
+                                    }`}>
+                                        {/* Inner target dot for active state */}
+                                        {isActive && (
+                                            <div className="w-3 h-3 bg-blue-600 rounded-full" />
+                                        )}
+                                    </div>
+                                </button>
+
+                                {/* Dynamic Hover Add/Remove Button */}
+                                {!section.mandatory && isHovered && (
+                                    <div className="absolute right-[3rem] z-20 flex items-center justify-center cursor-pointer" onClick={(e) => toggleTimelineSection(section.id, e)}>
+                                        <motion.button 
+                                            initial={{ opacity: 0, scale: 0.5, x: 10 }}
+                                            animate={{ opacity: 1, scale: 1, x: 0 }}
+                                            exit={{ opacity: 0, scale: 0.5, x: 10 }}
+                                            className={`flex items-center justify-center w-6 h-6 rounded-full text-white shadow-lg transition-transform hover:scale-110 active:scale-95 cursor-pointer ${
+                                                isSelected ? 'bg-red-500 shadow-red-500/20' : 'bg-blue-600 shadow-blue-600/20'
+                                            }`}
+                                        >
+                                            {isSelected ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                                        </motion.button>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>,
+                document.body
+            )}
 
             <style jsx global>{`
                 .custom-scrollbar-wizard::-webkit-scrollbar {

@@ -60,7 +60,7 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
         {renderSection('experience', 'Professional Trajectory', (
           <div className="flex flex-col gap-14 group">
             {data.experience.map(exp => (
-              <div key={exp.id} className="flex flex-col gap-3 relative pl-8 border-l-2 border-slate-400 break-inside-avoid">
+              <div key={exp.id} className="flex flex-col gap-3 relative pl-8 border-l-2 border-slate-400">
                 <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-900 border-4 border-white shadow-sm" />
                 <div className="flex justify-between items-baseline mb-1">
                    <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight italic">{exp.jobTitle}</h3>
@@ -80,7 +80,7 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
         {renderSection('internships', 'Early Milestones', (
           <div className="flex flex-col gap-10">
             {data.internships.map(intern => (
-              <div key={intern.id} className="flex flex-col gap-2 break-inside-avoid">
+              <div key={intern.id} className="flex flex-col gap-2">
                  <h3 className="text-lg font-black text-slate-800 uppercase tracking-tight italic">{intern.role} / {intern.company}</h3>
                  <p className="text-[12px] leading-[1.7] text-slate-500 font-serif italic border-l-4 border-slate-400 pl-6">{intern.description}</p>
               </div>
@@ -91,9 +91,20 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
         {renderSection('projects', 'Key Initiatives', (
           <div className="flex flex-col gap-10">
             {data.projects.map(proj => (
-              <div key={proj.id} className="flex flex-col gap-2 relative break-inside-avoid">
+              <div key={proj.id} className="flex flex-col gap-2 relative">
                  <h3 className="text-lg font-black text-slate-800 uppercase tracking-tight italic">{proj.name}</h3>
-                 <p className="text-[13px] leading-[1.7] text-slate-600 font-serif">{proj.description}</p>
+                 {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[13px] leading-[1.7] text-slate-600 font-serif">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[13px] leading-[1.7] text-slate-600 font-serif">{proj.description}</p>
+                      )}
               </div>
             ))}
           </div>
@@ -102,7 +113,7 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
         {renderSection('education', 'Academic Foundation', (
           <div className="grid grid-cols-2 gap-10">
              {data.education.map(edu => (
-                <div key={edu.id} className="flex flex-col gap-1 break-inside-avoid">
+                <div key={edu.id} className="flex flex-col gap-1">
                    <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-widest leading-none mb-1">{edu.degree}</h3>
                    <p className="text-[11px] font-serif font-black text-slate-400 uppercase tracking-tighter italic">{edu.school}</p>
                    <p className="text-[9px] font-sans font-black text-slate-400 uppercase mt-2">Class of {edu.graduationDate}</p>
@@ -114,7 +125,7 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
         {renderSection('skills', 'Core Competencies', (
           <div className="grid grid-cols-2 gap-x-20 gap-y-6 pt-2 font-sans">
              {data.skills.map((skill, i) => (
-              <div key={i} className="flex items-center justify-between border-b border-slate-400 pb-2 break-inside-avoid">
+              <div key={i} className="flex items-center justify-between border-b border-slate-400 pb-2">
                  <span className="text-[11px] font-black uppercase text-slate-500 tracking-widest">{skill.name}</span>
                  <span className="text-[10px] font-black text-blue-500">{skill.level}/5</span>
               </div>
@@ -181,7 +192,7 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
             {renderSection('references', 'Testimony', (
                <div className="flex flex-col gap-8 pb-12 mt-2">
                  {data.references.map(ref => (
-                   <div key={ref.id} className="flex flex-col gap-0.5 border-l-4 border-slate-400 pl-4 break-inside-avoid">
+                   <div key={ref.id} className="flex flex-col gap-0.5 border-l-4 border-slate-400 pl-4">
                      <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-wide leading-none">{ref.name}</h4>
                      <p className="text-[9px] font-bold text-slate-400 mb-1 italic tracking-tight">{ref.position} / {ref.company}</p>
                      <p className="text-[9px] font-black text-slate-400">{ref.email}</p>

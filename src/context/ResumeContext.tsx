@@ -25,7 +25,7 @@ export interface Education {
 export interface Project {
   id: string;
   name: string;
-  description: string;
+  description: string[];
   link?: string;
 }
 

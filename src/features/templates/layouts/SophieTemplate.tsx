@@ -70,7 +70,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
             {renderSidebarSection('skills', 'Skills', (
               <div className="flex flex-col gap-4 px-6 items-center">
                 {data.skills.map((skill, i) => (
-                  <div key={i} className="flex flex-col gap-2 w-full max-w-[140px] break-inside-avoid">
+                  <div key={i} className="flex flex-col gap-2 w-full max-w-[140px]">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-700">{skill.name}</div>
                     <div className="h-[2.5px] w-full bg-slate-900/5 rounded-full overflow-hidden">
                       <div className="h-full bg-slate-900 rounded-full" style={{ width: `${(skill.level / 5) * 100}%` }} />
@@ -126,7 +126,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
               <div className="flex flex-col gap-12 relative">
                 <div className="absolute left-[11.5px] top-4 bottom-0 w-[1px] bg-slate-300" />
                 {data.experience.map(exp => (
-                  <div key={exp.id} className="flex flex-col gap-6 pl-10 relative break-inside-avoid">
+                  <div key={exp.id} className="flex flex-col gap-6 pl-10 relative">
                     <div className="absolute left-0 top-1 w-6 h-6 flex items-center justify-center bg-white z-10">
                       <div className="w-2.5 h-2.5 rounded-full border border-slate-900 bg-white" />
                     </div>
@@ -147,9 +147,20 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
             {renderMainSection('projects', 'Projects', <Globe size={11} className="text-white" />, (
               <div className="flex flex-col gap-8 pl-10">
                 {data.projects.map(proj => (
-                  <div key={proj.id} className="flex flex-col gap-1 break-inside-avoid">
+                  <div key={proj.id} className="flex flex-col gap-1">
                     <h3 className="text-[11px] font-black text-slate-900 uppercase tracking-wide">{proj.name}</h3>
-                    <p className="text-[11px] leading-[1.75] text-slate-500 font-bold italic opacity-70">{proj.description}</p>
+                    {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.75] text-slate-500 font-bold italic opacity-70">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[11px] leading-[1.75] text-slate-500 font-bold italic opacity-70">{proj.description}</p>
+                      )}
                   </div>
                 ))}
             </div>
@@ -158,7 +169,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
             {renderMainSection('internships', 'Internship', <Rocket size={11} className="text-white" />, (
               <div className="flex flex-col gap-8 pl-10">
                 {data.internships.map(intern => (
-                  <div key={intern.id} className="flex flex-col gap-1 break-inside-avoid">
+                  <div key={intern.id} className="flex flex-col gap-1">
                     <h3 className="text-[11px] font-black text-slate-900 uppercase">{intern.role} / {intern.company}</h3>
                     <p className="text-[11px] leading-[1.75] text-slate-500 font-bold">{intern.description}</p>
                   </div>
@@ -169,7 +180,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
             {renderMainSection('education', 'Education', <GraduationCap size={12} className="text-white" />, (
               <div className="flex flex-col gap-8 pl-10">
                 {data.education.map(edu => (
-                  <div key={edu.id} className="flex flex-col gap-1.5 break-inside-avoid">
+                  <div key={edu.id} className="flex flex-col gap-1.5">
                     <h3 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">{edu.degree} — {edu.school}</h3>
                     <p className="text-[10px] font-black text-slate-400 mt-1 uppercase tracking-widest italic">{edu.graduationDate}</p>
                   </div>
@@ -206,7 +217,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
                 {renderMainSection('references', 'Testimony', <Quote size={11} className="text-white" />, (
                   <div className="flex flex-col gap-8 pb-12">
                       {data.references.map(ref => (
-                          <div key={ref.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                          <div key={ref.id} className="flex flex-col gap-0.5">
                               <h3 className="text-[11px] font-black text-slate-900 uppercase tracking-wide">{ref.name}</h3>
                               <p className="text-[9px] font-bold text-slate-400 italic leading-none">{ref.position} — {ref.company}</p>
                           </div>

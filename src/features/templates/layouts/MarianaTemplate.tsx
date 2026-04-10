@@ -64,7 +64,7 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
         {renderSidebarSection('education', 'Education', (
           <div className="flex flex-col gap-8">
              {data.education.map(edu => (
-              <div key={edu.id} className="flex flex-col gap-2 break-inside-avoid">
+              <div key={edu.id} className="flex flex-col gap-2">
                  <p className="text-[10px] font-bold text-slate-400">{edu.graduationDate}</p>
                  <p className="text-[11px] font-black uppercase text-white tracking-wide">{edu.degree}</p>
                  <p className="text-[11px] text-slate-400 italic">{edu.school}</p>
@@ -75,7 +75,7 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
 
         {renderSidebarSection('skills', 'Expertise', (
           <ul className="flex flex-col gap-2 text-[11px] text-slate-300 list-disc ml-4">
-             {data.skills.map((skill, i) => <li key={i} className="break-inside-avoid">{skill.name}</li>)}
+             {data.skills.map((skill, i) => <li key={i} className="">{skill.name}</li>)}
           </ul>
         ))}
 
@@ -130,7 +130,7 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
         {renderMainSection('experience', 'Experience', (
           <div className="flex flex-col gap-12">
              {data.experience.map(exp => (
-              <div key={exp.id} className="flex flex-col gap-2 relative pl-8 border-l border-slate-400 break-inside-avoid">
+              <div key={exp.id} className="flex flex-col gap-2 relative pl-8 border-l border-slate-400">
                   <div className="absolute top-2 -left-1.5 w-3 h-3 rounded-full border-2 border-slate-400 bg-white" />
                   <div className="flex justify-between items-baseline mb-2">
                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-[0.2em]">{exp.startDate} - {exp.endDate}</span>
@@ -152,7 +152,7 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
         {renderMainSection('internships', 'Internships', (
           <div className="flex flex-col gap-8">
              {data.internships.map(intern => (
-              <div key={intern.id} className="flex flex-col gap-2 break-inside-avoid">
+              <div key={intern.id} className="flex flex-col gap-2">
                   <h3 className="text-lg font-black text-slate-800 uppercase tracking-wide">{intern.role} / {intern.company}</h3>
                   <p className="text-[11px] leading-[1.8] text-slate-500 italic uppercase">{intern.description}</p>
               </div>
@@ -163,9 +163,20 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
         {renderMainSection('projects', 'Projects', (
           <div className="flex flex-col gap-8">
              {data.projects.map(proj => (
-              <div key={proj.id} className="flex flex-col gap-1 break-inside-avoid">
+              <div key={proj.id} className="flex flex-col gap-1">
                   <h3 className="text-lg font-black text-slate-800 uppercase tracking-wide">{proj.name}</h3>
-                  <p className="text-[11px] leading-[1.8] text-slate-500 font-medium">{proj.description}</p>
+                  {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.8] text-slate-500 font-medium">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[11px] leading-[1.8] text-slate-500 font-medium">{proj.description}</p>
+                      )}
               </div>
              ))}
           </div>
@@ -200,7 +211,7 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
             {renderMainSection('references', 'Reference', (
               <div className="flex flex-row flex-wrap gap-10 mt-2">
                  {data.references.map(ref => (
-                  <div key={ref.id} className="flex flex-col gap-1 break-inside-avoid">
+                  <div key={ref.id} className="flex flex-col gap-1">
                      <h4 className="text-sm font-black text-slate-800 uppercase tracking-wide">{ref.name}</h4>
                      <p className="text-[10px] font-bold text-slate-400 uppercase italic">{ref.position} / {ref.company}</p>
                      <p className="text-[10px] text-slate-500 mt-1">{ref.email}</p>

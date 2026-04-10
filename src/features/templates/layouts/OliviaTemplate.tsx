@@ -69,7 +69,7 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
           {renderSidebarSection('education', 'Education', 'E', (
             <div className="flex flex-col gap-8 font-sans">
               {data.education.map(edu => (
-                <div key={edu.id} className="flex flex-col gap-1 break-inside-avoid">
+                <div key={edu.id} className="flex flex-col gap-1">
                   <span className="text-[10px] font-bold text-slate-400">{edu.graduationDate}</span>
                   <span className="text-[11px] font-black uppercase text-slate-700">{edu.school}</span>
                   <p className="text-[11px] text-slate-500 italic">{edu.degree}</p>
@@ -80,7 +80,7 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
 
           {renderSidebarSection('skills', 'Skills', 'S', (
             <ul className="flex flex-col gap-2 text-[11px] text-slate-500 font-sans list-disc ml-4">
-              {data.skills.map((skill, i) => <li key={i} className="break-inside-avoid">{skill.name}</li>)}
+              {data.skills.map((skill, i) => <li key={i} className="">{skill.name}</li>)}
             </ul>
           ))}
 
@@ -123,7 +123,7 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
           {renderMainSection('experience', 'Experience', 'W', (
             <div className="flex flex-col gap-10 font-sans">
                {data.experience.map(exp => (
-                 <div key={exp.id} className="flex flex-col gap-2 relative break-inside-avoid">
+                 <div key={exp.id} className="flex flex-col gap-2 relative">
                     <div className="flex justify-between items-baseline mb-1">
                       <span className="text-[13px] font-black uppercase text-slate-800">{exp.company}</span>
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{exp.startDate} - {exp.endDate}</span>
@@ -142,9 +142,20 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
           {renderMainSection('projects', 'Projects', 'R', (
             <div className="flex flex-col gap-8 font-sans">
                {data.projects.map(proj => (
-                 <div key={proj.id} className="flex flex-col gap-1 break-inside-avoid">
+                 <div key={proj.id} className="flex flex-col gap-1">
                     <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-wide">{proj.name}</h3>
-                    <p className="text-[11px] leading-[1.7] text-slate-600">{proj.description}</p>
+                    {Array.isArray(proj.description) ? (
+                        <ul className="flex flex-col gap-1 mt-1">
+                          {proj.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.7] text-slate-600">
+                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-[11px] leading-[1.7] text-slate-600">{proj.description}</p>
+                      )}
                  </div>
                ))}
             </div>
@@ -153,7 +164,7 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
           {renderMainSection('internships', 'Internships', 'I', (
             <div className="flex flex-col gap-8 font-sans">
                {data.internships.map(intern => (
-                <div key={intern.id} className="flex flex-col gap-1 break-inside-avoid">
+                <div key={intern.id} className="flex flex-col gap-1">
                   <h3 className="text-[12px] font-black text-slate-800 uppercase tracking-wide">{intern.role} / {intern.company}</h3>
                   <p className="text-[10px] text-slate-400 italic mb-2">{intern.startDate} - {intern.endDate}</p>
                   <p className="text-[11px] leading-[1.7] text-slate-600">{intern.description}</p>
@@ -162,10 +173,17 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
             </div>
           ))}
 
-          <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12">
+          {(() => {
+            const bottomSections = ['certifications', 'achievements', 'leadership', 'publications', 'volunteering', 'affiliations', 'references'];
+            const activeBottomCount = bottomSections.filter(id => isSelected(id)).length;
+            
+            if (activeBottomCount === 0) return null;
+
+            return (
+              <div className={`grid ${activeBottomCount === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-x-12 gap-y-12 pb-12`}>
             {renderMainSection('certifications', 'Certification', 'C', (
               <ul className="flex flex-col gap-2 list-disc ml-4 font-sans text-slate-500">
-                {data.certifications.map((cert, i) => <li key={i}>{cert}</li>)}
+                {data.certifications.map((cert, i) => <li key={i} className="text-[11px] leading-[1.7] text-slate-600">{cert}</li>)}
               </ul>
             ))}
             {renderMainSection('achievements', 'Achievements', 'A', (
@@ -196,7 +214,7 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
             {renderMainSection('references', 'References', 'Q', (
               <div className="flex flex-col gap-6 font-sans">
                 {data.references.map(ref => (
-                  <div key={ref.id} className="flex flex-col gap-0.5 break-inside-avoid">
+                  <div key={ref.id} className="flex flex-col gap-0.5">
                     <h4 className="text-[12px] font-black text-slate-800 uppercase leading-none">{ref.name}</h4>
                     <p className="text-[10px] font-bold text-slate-400 italic mb-1">{ref.position} / {ref.company}</p>
                     <p className="text-[10px] font-black text-slate-400">{ref.email}</p>
@@ -205,6 +223,8 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
               </div>
             ))}
           </div>
+            );
+          })()}
         </main>
       </div>
     </div>
