@@ -588,7 +588,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                 </button>
                             </div>
                         ))}
-                        <button onClick={() => addAchievement({ id: Date.now().toString(), title: '', awardDate: '', description: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
+                        <button onClick={() => addAchievement({ id: Date.now().toString(), title: '', date: '', venue: '', description: '' })} className="w-full h-20 border-2 border-dashed border-slate-400 rounded-[2.5rem] flex items-center justify-center gap-3 text-slate-500 text-[10px] uppercase font-black tracking-widest">
                             <Plus className="w-4 h-4" /> Add Achievement
                         </button>
                     </div>
@@ -925,10 +925,10 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                             onClick={async () => {
                                                 setIsOptimizing(true);
                                                 const consolidated = lead.description.join(' ');
-                                                const optimized = await optimizeBullet('lead', consolidated);
+                                                const optimized = await optimizeBullet(consolidated);
                                                 if (optimized) {
                                                     // Simple heuristic: split back into bullets if AI returned a list
-                                                    const points = optimized.split('\n').filter(p => p.trim()).map(p => p.replace(/^[•\-\*]\s*/, '').trim());
+                                                    const points = optimized.split('\n').filter((p: string) => p.trim()).map((p: string) => p.replace(/^[•\-\*]\s*/, '').trim());
                                                     updateLeadership(lead.id, { description: points });
                                                 }
                                                 setIsOptimizing(false);
@@ -959,7 +959,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                                                         <button 
                                                             onClick={async () => {
                                                                 setIsOptimizing(true);
-                                                                const optimized = await optimizeBullet('lead', point);
+                                                                const optimized = await optimizeBullet(point);
                                                                 if (optimized) {
                                                                     const next = [...lead.description];
                                                                     next[i] = optimized;

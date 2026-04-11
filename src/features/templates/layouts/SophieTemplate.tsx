@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
-import { MapPin, Mail, Phone, Globe, User, Briefcase, GraduationCap, Rocket, Quote, Link } from 'lucide-react';
+import { MapPin, Mail, Phone, Globe, User, Briefcase, GraduationCap, Rocket, Quote, Link, Heart, Award, BookOpen } from 'lucide-react';
 
 export const SophieTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -124,11 +124,11 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
               </div>
             ))}
 
-            {renderSidebarSection('affiliations', 'Members', (
-              <div className="flex flex-col gap-2 text-[9px] font-black text-slate-400 uppercase tracking-tighter leading-none">
-                {data.affiliations.map((aff, i) => <p key={i}>{aff}</p>)}
-              </div>
-            ))}
+
+
+
+
+
         </aside>
 
         {/* Right Main Column */}
@@ -217,7 +217,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
             ))}
 
             <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12 pl-10">
-                {renderMainSection('achievements', 'Honors', (
+                {renderMainSection('achievements', 'Honors', <Award size={12} className="text-white" />, (
             <div className="flex flex-col gap-6 font-sans">
               {data.achievements.map(ach => (
                 <div key={ach.id} className="flex flex-col gap-1.5">
@@ -258,7 +258,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
               ))}
             </div>
           ))}
-                {renderMainSection('publications', 'Research', (
+                {renderMainSection('publications', 'Research', <BookOpen size={12} className="text-white" />, (
             <div className="flex flex-col gap-6 font-sans">
               {data.publications.map(pub => (
                 <div key={pub.id} className="flex flex-col gap-1.5">
@@ -285,7 +285,7 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
               ))}
             </div>
           ))}
-                {renderMainSection('volunteering', 'Volunteering', 'V', (
+                {renderMainSection('volunteering', 'Volunteering', <Heart size={11} className="text-white" />, (
             <div className="flex flex-col gap-6 font-sans">
               {data.volunteering.map(vol => (
                 <div key={vol.id} className="flex flex-col gap-1">

@@ -291,7 +291,7 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
               ))}
             </div>
           ))}
-            {renderMainSection('volunteering', 'Volunteering', 'V', (
+            {renderMainSection('volunteering', 'Volunteering', (
             <div className="flex flex-col gap-6 font-sans">
               {data.volunteering.map(vol => (
                 <div key={vol.id} className="flex flex-col gap-1">

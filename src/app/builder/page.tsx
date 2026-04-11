@@ -5,6 +5,7 @@ import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
 import { useResume } from '@/context/ResumeContext';
 import { TemplateGrid } from '@/features/templates/TemplateGrid';
 import { SectionSelection } from '@/features/onboarding/SectionSelection';
+import { RoleSelection } from '@/features/onboarding/RoleSelection';
 import { SectionWizard } from '@/features/builder/SectionWizard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateATSScore } from '@/lib/ats-scoring';
@@ -160,13 +161,13 @@ const ResumePreview = () => {
 };
 
 export default function BuilderPage() {
-  const [step, setStep] = useState<'template' | 'sections' | 'form'>('template');
+  const [step, setStep] = useState<'template' | 'sections' | 'role' | 'form'>('template');
 
   const renderStep = () => {
     switch (step) {
       case 'template':
         return (
-          <div className="flex flex-col gap-10 h-full">
+          <div className="flex flex-col gap-10 flex-1 min-h-0">
             <header className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
                  <div className="w-10 h-1 font-black bg-blue-600 rounded-full" />
@@ -180,7 +181,7 @@ export default function BuilderPage() {
         );
       case 'sections':
         return (
-          <div className="flex flex-col gap-10 h-full">
+          <div className="flex flex-col gap-10 flex-1 min-h-0">
             <header className="flex flex-col gap-3">
               <div className="flex items-center gap-6 mb-2">
                 <BackButton onClick={() => setStep('template')} />
@@ -192,13 +193,30 @@ export default function BuilderPage() {
               <h1 className="text-6xl font-black tracking-tighter uppercase leading-[0.9]">Define<br />Flow.</h1>
               <p className="text-slate-400 font-bold text-lg max-w-sm tracking-tight leading-snug">Personalize your journey by selecting the sections that highlight your strengths.</p>
             </header>
-            <SectionSelection onContinueAction={() => setStep('form')} />
+            <SectionSelection onContinueAction={() => setStep('role')} />
+          </div>
+        );
+      case 'role':
+        return (
+          <div className="flex flex-col gap-8 flex-1 min-h-0">
+            <header className="flex flex-col gap-3">
+              <div className="flex items-center gap-6 mb-2">
+                <BackButton onClick={() => setStep('sections')} />
+                <div className="flex items-center gap-2">
+                   <div className="w-10 h-1 font-black bg-emerald-600 rounded-full" />
+                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">Step 03</span>
+                </div>
+              </div>
+              <h1 className="text-6xl font-black tracking-tighter uppercase leading-[0.9]">Target<br />Role.</h1>
+              <p className="text-slate-400 font-bold text-lg max-w-sm tracking-tight leading-snug">Select the role you&#39;re applying for. Your ATS score will be optimized for this role.</p>
+            </header>
+            <RoleSelection onContinueAction={() => setStep('form')} />
           </div>
         );
       case 'form':
         return (
           <div className="h-full flex flex-col">
-            <SectionWizard onBackToSectionsAction={() => setStep('sections')} />
+            <SectionWizard onBackToSectionsAction={() => setStep('role')} />
           </div>
         );
     }

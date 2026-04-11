@@ -66,7 +66,7 @@ export const SectionSelection = ({ onContinueAction }: { onContinueAction: () =>
   };
 
   return (
-    <div className="flex flex-col h-full overflow-hidden">
+    <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
       {/* 📜 Scrollable Section Grid */}
       <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar-sections pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-1">

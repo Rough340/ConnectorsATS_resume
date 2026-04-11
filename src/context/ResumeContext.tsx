@@ -135,6 +135,8 @@ export interface ResumeData {
   interests: string[];
   portfolio: { name: string; url: string }[];
   affiliations: Affiliation[];
+  targetRole: string;
+  targetRoleType: 'job' | 'internship' | '';
   templateId: string;
   selectedSections: string[];
 }
@@ -169,6 +171,9 @@ interface ResumeContextType {
   updateAffiliation: (id: string, aff: Partial<Affiliation>) => void;
   removeAffiliation: (id: string) => void;
   addCertification: (cert: string) => void;
+  updateCertification: (index: number, cert: string) => void;
+  removeCertification: (index: number) => void;
+  addProject: (proj: Project) => void;
   updateProject: (id: string, proj: Partial<Project>) => void;
   removeProject: (id: string) => void;
   addInternship: (intern: Internship) => void;
@@ -244,6 +249,8 @@ const defaultData: ResumeData = {
   interests: [],
   portfolio: [],
   affiliations: [],
+  targetRole: '',
+  targetRoleType: '',
   templateId: 'olivia',
   selectedSections: ['contact', 'summary', 'skills', 'experience', 'education'],
 };
