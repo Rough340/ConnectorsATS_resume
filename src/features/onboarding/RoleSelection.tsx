@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useResume } from '@/context/ResumeContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, GraduationCap, Search, Sparkles, ChevronRight, ArrowUp } from 'lucide-react';
+import { Briefcase, GraduationCap, Search, Sparkles, ChevronRight, ArrowUp, Rocket, Check } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 const JOB_ROLES = [
@@ -52,18 +52,24 @@ const INTERNSHIP_ROLES = [
   'Teaching Assistant Intern',
 ];
 
+const GENERAL_ROLES = [
+  'Student',
+  'Professional',
+];
+
 export const RoleSelection = ({ onContinueAction }: { onContinueAction: () => void }) => {
   const { data, updateData } = useResume();
-  const [activeTab, setActiveTab] = useState<'job' | 'internship'>('job');
+  const [activeTab, setActiveTab] = useState<'general' | 'job' | 'internship'>('general');
   const [showOtherInput, setShowOtherInput] = useState(false);
   const [customRole, setCustomRole] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [addedGeneralRoles, setAddedGeneralRoles] = useState<string[]>([]);
   const [addedJobRoles, setAddedJobRoles] = useState<string[]>([]);
   const [addedInternshipRoles, setAddedInternshipRoles] = useState<string[]>([]);
 
   const currentRoles = [
-    ...(activeTab === 'job' ? JOB_ROLES : INTERNSHIP_ROLES),
-    ...(activeTab === 'job' ? addedJobRoles : addedInternshipRoles)
+    ...(activeTab === 'general' ? GENERAL_ROLES : activeTab === 'job' ? JOB_ROLES : INTERNSHIP_ROLES),
+    ...(activeTab === 'general' ? addedGeneralRoles : activeTab === 'job' ? addedJobRoles : addedInternshipRoles)
   ];
   const filteredRoles = searchQuery
     ? currentRoles.filter(r => r.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -96,7 +102,11 @@ export const RoleSelection = ({ onContinueAction }: { onContinueAction: () => vo
     if (!customRole.trim()) return;
     
     const roleToAdd = customRole.trim();
-    if (activeTab === 'job') {
+    if (activeTab === 'general') {
+      if (!GENERAL_ROLES.includes(roleToAdd) && !addedGeneralRoles.includes(roleToAdd)) {
+        setAddedGeneralRoles(prev => [...prev, roleToAdd]);
+      }
+    } else if (activeTab === 'job') {
       if (!JOB_ROLES.includes(roleToAdd) && !addedJobRoles.includes(roleToAdd)) {
         setAddedJobRoles(prev => [...prev, roleToAdd]);
       }
@@ -121,6 +131,17 @@ export const RoleSelection = ({ onContinueAction }: { onContinueAction: () => vo
     <div className="flex flex-col gap-8 flex-1 min-h-0">
       {/* Tab Switcher */}
       <div className="flex gap-3">
+        <button
+          onClick={() => { setActiveTab('general'); setSearchQuery(''); setShowOtherInput(false); }}
+          className={`flex items-center gap-2.5 px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-[0.15em] transition-all duration-300 ${
+            activeTab === 'general'
+              ? 'bg-slate-900 text-white shadow-xl shadow-slate-900/20 scale-105'
+              : 'bg-white/60 text-slate-400 border-2 border-slate-200 hover:border-slate-300'
+          }`}
+        >
+          <Rocket className="w-4 h-4" />
+          General
+        </button>
         <button
           onClick={() => { setActiveTab('job'); setSearchQuery(''); setShowOtherInput(false); }}
           className={`flex items-center gap-2.5 px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-[0.15em] transition-all duration-300 ${
@@ -151,7 +172,7 @@ export const RoleSelection = ({ onContinueAction }: { onContinueAction: () => vo
         <Input
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={`Search ${activeTab === 'job' ? 'job' : 'internship'} roles...`}
+          placeholder={`Search ${activeTab === 'general' ? 'general' : activeTab === 'job' ? 'job' : 'internship'} roles...`}
           className="h-14 bg-white/60 border-2 border-slate-200 rounded-2xl pl-12 pr-6 text-sm font-bold placeholder:text-slate-300 focus:border-slate-900 focus:bg-white transition-all"
         />
       </div>
@@ -196,7 +217,7 @@ export const RoleSelection = ({ onContinueAction }: { onContinueAction: () => vo
                       animate={{ scale: 1 }}
                       className="absolute top-3 right-3 w-5 h-5 bg-[#fbbf24] rounded-full flex items-center justify-center shadow-lg"
                     >
-                      <Sparkles className="w-3 h-3 text-[#1e40af]" />
+                      <Check className="w-3.5 h-3.5 text-[#1e40af] stroke-[4]" />
                     </motion.div>
                   )}
                 </motion.button>
@@ -219,7 +240,7 @@ export const RoleSelection = ({ onContinueAction }: { onContinueAction: () => vo
                 >
                   <span className="text-[11px] font-black uppercase tracking-[0.1em] relative z-10 flex items-center gap-2">
                     <Sparkles className={`w-3.5 h-3.5 ${showOtherInput ? 'text-blue-400' : 'text-slate-400 group-hover:text-slate-900'}`} />
-                    Other {activeTab === 'job' ? 'Job' : 'Internship'} Role
+                    Other {activeTab === 'general' ? 'General' : activeTab === 'job' ? 'Job' : 'Internship'} Role
                   </span>
                 </motion.button>
               </div>

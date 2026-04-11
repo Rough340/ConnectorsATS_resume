@@ -136,7 +136,7 @@ export interface ResumeData {
   portfolio: { name: string; url: string }[];
   affiliations: Affiliation[];
   targetRole: string;
-  targetRoleType: 'job' | 'internship' | '';
+  targetRoleType: 'job' | 'internship' | 'general' | '';
   templateId: string;
   selectedSections: string[];
 }
