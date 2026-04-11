@@ -1,19 +1,16 @@
 'use client';
 
 import React from 'react';
-import { useResume } from '@/context/ResumeContext';
+import { useResume, Section } from '@/context/ResumeContext';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  User, Code, Briefcase, GraduationCap, Globe, Award, 
+  Rocket, Trophy, Shield, BookOpen, Heart, Cpu, 
+  Languages, Smile, Link, Landmark, Quote, Plus, 
+  Sparkles, ArrowUp, Lock, LayoutGrid, LucideIcon 
+} from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
-import { motion } from 'framer-motion';
-import { Lock, User, Briefcase, GraduationCap, Code, Globe, Trophy, Award, BookOpen, Quote, LucideIcon, Rocket, Shield, Heart, Cpu, Languages, Smile, Link, Landmark } from 'lucide-react';
-
-export interface Section {
-  id: string;
-  name: string;
-  description: string;
-  icon: React.ElementType;
-  color: string;
-  mandatory?: boolean;
-}
+import { Input } from '@/components/ui/input';
 
 export const allSections: Section[] = [
   { id: 'contact', name: 'Contact Information', description: 'Essential communication details', icon: User, color: 'text-blue-500', mandatory: true },
@@ -48,7 +45,13 @@ function SparkleIcon({ isSelected }: { isSelected?: boolean }) {
 }
 
 export const SectionSelection = ({ onContinueAction }: { onContinueAction: () => void }) => {
-  const { data, updateData } = useResume();
+  const { data, updateData, addCustomSection } = useResume();
+  const [showCustomInput, setShowCustomInput] = React.useState(false);
+  const [customName, setCustomName] = React.useState('');
+
+  const mandatory = allSections.filter(s => s.mandatory);
+  const optional = allSections.filter(s => !s.mandatory);
+  const mergedSections = [...mandatory, ...data.customSections, ...optional];
 
   const toggleSection = (id: string, mandatory?: boolean) => {
     if (mandatory) return;
@@ -57,12 +60,56 @@ export const SectionSelection = ({ onContinueAction }: { onContinueAction: () =>
       ? data.selectedSections.filter((s) => s !== id)
       : [...data.selectedSections, id];
     
-    // Always sort sections based on the order in allSections
+    // Always sort sections based on the priority order defined in mergedSections
     newSections.sort((a, b) => 
-      allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
+      mergedSections.findIndex(s => s.id === a) - mergedSections.findIndex(s => s.id === b)
     );
     
     updateData({ selectedSections: newSections });
+  };
+
+  const handleAddCustomSection = () => {
+    if (!customName.trim()) return;
+    
+    // Normalize name to check for name-based duplicates (case insensitive)
+    const normalizedNewName = customName.trim().toLowerCase();
+    const id = customName.toLowerCase().replace(/\s+/g, '_');
+
+    // Check if a section with this name OR ID already exists
+    const exists = mergedSections.find(s => 
+      s.id === id || s.name.toLowerCase() === normalizedNewName
+    );
+
+    if (exists) {
+      if (!data.selectedSections.includes(exists.id)) {
+        toggleSection(exists.id);
+      }
+      setCustomName('');
+      setShowCustomInput(false);
+      return;
+    }
+
+    const newSection: Section = {
+      id,
+      name: customName.trim(),
+      description: 'Custom Section',
+      icon: LayoutGrid,
+      color: 'text-slate-500'
+    };
+
+    addCustomSection(newSection);
+    
+    // Auto-select the newly added section
+    const nextSections = [...data.selectedSections, id];
+    // Re-calculate order with the new section included
+    const updatedMerged = [...mandatory, ...data.customSections, newSection, ...optional];
+    nextSections.sort((a, b) => 
+      updatedMerged.findIndex(s => s.id === a) - updatedMerged.findIndex(s => s.id === b)
+    );
+    
+    updateData({ selectedSections: nextSections });
+    setCustomName('');
+    setShowCustomInput(false);
   };
 
   return (
@@ -70,7 +117,7 @@ export const SectionSelection = ({ onContinueAction }: { onContinueAction: () =>
       {/* 📜 Scrollable Section Grid */}
       <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar-sections pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-1">
-          {allSections.map((section, idx) => {
+          {mergedSections.map((section, idx) => {
             const isSelected = data.selectedSections.includes(section.id);
             const Icon = section.icon;
 
@@ -118,6 +165,71 @@ export const SectionSelection = ({ onContinueAction }: { onContinueAction: () =>
               </motion.div>
             );
           })}
+
+          {/* Add Custom Section Button Track */}
+          <div className="col-span-1 md:col-span-2 flex flex-col items-center gap-6 py-6">
+            <motion.button
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: mergedSections.length * 0.02 }}
+              onClick={() => setShowCustomInput(!showCustomInput)}
+              className={`relative px-10 py-5 rounded-full text-center transition-all duration-300 group overflow-hidden border-2 flex items-center gap-3 ${
+                showCustomInput
+                  ? 'bg-white text-slate-900 shadow-xl border-slate-200 scale-105'
+                  : 'bg-white/70 text-slate-500 border-dashed border-slate-300 hover:border-slate-900 hover:text-slate-900 hover:shadow-lg hover:scale-105'
+              }`}
+            >
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors shadow-sm ${
+                showCustomInput ? 'bg-blue-600' : 'bg-slate-900'
+              }`}>
+                <Plus className="w-3.5 h-3.5 text-white" />
+              </div>
+              <span className="text-[11px] font-black uppercase tracking-[0.1em] relative z-10">
+                Add Custom Section
+              </span>
+            </motion.button>
+
+            <AnimatePresence>
+              {showCustomInput && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                  className="w-full max-w-sm flex flex-col gap-4 bg-white/50 backdrop-blur-md p-6 rounded-[2rem] border-2 border-slate-200 shadow-xl"
+                >
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center gap-2 ml-2">
+                      <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                      <label className="text-[10px] font-black uppercase text-slate-400 tracking-[0.15em] transition-colors leading-none">
+                        Define Section Title
+                      </label>
+                    </div>
+                    
+                    <div className="relative flex items-center">
+                      <Input
+                        value={customName}
+                        onChange={(e) => setCustomName(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') handleAddCustomSection();
+                        }}
+                        placeholder="e.g. Research Papers..."
+                        autoFocus
+                        className="h-14 bg-white border-2 border-slate-300 rounded-2xl px-6 text-sm font-bold focus:border-blue-600 focus-visible:ring-0 transition-all placeholder:text-slate-300 shadow-inner flex-1"
+                      />
+                      {customName && (
+                        <button 
+                          onClick={handleAddCustomSection}
+                          className="absolute right-4 w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all"
+                        >
+                          <ArrowUp className="w-4 h-4 text-white" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 

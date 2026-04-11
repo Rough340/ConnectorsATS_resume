@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -244,6 +245,9 @@ export const LegacyTemplate = ({ data }: { data: ResumeData }) => {
                ))}
             </div>
           ))}
+
+        {/* CUSTOM SECTIONS */}
+        <CustomSectionsRenderer data={data} renderSection={renderSection} />
 
           {renderSection('tech_proficiency', 'Tech Stack', (
                 <div className="flex flex-wrap gap-2 mt-2">

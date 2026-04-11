@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 import { Mail, Phone, MapPin, Globe, Share2, Calendar, GraduationCap, Trophy, Star, User, Briefcase, Code, Rocket, Shield, BookOpen, Heart, Cpu, Languages, Smile, Link, Landmark, Quote } from 'lucide-react';
 
 export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
@@ -251,6 +252,8 @@ export const KaidaTemplate = ({ data }: { data: ResumeData }) => {
                  ))}
               </div>
             ))}
+
+              <CustomSectionsRenderer data={data} renderSection={(id, title, content) => renderSection(id, title, content, false)} />
 
             {renderSection('certifications', 'Certification', (
               <ul className="flex flex-col gap-4">

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const EthanTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -134,6 +135,8 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
              ))}
           </div>
         ))}
+
+              <CustomSectionsRenderer data={data} renderSection={(id, title, content) => renderSection(id, title, content, false)} />
 
         {renderSection('skills', 'Core Competencies', (
           <div className="grid grid-cols-2 gap-x-20 gap-y-6 pt-2 font-sans">

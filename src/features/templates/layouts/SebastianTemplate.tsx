@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const SebastianTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -138,6 +139,9 @@ export const SebastianTemplate = ({ data }: { data: ResumeData }) => {
               ))}
             </div>
         ))}
+
+        {/* CUSTOM SECTIONS */}
+        <CustomSectionsRenderer data={data} renderSection={renderSection} />
 
         {/* SKILLS (M) */}
         {renderSection('skills', 'Skills', (

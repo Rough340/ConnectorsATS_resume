@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const LaurenTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -89,6 +90,8 @@ export const LaurenTemplate = ({ data }: { data: ResumeData }) => {
                 ))}
               </div>
             ))}
+
+            <CustomSectionsRenderer data={data} renderSection={renderLeftSection} />
 
             {renderLeftSection('skills', 'Skills', (
               <div className="flex flex-col gap-4 w-full">

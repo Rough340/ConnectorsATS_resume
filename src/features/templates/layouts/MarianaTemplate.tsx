@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -200,27 +201,30 @@ export const MarianaTemplate = ({ data }: { data: ResumeData }) => {
           </div>
         ))}
 
-        {renderMainSection('projects', 'Projects', (
-          <div className="flex flex-col gap-8">
-             {data.projects.map(proj => (
-              <div key={proj.id} className="flex flex-col gap-1">
-                  <h3 className="text-lg font-black text-slate-800 uppercase tracking-wide">{proj.name}</h3>
-                  {Array.isArray(proj.description) ? (
-                        <ul className="flex flex-col gap-1 mt-1">
-                          {proj.description.map((desc, i) => (
-                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.8] text-slate-500 font-medium">
-                              <span className="opacity-60 text-[8px] mt-1.5">•</span>
-                              <span>{desc}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="text-[11px] leading-[1.8] text-slate-500 font-medium">{proj.description}</p>
-                      )}
-              </div>
+             {renderMainSection('projects', 'Projects', (
+               <div className="flex flex-col gap-8">
+                  {data.projects.map(proj => (
+                   <div key={proj.id} className="flex flex-col gap-1">
+                       <h3 className="text-lg font-black text-slate-800 uppercase tracking-wide">{proj.name}</h3>
+                       {Array.isArray(proj.description) ? (
+                         <ul className="flex flex-col gap-1 mt-1">
+                           {proj.description.map((desc, i) => (
+                             <li key={i} className="flex items-start gap-1.5 text-[11px] leading-[1.8] text-slate-500 font-medium">
+                               <span className="opacity-60 text-[8px] mt-1.5">•</span>
+                               <span>{desc}</span>
+                             </li>
+                           ))}
+                         </ul>
+                       ) : (
+                         <p className="text-[11px] leading-[1.8] text-slate-500 font-medium">{proj.description}</p>
+                       )}
+                   </div>
+                  ))}
+               </div>
              ))}
-          </div>
-        ))}
+
+             <CustomSectionsRenderer data={data} renderSection={renderMainSection} />
+
 
         <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12">
             {renderMainSection('achievements', 'Achievements', (

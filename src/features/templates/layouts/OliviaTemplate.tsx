@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -206,6 +207,12 @@ export const OliviaTemplate = ({ data }: { data: ResumeData }) => {
                ))}
             </div>
           ))}
+
+          {/* CUSTOM SECTIONS */}
+          <CustomSectionsRenderer 
+            data={data} 
+            renderSection={(id, title, content) => renderMainSection(id, title, title.charAt(0).toUpperCase(), content)} 
+          />
 
           {(() => {
             const bottomSections = ['certifications', 'achievements', 'leadership', 'publications', 'volunteering', 'affiliations', 'references'];

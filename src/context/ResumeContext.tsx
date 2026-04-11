@@ -2,6 +2,15 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
+export interface Section {
+  id: string;
+  name: string;
+  description: string;
+  icon: any;
+  color: string;
+  mandatory?: boolean;
+}
+
 export interface Experience {
   id: string;
   jobTitle: string;
@@ -139,6 +148,8 @@ export interface ResumeData {
   targetRoleType: 'job' | 'internship' | 'general' | '';
   templateId: string;
   selectedSections: string[];
+  customSections: Section[];
+  customSectionData: Record<string, string[]>;
 }
 
 interface ResumeContextType {
@@ -191,6 +202,10 @@ interface ResumeContextType {
   addPortfolio: (port: { name: string; url: string }) => void;
   updatePortfolio: (index: number, port: Partial<{ name: string; url: string }>) => void;
   removePortfolio: (index: number) => void;
+  // Custom Sections
+  addCustomSection: (section: Section) => void;
+  updateCustomSectionContent: (id: string, bullets: string[]) => void;
+  removeCustomSection: (id: string) => void;
 }
 
 const defaultData: ResumeData = {
@@ -253,6 +268,8 @@ const defaultData: ResumeData = {
   targetRoleType: '',
   templateId: 'olivia',
   selectedSections: ['contact', 'summary', 'skills', 'experience', 'education'],
+  customSections: [],
+  customSectionData: {},
 };
 
 const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
@@ -571,7 +588,30 @@ export const ResumeProvider = ({ children }: { children: ReactNode }) => {
       addSkill,
       updateSkill,
       removeSkill,
-      addLanguage, updateLanguage, removeLanguage
+      addLanguage, updateLanguage, removeLanguage,
+      addCustomSection: (section: Section) => {
+        setData(prev => ({
+          ...prev,
+          customSections: [...prev.customSections, section],
+          customSectionData: { ...prev.customSectionData, [section.id]: [''] }
+        }));
+      },
+      updateCustomSectionContent: (id: string, bullets: string[]) => {
+        setData(prev => ({
+          ...prev,
+          customSectionData: { ...prev.customSectionData, [id]: bullets }
+        }));
+      },
+      removeCustomSection: (id: string) => {
+        setData(prev => {
+          const { [id]: removed, ...restData } = prev.customSectionData;
+          return {
+            ...prev,
+            customSections: prev.customSections.filter(s => s.id !== id),
+            customSectionData: restData
+          };
+        });
+      }
     }}>
       {children}
     </ResumeContext.Provider>

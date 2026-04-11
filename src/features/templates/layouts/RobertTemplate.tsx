@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const RobertTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -133,6 +134,8 @@ export const RobertTemplate = ({ data }: { data: ResumeData }) => {
                       ))}
                    </div>
                 ))}
+
+              <CustomSectionsRenderer data={data} renderSection={renderSection} />
                 {renderSection('skills', 'Expertise Map', (
                    <div className="flex flex-col gap-4 pl-8">
                       {data.skills.map((skill, i) => (

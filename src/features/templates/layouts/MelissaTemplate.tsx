@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 
 export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);
@@ -237,6 +238,8 @@ export const MelissaTemplate = ({ data }: { data: ResumeData }) => {
                   ))}
                 </div>
              ))}
+
+             <CustomSectionsRenderer data={data} renderSection={renderMainSection} />
 
              <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12">
                 {renderMainSection('achievements', 'Honors', (

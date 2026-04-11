@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
+import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
 import { MapPin, Mail, Phone, Globe, User, Briefcase, GraduationCap, Rocket, Quote, Link, Heart, Award, BookOpen } from 'lucide-react';
 
 export const SophieTemplate = ({ data }: { data: ResumeData }) => {
@@ -215,6 +216,12 @@ export const SophieTemplate = ({ data }: { data: ResumeData }) => {
                 ))}
               </div>
             ))}
+
+            {/* CUSTOM SECTIONS */}
+            <CustomSectionsRenderer 
+              data={data} 
+              renderSection={(id, title, content) => renderMainSection(id, title, <LayoutGrid size={11} className="text-white" />, content)} 
+            />
 
             <div className="grid grid-cols-2 gap-x-12 gap-y-12 pb-12 pl-10">
                 {renderMainSection('achievements', 'Honors', <Award size={12} className="text-white" />, (

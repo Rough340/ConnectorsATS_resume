@@ -83,6 +83,8 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
         addAffiliation,
         updateAffiliation,
         removeAffiliation,
+        updateCustomSectionContent,
+        removeCustomSection,
         updateData
     } = useResume();
     const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
@@ -95,11 +97,15 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
         setMounted(true);
     }, []);
 
+    const mandatory = allSections.filter(s => s.mandatory);
+    const optional = allSections.filter(s => !s.mandatory);
+    const mergedAllSections = [...mandatory, ...data.customSections, ...optional];
+
     const activeSections = [...data.selectedSections].sort((a, b) => 
-        allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
+        mergedAllSections.findIndex(s => s.id === a) - mergedAllSections.findIndex(s => s.id === b)
     );
     const currentSectionId = activeSections[currentSectionIndex];
-    const currentGlobalIndex = allSections.findIndex(s => s.id === currentSectionId);
+    const currentGlobalIndex = mergedAllSections.findIndex(s => s.id === currentSectionId);
     
     const progress = ((currentSectionIndex + 1) / activeSections.length) * 100;
 
@@ -111,7 +117,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
 
     const toggleTimelineSection = (id: string, e: React.MouseEvent) => {
         e.stopPropagation();
-        const sectionDef = allSections.find(s => s.id === id);
+        const sectionDef = mergedAllSections.find(s => s.id === id);
         if (sectionDef?.mandatory) return;
 
         let newActiveSections = [...activeSections];
@@ -1222,13 +1228,112 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                     </div>
                 );
             }
-            default:
+            default: {
+                // Handle Custom Sections using a generic Bullet Point Editor
+                const isCustom = data.customSections.some(s => s.id === currentSectionId);
+                if (isCustom) {
+                    const bullets = data.customSectionData[currentSectionId] || [''];
+                    return (
+                        <div className="flex flex-col gap-8">
+                            <div className="p-8 bg-white shadow-md rounded-3xl relative border-2 border-slate-400">
+                                <div className="flex flex-col gap-4">
+                                    <div className="flex items-center gap-1.5 ml-2">
+                                        <Quote className="w-4 h-4 text-slate-400" />
+                                        <label className="text-[10px] font-black uppercase text-slate-400 tracking-widest leading-none">Content / Achievements</label>
+                                    </div>
+                                    
+                                    <div className="flex flex-col gap-3">
+                                        {bullets.map((point, idx) => (
+                                            <div key={idx} className="flex items-start justify-between p-4 glass rounded-[1.5rem] bg-white/40 group/point">
+                                                <div className="flex gap-3 flex-1">
+                                                    <span className="text-blue-500 font-black pt-1">•</span>
+                                                    <Textarea 
+                                                        className="flex-1 min-h-[40px] bg-transparent border-none p-0 text-sm font-medium text-slate-600 leading-relaxed shadow-none focus-visible:ring-0 resize-none"
+                                                        value={point}
+                                                        onChange={(e) => {
+                                                            const next = [...bullets];
+                                                            next[idx] = e.target.value;
+                                                            updateCustomSectionContent(currentSectionId, next);
+                                                        }}
+                                                        onInput={(e: any) => {
+                                                            e.target.style.height = 'auto';
+                                                            e.target.style.height = e.target.scrollHeight + 'px';
+                                                        }}
+                                                    />
+                                                </div>
+                                                <button 
+                                                    onClick={() => {
+                                                        const next = [...bullets];
+                                                        next.splice(idx, 1);
+                                                        updateCustomSectionContent(currentSectionId, next);
+                                                    }}
+                                                    className="opacity-0 group-hover/point:opacity-100 transition-opacity p-1 hover:text-red-500"
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    <div className="relative group">
+                                        <Input 
+                                            id={`custom-input-${currentSectionId}`}
+                                            className="h-16 bg-white/80 border-2 border-slate-400 rounded-[2rem] pl-8 pr-16 text-sm font-bold placeholder:text-slate-400 focus-visible:ring-slate-400 shadow-sm w-full"
+                                            placeholder="Add a detail..."
+                                            onKeyDown={(e: any) => {
+                                                if (e.key === 'Enter' && e.target.value) {
+                                                    e.preventDefault();
+                                                    updateCustomSectionContent(currentSectionId, [...bullets, e.target.value]);
+                                                    e.target.value = '';
+                                                }
+                                            }}
+                                        />
+                                        <button 
+                                            onClick={() => {
+                                                const input = document.getElementById(`custom-input-${currentSectionId}`) as HTMLInputElement;
+                                                if (input && input.value) {
+                                                    updateCustomSectionContent(currentSectionId, [...bullets, input.value]);
+                                                    input.value = '';
+                                                }
+                                            }}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                                        >
+                                            <ArrowUp className="w-6 h-6 text-white" />
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="flex justify-between items-center mt-6">
+                                    <button 
+                                        onClick={() => removeCustomSection(currentSectionId)} 
+                                        className="text-[10px] font-black uppercase text-slate-900 hover:text-red-400 transition-colors flex items-center gap-1.5"
+                                    >
+                                        <Trash2 className="w-4 h-4" /> Remove Section
+                                    </button>
+                                    <button 
+                                        onClick={async () => {
+                                            setIsOptimizing(true);
+                                            const combined = bullets.join('\n');
+                                            const optimized = await optimizeBullet(combined);
+                                            updateCustomSectionContent(currentSectionId, optimized.split('\n').filter(Boolean));
+                                            setIsOptimizing(false);
+                                        }}
+                                        className="h-10 px-6 glass rounded-full flex items-center gap-2 text-[10px] font-black uppercase text-blue-600 border-blue-100"
+                                    >
+                                        <Sparkles className={`w-3 h-3 ${isOptimizing ? 'animate-spin' : ''}`} /> Optimize AI
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                }
+
                 return (
                     <div className="flex flex-col items-center justify-center py-24 glass rounded-[3rem] border-dashed border-slate-200">
                         <Sparkles className="w-8 h-8 text-slate-200 mb-4" />
                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-300">Section setup in progress</p>
                     </div>
                 );
+            }
         }
     };
 
@@ -1303,7 +1408,7 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
                         </div>
                     )}
 
-                    {allSections.map((section, idx) => {
+                    {mergedAllSections.map((section, idx) => {
                         const isSelected = activeSections.includes(section.id);
                         const isActive = section.id === currentSectionId;
                         const isCompleted = isSelected && activeSections.indexOf(section.id) < currentSectionIndex;
