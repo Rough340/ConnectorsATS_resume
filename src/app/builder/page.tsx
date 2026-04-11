@@ -27,51 +27,46 @@ import { DanielTemplate } from '@/features/templates/layouts/DanielTemplate';
 import { JohnTemplate } from '@/features/templates/layouts/JohnTemplate';
 import { LegacyTemplate } from '@/features/templates/layouts/LegacyTemplate';
 
+/**
+ * 📄 ResumePreview Component
+ * Handles the high-fidelity web preview with physical A4 page-slicing logic.
+ */
 const ResumePreview = () => {
     const { data } = useResume();
     const score = calculateATSScore(data);
     const contentRef = useRef<HTMLDivElement>(null);
     const [numPages, setNumPages] = useState(1);
 
-    // Dynamically measure the height of the resume and enforce physical page breaks
     useEffect(() => {
         const timer = setTimeout(() => {
             const instances = document.querySelectorAll('.resume-template-instance');
             if (!instances.length) return;
 
-            const PAGE_HEIGHT = 1122; // Physical A4 height in pixels
-            const TOP_PADDING = 48; // Breathing room when pushed to next page
-            const BOTTOM_MARGIN = 32; // Standardized spacing buffer to prevent premature page breaking
+            const PAGE_HEIGHT = 1122;
+            const TOP_PADDING = 48;
+            const BOTTOM_MARGIN = 32;
 
             instances.forEach(instance => {
-                // Target atomic text nodes to prevent individual lines from splitting in half
                 const nodes = instance.querySelectorAll('.break-inside-avoid, li, p, h2, h3, h4');
-                
-                // First pass: reset all margins
                 nodes.forEach(node => {
                     (node as HTMLElement).style.marginTop = '0px';
                 });
 
-                // Second pass: apply pagination shifts (causes synchronous reflows to correctly cascade)
                 nodes.forEach(node => {
                     const el = node as HTMLElement;
                     const instanceRect = instance.getBoundingClientRect();
                     const elRect = el.getBoundingClientRect();
-                    
                     const offsetTop = elRect.top - instanceRect.top;
                     const height = elRect.height;
-                    
                     const topBoundary = Math.floor(offsetTop / PAGE_HEIGHT);
                     const bottomBoundary = Math.floor((offsetTop + height - 1 + BOTTOM_MARGIN) / PAGE_HEIGHT);
                     const localOffset = offsetTop % PAGE_HEIGHT;
 
-                    // Case 1: The element bridges across a page break (augmented by bottom margin buffer)
                     if (bottomBoundary > topBoundary && height < PAGE_HEIGHT) {
                         const nextPageStart = (topBoundary + 1) * PAGE_HEIGHT;
                         const shift = (nextPageStart - offsetTop) + TOP_PADDING;
                         el.style.marginTop = `${shift}px`;
                     } 
-                    // Case 2: The element starts too close to the top of a non-first page
                     else if (topBoundary > 0 && localOffset < TOP_PADDING) {
                         const shift = TOP_PADDING - localOffset;
                         el.style.marginTop = `${shift}px`;
@@ -79,7 +74,6 @@ const ResumePreview = () => {
                 });
             });
 
-            // Remeasure total layout height from the hidden unconstrained container
             if (contentRef.current) {
                 const totalHeight = contentRef.current.scrollHeight;
                 const pages = Math.ceil(totalHeight / PAGE_HEIGHT);
@@ -110,8 +104,7 @@ const ResumePreview = () => {
     
     return (
         <div className="flex flex-col gap-10 w-full max-w-[850px] relative">
-            {/* 🛡️ ATS Score Badge - Clay-Glass Hybrid Morphism */}
-            <div className="flex items-center justify-between p-6 rounded-[2.5rem] border border-slate-900/10 bg-white/40 backdrop-blur-2xl shadow-[8px_8px_20px_rgba(180,160,140,0.1),-8px_-8px_20px_rgba(255,255,255,0.8),inset_0_-4px_10px_rgba(37,99,235,0.05),inset_0_4px_10px_rgba(255,255,255,0.4)] relative overflow-hidden group shrink-0">
+            <div className="flex items-center justify-between p-6 rounded-[2.5rem] border border-slate-900/10 bg-white/40 backdrop-blur-2xl shadow-xl relative overflow-hidden group shrink-0">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-50/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 <div className="flex flex-col gap-1 relative z-10">
                     <span className="text-[9px] font-black uppercase tracking-[0.2em] text-blue-500 flex items-center gap-1.5">
@@ -125,30 +118,21 @@ const ResumePreview = () => {
                 </div>
             </div>
 
-            {/* Hidden Measurement Container: Stretches exactly to parent width to measure true unconstrained height */}
             <div style={{ position: 'absolute', visibility: 'hidden', zIndex: -50, top: 0, left: 0, right: 0, pointerEvents: 'none' }}>
                 <div ref={contentRef} className="w-full bg-white resume-template-instance">
                     {renderTemplate()}
                 </div>
             </div>
 
-            {/* 📄 A4 High-Fidelity Paging Engine - Slices into physical separated cards */}
             <div className="w-full flex flex-col gap-12 group/preview pb-16">
                 {Array.from({ length: numPages }).map((_, idx) => (
                     <div key={idx} className="w-full relative group">
-                        {/* Architectural Shadow Base for each page */}
                         <div className="absolute inset-0 bg-slate-900/10 blur-3xl transform scale-90 translate-y-8 -z-10 opacity-30" />
-                        
-                        {/* Physical Page Box */}
-                        <div className="w-full relative bg-white shadow-[0_4px_24px_rgba(0,0,0,0.12),0_16px_56px_rgba(0,0,0,0.08)] rounded-[2.5rem] overflow-hidden isolate z-10 border-2 border-slate-300 h-[1122px] transition-all duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.16),0_24px_80px_rgba(0,0,0,0.12)]">
-                            
-                            {/* Dynamically translated content slice */}
+                        <div className="w-full relative bg-white shadow-2xl rounded-[2.5rem] overflow-hidden isolate z-10 border-2 border-slate-300 h-[1122px] transition-all duration-300">
                             <div className="w-full absolute top-0 left-0 resume-template-instance" style={{ transform: `translateY(-${idx * 1122}px)` }}>
                                 {renderTemplate()}
                             </div>
                         </div>
-
-                        {/* Aesthetic Page Number Tag placed in the gap BETWEEN pages */}
                         {numPages > 1 && idx < numPages - 1 && (
                             <div className="absolute top-[calc(100%+24px)] left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#fdfbf9] px-4 py-1.5 rounded-full border-2 border-slate-200 shadow-sm text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 z-50">
                                Page {idx + 1}
@@ -161,8 +145,36 @@ const ResumePreview = () => {
     );
 };
 
+/**
+ * 🖨️ PrintResumeContent Component
+ * Renders the raw template without web-preview slicing logic.
+ */
+const PrintResumeContent = () => {
+    const { data } = useResume();
+    switch (data.templateId) {
+        case 'sophie': return <SophieTemplate data={data} />;
+        case 'kaida': return <KaidaTemplate data={data} />;
+        case 'robert': return <RobertTemplate data={data} />;
+        case 'olivia': return <OliviaTemplate data={data} />;
+        case 'sebastian': return <SebastianTemplate data={data} />;
+        case 'mariana': return <MarianaTemplate data={data} />;
+        case 'ethan': return <EthanTemplate data={data} />;
+        case 'lauren': return <LaurenTemplate data={data} />;
+        case 'melissa': return <MelissaTemplate data={data} />;
+        case 'daniel': return <DanielTemplate data={data} />;
+        case 'john': return <JohnTemplate data={data} />;
+        case 'legacy': return <LegacyTemplate data={data} />;
+        default: return <SophieTemplate data={data} />;
+    }
+};
+
 export default function BuilderPage() {
   const [step, setStep] = useState<'template' | 'sections' | 'role' | 'form' | 'final'>('template');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const renderStep = () => {
     switch (step) {
@@ -233,23 +245,37 @@ export default function BuilderPage() {
     }
   };
 
+  if (!mounted) return null;
+
   return (
-    <WorkspaceLayout 
-      preview={<ResumePreview />} 
-      hideSidebarScroll={true}
-    >
-      <AnimatePresence mode="wait">
-        <motion.div
-           key={step}
-           initial={{ opacity: 0, x: -10 }}
-           animate={{ opacity: 1, x: 0 }}
-           exit={{ opacity: 0, x: 10 }}
-           transition={{ duration: 0.5, ease: "circOut" }}
-           className="w-full h-full flex flex-col"
+    <div className="relative">
+      {/* 🖥️ Main Web UI - Hidden during printing */}
+      <div className="no-print">
+        <WorkspaceLayout 
+          preview={<ResumePreview />} 
+          hideSidebarScroll={true}
         >
-          {renderStep()}
-        </motion.div>
-      </AnimatePresence>
-    </WorkspaceLayout>
+          <AnimatePresence mode="wait">
+            <motion.div
+               key={step}
+               initial={{ opacity: 0, x: -10 }}
+               animate={{ opacity: 1, x: 0 }}
+               exit={{ opacity: 0, x: 10 }}
+               transition={{ duration: 0.5, ease: "circOut" }}
+               className="w-full h-full flex flex-col"
+            >
+              {renderStep()}
+            </motion.div>
+          </AnimatePresence>
+        </WorkspaceLayout>
+      </div>
+
+      {/* 🚀 Dedicated Print Resume Root - Visible ONLY during printing, Ghost on screen */}
+      <div className="print-resume-root fixed top-0 left-0 w-full opacity-0 pointer-events-none -z-50 print:opacity-100 print:pointer-events-auto print:static print:z-[9999] bg-white">
+          <div className="resume-template-instance-print">
+              <PrintResumeContent />
+          </div>
+      </div>
+    </div>
   );
 }

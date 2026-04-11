@@ -70,39 +70,50 @@ body {
     }
     
     body {
-        margin: 0;
-        padding: 0;
+        margin: 0 !important;
+        padding: 0 !important;
         background: white !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        overflow: visible !important;
     }
 
-    /* Hide everything by default */
-    body > *:not(main),
-    nav,
-    button,
-    .no-print,
-    [role="complementary"] {
+    html {
+        overflow: visible !important;
+        height: auto !important;
+    }
+
+    /* Surgical Precision: Hide ONLY the elements marked as no-print */
+    .no-print {
         display: none !important;
     }
 
-    /* Target the specific builder layout */
-    main {
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
+    /* Safety: Hide common UI wrappers that might not be tagged */
+    nav, header.no-print, footer.no-print, button, [role="complementary"] {
+        display: none !important;
     }
 
-    /* Ensure only the resume pages are visible */
-    .resume-template-instance {
+    /* Fix: Ensure the templates are visible and correctly sized */
+    .print-resume-root {
         display: block !important;
+        visibility: visible !important;
         width: 100% !important;
-        box-shadow: none !important;
-        border: none !important;
+        background: white !important;
+    }
+
+    /* Target the template instance specifically without breaking children */
+    .resume-template-instance-print {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+    }
+    
+    .resume-template-instance-print * {
+        visibility: visible !important;
     }
 
     p, h1, h2, h3, h4, h5, h6, li, span {
-        page-break-inside: avoid;
-        break-inside: avoid;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
     }
 }

@@ -23,7 +23,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
   };
 
   return (
-    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex overflow-hidden">
+    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex overflow-hidden no-print">
       {/* 🎭 Elegant Background Elements */}
       <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
@@ -134,17 +134,6 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
       </div>
 
       <style jsx global>{`
-        @media print {
-          .no-print { display: none !important; }
-          body { background: white !important; }
-          .fixed { position: static !important; }
-          .overflow-hidden { overflow: visible !important; }
-          header, aside, button, nav, footer, .z-10, .z-[100], .fixed.inset-0 { display: none !important; }
-          .resume-container-print { display: block !important; width: 100% !important; }
-          /* Ensure the template itself is visible */
-          .resume-template-instance { display: block !important; }
-        }
-
         .perspective-2000 {
           perspective: 2000px;
         }
