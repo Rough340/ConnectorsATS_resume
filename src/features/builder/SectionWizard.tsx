@@ -34,7 +34,7 @@ const COUNTRY_CODES = [
 
 const PHOTO_SUPPORTED_TEMPLATES = ['john', 'lauren', 'mariana', 'melissa'];
 
-export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsAction?: () => void }) => {
+export const SectionWizard = ({ onBackToSectionsAction, onFinalizeAction }: { onBackToSectionsAction?: () => void, onFinalizeAction?: () => void }) => {
     const { 
         data, 
         updatePersonalInfo, 
@@ -145,7 +145,13 @@ export const SectionWizard = ({ onBackToSectionsAction }: { onBackToSectionsActi
     // Log to debug indexing if needed
     // console.log('Current Step:', currentSectionIndex, 'Id:', currentSectionId);
 
-    const handleNext = () => currentSectionIndex < activeSections.length - 1 && setCurrentSectionIndex(currentSectionIndex + 1);
+    const handleNext = () => {
+        if (currentSectionIndex < activeSections.length - 1) {
+            setCurrentSectionIndex(currentSectionIndex + 1);
+        } else if (onFinalizeAction) {
+            onFinalizeAction();
+        }
+    };
     const handleBack = () => currentSectionIndex > 0 && setCurrentSectionIndex(currentSectionIndex - 1);
 
     const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {

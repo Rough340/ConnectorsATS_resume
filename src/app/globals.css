@@ -64,6 +64,43 @@ body {
 }
 
 @media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Hide everything by default */
+    body > *:not(main),
+    nav,
+    button,
+    .no-print,
+    [role="complementary"] {
+        display: none !important;
+    }
+
+    /* Target the specific builder layout */
+    main {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Ensure only the resume pages are visible */
+    .resume-template-instance {
+        display: block !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
     p, h1, h2, h3, h4, h5, h6, li, span {
         page-break-inside: avoid;
         break-inside: avoid;

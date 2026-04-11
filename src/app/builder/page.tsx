@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { calculateATSScore } from '@/lib/ats-scoring';
 import { Sparkles } from 'lucide-react';
 import { BackButton } from '@/components/ui/BackButton';
+import { CompletionPage } from '@/features/builder/CompletionPage';
 
 // Import All 12 Precision Templates
 import { SophieTemplate } from '@/features/templates/layouts/SophieTemplate';
@@ -161,7 +162,7 @@ const ResumePreview = () => {
 };
 
 export default function BuilderPage() {
-  const [step, setStep] = useState<'template' | 'sections' | 'role' | 'form'>('template');
+  const [step, setStep] = useState<'template' | 'sections' | 'role' | 'form' | 'final'>('template');
 
   const renderStep = () => {
     switch (step) {
@@ -216,8 +217,18 @@ export default function BuilderPage() {
       case 'form':
         return (
           <div className="h-full flex flex-col">
-            <SectionWizard onBackToSectionsAction={() => setStep('role')} />
+            <SectionWizard 
+              onBackToSectionsAction={() => setStep('role')} 
+              onFinalizeAction={() => setStep('final')}
+            />
           </div>
+        );
+      case 'final':
+        return (
+          <CompletionPage 
+             preview={<ResumePreview />} 
+             onBackToEdit={() => setStep('form')} 
+          />
         );
     }
   };
