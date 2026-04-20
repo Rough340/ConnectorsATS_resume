@@ -358,7 +358,7 @@ export const SectionWizard = ({ onBackToSectionsAction, onFinalizeAction }: { on
             case 'skills':
                 return (
                     <div className="flex flex-col gap-8">
-                        <Reorder.Group axis="y" values={data.skills} onReorder={(newOrder) => updateData({ skills: newOrder })} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <Reorder.Group axis="y" values={data.skills} onReorder={(newOrder) => updateData({ skills: newOrder })} className="flex flex-col gap-6">
                             {data.skills.map((skill) => (
                                 <Reorder.Item key={skill.name} value={skill} className="p-6 bg-white border-2 border-slate-400 shadow-md rounded-3xl flex flex-col gap-4 relative">
                                     <div className="absolute left-2 top-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing text-slate-300 hover:text-slate-500 transition-colors">
