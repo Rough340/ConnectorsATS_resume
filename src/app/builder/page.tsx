@@ -9,9 +9,10 @@ import { RoleSelection } from '@/features/onboarding/RoleSelection';
 import { SectionWizard } from '@/features/builder/SectionWizard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { calculateATSScore } from '@/lib/ats-scoring';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Check, LayoutGrid } from 'lucide-react';
 import { BackButton } from '@/components/ui/BackButton';
 import { CompletionPage } from '@/features/builder/CompletionPage';
+import { allSections } from '@/features/onboarding/SectionSelection';
 
 // Import All 12 Precision Templates
 import { SophieTemplate } from '@/features/templates/layouts/SophieTemplate';
@@ -168,7 +169,54 @@ const PrintResumeContent = () => {
     }
 };
 
+/**
+ * 🔘 SelectAllToggle Component
+ * Premium circular toggle for selecting all resume sections.
+ */
+const SelectAllToggle = ({ isSelected, onClick }: { isSelected: boolean, onClick: () => void }) => {
+    return (
+        <button 
+            onClick={onClick}
+            className="flex flex-col items-center gap-2 group transition-all w-24"
+        >
+            <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-500 border-2 ${
+                isSelected 
+                    ? 'bg-emerald-500 border-emerald-400 shadow-[0_10px_30px_rgba(16,185,129,0.3)]' 
+                    : 'bg-white/40 glass border-slate-200 hover:border-blue-400 hover:bg-white hover:shadow-xl'
+            }`}>
+                <AnimatePresence mode="wait">
+                    {isSelected ? (
+                        <motion.div
+                            key="check"
+                            initial={{ scale: 0, rotate: -45 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            exit={{ scale: 0, rotate: 45 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                        >
+                            <Check className="w-8 h-8 text-white stroke-[4px]" />
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            key="text"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="flex items-center justify-center"
+                        >
+                             <LayoutGrid className="w-6 h-6 text-slate-300 group-hover:text-blue-500 transition-colors" />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+            <span className={`text-[9px] font-black uppercase tracking-widest transition-colors ${isSelected ? 'text-emerald-600' : 'text-slate-400 group-hover:text-blue-600'}`}>
+                {isSelected ? 'All Selected' : 'Select All'}
+            </span>
+        </button>
+    );
+};
+
 export default function BuilderPage() {
+  const { data, updateData } = useResume();
   const [step, setStep] = useState<'template' | 'sections' | 'role' | 'form' | 'final'>('template');
   const [mounted, setMounted] = useState(false);
 
@@ -193,6 +241,28 @@ export default function BuilderPage() {
           </div>
         );
       case 'sections':
+        const optionalIds = allSections.filter(s => !s.mandatory).map(s => s.id);
+        const mandatoryIds = allSections.filter(s => s.mandatory).map(s => s.id);
+        const coreIds = [...mandatoryIds, 'experience']; // User requested experience stays selected
+        const allIds = allSections.map(s => s.id);
+        
+        const areAllSelected = allIds.every(id => data.selectedSections.includes(id));
+        
+        const handleToggleAll = () => {
+            if (areAllSelected) {
+                // Toggling OFF: Back to mandatory + experience
+                updateData({ selectedSections: coreIds });
+            } else {
+                // Toggling ON: Select EVERY default section
+                const newSections = [...allIds];
+                // Sort sections based on the priority order defined in allSections
+                newSections.sort((a, b) => 
+                    allSections.findIndex(s => s.id === a) - allSections.findIndex(s => s.id === b)
+                );
+                updateData({ selectedSections: newSections });
+            }
+        };
+
         return (
           <div className="flex flex-col gap-10 flex-1 min-h-0">
             <header className="flex flex-col gap-3">
@@ -203,8 +273,18 @@ export default function BuilderPage() {
                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-600">Step 02</span>
                 </div>
               </div>
-              <h1 className="text-6xl font-black tracking-tighter uppercase leading-[0.9]">Define<br />Flow.</h1>
-              <p className="text-slate-400 font-bold text-lg max-w-sm tracking-tight leading-snug">Personalize your journey by selecting the sections that highlight your strengths.</p>
+              <div className="flex items-end justify-between gap-8">
+                <div className="flex flex-col gap-3">
+                    <h1 className="text-6xl font-black tracking-tighter uppercase leading-[0.9]">Define<br />Flow.</h1>
+                    <p className="text-slate-400 font-bold text-lg max-w-sm tracking-tight leading-snug">Personalize your journey by selecting the sections that highlight your strengths.</p>
+                </div>
+                <div className="pb-2">
+                    <SelectAllToggle 
+                        isSelected={areAllSelected} 
+                        onClick={handleToggleAll} 
+                    />
+                </div>
+              </div>
             </header>
             <SectionSelection onContinueAction={() => setStep('role')} />
           </div>

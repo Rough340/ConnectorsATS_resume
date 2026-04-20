@@ -15,8 +15,8 @@ export const WorkspaceLayout = ({ children, preview, hideSidebarScroll }: Worksp
     <div className="min-h-screen bg-[#F7F3EE] text-slate-900 selection:bg-orange-50">
       <Navbar />
       
-      <main className="pt-24 pb-12 px-8 h-screen flex flex-col items-center">
-        <div className="w-full h-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 items-start overflow-hidden">
+      <main className="pt-[120px] pb-4 px-8 h-screen flex flex-col items-center">
+        <div className="w-full flex-1 min-h-0 max-w-[1400px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 items-start overflow-hidden">
           
           {/* Left Panel: Input Tray (Glassmorphic) */}
           <div className={`h-full pr-6 custom-scrollbar flex flex-col gap-8 ${

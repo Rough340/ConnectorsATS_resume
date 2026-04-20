@@ -35,7 +35,7 @@ export const TemplateGrid = ({ onSelectAction }: { onSelectAction: () => void })
   };
 
   return (
-    <div className="flex flex-col h-full bg-transparent max-w-4xl mx-auto overflow-hidden">
+    <div className="flex flex-col flex-1 min-h-0 bg-transparent max-w-4xl mx-auto overflow-hidden">
       {/* 📜 Scrollable Template Grid Container - flex-1 expands to fill space */}
       <div 
         className="flex-1 overflow-y-auto pr-4 custom-scrollbar-grid pb-20"
