@@ -28,7 +28,7 @@ export const Footer = () => {
                         <div className="flex items-center gap-4 mt-2">
                              <img 
                                 src="/brand-logo.png?v=2" 
-                                alt="Connectors Logo" 
+                                alt="ConnectorsATS Logo" 
                                 className="h-10 w-auto object-contain"
                             />
                              <div className="h-6 w-[1px] bg-slate-800" />
@@ -66,7 +66,7 @@ export const Footer = () => {
                 {/* Bottom Bar */}
                 <div className="mt-8 pt-4 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-6">
                     <p className="text-slate-500 text-[11px] font-bold uppercase tracking-widest">
-                        © 2026 Connectors. All rights reserved.
+                        © 2026 ConnectorsATS. All rights reserved.
                     </p>
                     <div className="flex items-center gap-8">
                         <a href="#" className="text-slate-600 hover:text-slate-400 transition-colors text-[10px] font-bold uppercase tracking-widest">Privacy Policy</a>

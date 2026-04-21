@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Download, ArrowLeft, Sparkles, FileText, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
 
 interface CompletionPageProps {
   preview: React.ReactNode;
@@ -24,22 +25,23 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
   };
 
   return (
-    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex flex-col lg:h-screen lg:max-h-screen overflow-y-auto lg:overflow-y-hidden no-print">
-      <div className="relative z-[110]">
-        <Navbar />
-      </div>
+    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] overflow-y-auto no-print">
+      <div className="min-h-full flex flex-col relative w-full">
+        <div className="relative z-[110]">
+          <Navbar />
+        </div>
       {/* 🎭 Elegant Background Elements - Truly Fixed */}
       <div className="fixed top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full pt-32 lg:pt-36 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
+        <div className="flex-1 flex flex-col lg:flex-row w-full h-auto pt-20 lg:pt-24 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
         
         {/* 📄 Left Panel: Large High-Fidelity Preview */}
         <motion.div 
           initial={{ opacity: 0, x: -50, scale: 0.9 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full lg:w-[45%] h-[108vh] min-h-[720px] lg:h-full lg:max-h-[90vh] flex items-center justify-center p-4 lg:p-8"
+          className="w-full lg:w-[45%] h-[108vh] min-h-[720px] lg:h-[560px] flex items-center justify-center p-4 lg:p-8"
         >
           <div className="w-full h-full relative group perspective-2000">
             {/* Architectural Shadow */}
@@ -80,7 +82,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
                initial={{ scale: 0 }}
                animate={{ scale: 1 }}
                transition={{ type: 'spring', damping: 10, stiffness: 100, delay: 0.5 }}
-               className="w-20 h-20 rounded-[2rem] bg-emerald-500 flex items-center justify-center shadow-[0_20px_40px_rgba(16,185,129,0.3)] mb-4"
+               className="w-20 h-20 rounded-[2rem] bg-emerald-500 flex items-center justify-center shadow-[0_20px_40px_rgba(16,185,129,0.3)] mb-4 lg:mt-6 lg:ml-8"
             >
               <CheckCircle2 className="w-10 h-10 text-white" />
             </motion.div>
@@ -173,17 +175,9 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
           background: rgba(0, 0, 0, 0.1);
           border-radius: 10px;
         }
-
-        @media (min-width: 1024px) {
-          ::-webkit-scrollbar {
-            display: none;
-          }
-          * {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-          }
-        }
       `}</style>
+        <Footer />
+      </div>
     </div>
   );
 };

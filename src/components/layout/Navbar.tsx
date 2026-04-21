@@ -27,7 +27,7 @@ export const Navbar = () => {
                     <div className="flex items-center order-1 md:order-none">
                         <img 
                             src="/header-logo.png" 
-                            alt="Connectors Logo" 
+                            alt="ConnectorsATS Logo" 
                             className="h-[67px] md:h-[84px] w-auto object-contain"
                         />
                     </div>
