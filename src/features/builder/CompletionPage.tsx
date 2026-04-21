@@ -39,7 +39,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
           initial={{ opacity: 0, x: -50, scale: 0.9 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full lg:w-[45%] h-[60vh] min-h-[400px] lg:h-full lg:max-h-[90vh] flex items-center justify-center p-4 lg:p-8"
+          className="w-full lg:w-[45%] h-[108vh] min-h-[720px] lg:h-full lg:max-h-[90vh] flex items-center justify-center p-4 lg:p-8"
         >
           <div className="w-full h-full relative group perspective-2000">
             {/* Architectural Shadow */}
