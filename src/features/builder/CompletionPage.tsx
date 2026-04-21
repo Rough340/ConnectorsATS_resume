@@ -101,8 +101,8 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
           </p>
 
           {/* Action Center */}
-          <div className="flex flex-col gap-6 w-full max-w-sm">
-            <div className="relative group">
+          <div className="flex flex-col gap-6 w-full">
+            <div className="relative group w-full max-w-sm">
               <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
               <Button 
                 onClick={handleDownload}
@@ -123,7 +123,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
               </Button>
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center gap-6">
+            <div className="flex flex-col lg:flex-row items-center gap-10">
               <div className="relative group w-full max-w-sm">
                 <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
                 <Button 
@@ -148,7 +148,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
 
             <button 
               onClick={onBackToEdit}
-              className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group self-center lg:self-start"
+              className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group self-center lg:self-start w-full max-w-sm"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Back to Editor
