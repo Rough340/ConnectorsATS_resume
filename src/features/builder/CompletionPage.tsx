@@ -34,7 +34,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
       <div className="fixed top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
 
-        <div className="flex-1 flex flex-col lg:flex-row w-full h-auto pt-20 lg:pt-24 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
+        <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-screen pt-20 lg:pt-24 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
         
         {/* 📄 Left Panel: Large High-Fidelity Preview */}
         <motion.div 
@@ -47,7 +47,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
             {/* Architectural Shadow */}
             <div className="absolute inset-0 bg-slate-900/10 blur-3xl transform scale-95 translate-y-12 -z-10 opacity-40 group-hover:opacity-60 transition-opacity duration-700" />
             
-            <div className="w-full h-full bg-white rounded-[3rem] shadow-2xl overflow-y-auto custom-scrollbar-preview border-2 border-slate-200/50 hover:shadow-[0_32px_80px_rgba(0,0,0,0.15)] transition-all duration-700 hover:-translate-y-2">
+            <div className="w-full h-full bg-white rounded-[3rem] shadow-2xl overflow-y-auto no-scrollbar border-2 border-slate-200/50 hover:shadow-[0_32px_80px_rgba(0,0,0,0.15)] transition-all duration-700 hover:-translate-y-2">
               <div className="p-1 origin-top scale-[1.02]">
                 {preview}
               </div>
@@ -164,16 +164,20 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
       </div>
 
       <style jsx global>{`
+        body {
+          overflow-y: hidden !important;
+        }
+
         .perspective-2000 {
           perspective: 2000px;
         }
 
-        .custom-scrollbar-preview::-webkit-scrollbar {
-          width: 5px;
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
         }
-        .custom-scrollbar-preview::-webkit-scrollbar-thumb {
-          background: rgba(0, 0, 0, 0.1);
-          border-radius: 10px;
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
         }
       `}</style>
         <Footer />
