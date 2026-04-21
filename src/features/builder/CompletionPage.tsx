@@ -67,9 +67,9 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
             <motion.img 
               src="/brand-logo.png" 
               initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 0.05, scale: 1.1 }}
+              animate={{ opacity: 0.2, scale: 1.1 }}
               transition={{ duration: 2, ease: "easeOut" }}
-              className="absolute top-1/2 left-1/2 lg:left-0 -translate-x-1/2 lg:-translate-x-1/4 -translate-y-1/2 w-[500px] max-w-none h-auto object-contain pointer-events-none opacity-[0.05]"
+              className="absolute top-1/2 left-1/2 lg:left-0 -translate-x-1/2 lg:-translate-x-1/4 -translate-y-1/2 w-[500px] max-w-none h-auto object-contain pointer-events-none opacity-[0.2]"
               alt=""
             />
             <div className="flex flex-col items-center lg:items-start gap-4 p-2 relative z-10">
