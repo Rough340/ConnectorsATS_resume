@@ -111,6 +111,16 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
               </Button>
             </div>
 
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+              <Button 
+                onClick={() => window.open('#', '_blank')}
+                className="w-full h-20 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.25em] text-sm shadow-2xl hover:scale-[1.02] transition-all active:scale-[0.98] relative flex items-center justify-center gap-4"
+              >
+                Connect to ConnectorsATS
+              </Button>
+            </div>
+
             <button 
               onClick={onBackToEdit}
               className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group"
