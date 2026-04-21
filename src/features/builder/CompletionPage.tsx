@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Download, ArrowLeft, Sparkles, FileText, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Navbar } from '@/components/layout/Navbar';
 
 interface CompletionPageProps {
   preview: React.ReactNode;
@@ -23,12 +24,15 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
   };
 
   return (
-    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex overflow-y-auto lg:overflow-hidden no-print">
+    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex flex-col overflow-y-auto lg:overflow-hidden no-print">
+      <div className="relative z-[110]">
+        <Navbar />
+      </div>
       {/* 🎭 Elegant Background Elements - Truly Fixed */}
       <div className="fixed top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full p-6 lg:p-12 gap-12 lg:gap-16 items-center lg:justify-center relative z-10">
+      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full pt-32 lg:pt-32 p-6 lg:p-12 gap-12 lg:gap-16 items-center lg:justify-center relative z-10">
         
         {/* 📄 Left Panel: Large High-Fidelity Preview */}
         <motion.div 
