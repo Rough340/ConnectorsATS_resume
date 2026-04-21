@@ -3,7 +3,7 @@
 import React from 'react';
 import { ResumeData } from '@/context/ResumeContext';
 import { CustomSectionsRenderer } from '../components/CustomSectionsRenderer';
-import { MapPin, Mail, Phone, Globe, User, Briefcase, GraduationCap, Rocket, Quote, Link, Heart, Award, BookOpen } from 'lucide-react';
+import { MapPin, Mail, Phone, Globe, User, Briefcase, GraduationCap, Rocket, Quote, Link, Heart, Award, BookOpen, LayoutGrid } from 'lucide-react';
 
 export const SophieTemplate = ({ data }: { data: ResumeData }) => {
   const isSelected = (id: string) => (data?.selectedSections || []).includes(id);

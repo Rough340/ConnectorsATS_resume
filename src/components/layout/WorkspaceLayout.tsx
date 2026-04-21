@@ -2,6 +2,7 @@
 
 import React, { ReactNode } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface WorkspaceLayoutProps {
@@ -15,8 +16,8 @@ export const WorkspaceLayout = ({ children, preview, hideSidebarScroll }: Worksp
     <div className="min-h-screen bg-[#F7F3EE] text-slate-900 selection:bg-orange-50">
       <Navbar />
       
-      <main className="pt-[120px] pb-4 px-8 h-screen flex flex-col items-center">
-        <div className="w-full flex-1 min-h-0 max-w-[1400px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 items-start overflow-hidden">
+      <main className="pt-[120px] flex flex-col items-center">
+        <div className="w-full h-[calc(100vh-120px)] max-w-[1400px] grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 items-start overflow-hidden px-8 pb-4">
           
           {/* Left Panel: Input Tray (Glassmorphic) */}
           <div className={`h-full pr-6 custom-scrollbar flex flex-col gap-8 ${
@@ -52,6 +53,8 @@ export const WorkspaceLayout = ({ children, preview, hideSidebarScroll }: Worksp
           
         </div>
       </main>
+
+      <Footer />
 
       <style jsx global>{`
         .custom-scrollbar::-webkit-scrollbar {

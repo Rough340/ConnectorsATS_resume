@@ -136,7 +136,7 @@ export const EthanTemplate = ({ data }: { data: ResumeData }) => {
           </div>
         ))}
 
-              <CustomSectionsRenderer data={data} renderSection={(id, title, content) => renderSection(id, title, content, false)} />
+              <CustomSectionsRenderer data={data} renderSection={(id, title, content) => renderSection(id, title, content)} />
 
         {renderSection('skills', 'Core Competencies', (
           <div className="grid grid-cols-2 gap-x-20 gap-y-6 pt-2 font-sans">

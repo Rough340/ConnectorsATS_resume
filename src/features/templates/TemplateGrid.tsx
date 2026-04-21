@@ -40,7 +40,7 @@ export const TemplateGrid = ({ onSelectAction }: { onSelectAction: () => void })
       <div 
         className="flex-1 overflow-y-auto pr-4 custom-scrollbar-grid pb-20"
       >
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
           {templates.map((template, idx) => (
             <motion.div
               key={template.id}
@@ -48,13 +48,13 @@ export const TemplateGrid = ({ onSelectAction }: { onSelectAction: () => void })
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.05 }}
               onClick={() => handleSelect(template.id)}
-              className={`group relative cursor-pointer clay p-4 bg-white dark:bg-slate-800 transition-all duration-500 border-2 ${
+              className={`group relative cursor-pointer clay p-3 md:p-4 bg-white dark:bg-slate-800 transition-all duration-500 border-2 flex flex-row md:flex-col gap-4 md:gap-0 ${
                 data.templateId === template.id 
-                  ? 'border-blue-500 shadow-xl scale-[1.02]' 
+                  ? 'border-blue-500 shadow-xl scale-[1.01] md:scale-[1.02]' 
                   : 'border-slate-300 hover:border-blue-300'
               }`}
             >
-              <div className="aspect-[3/4] bg-slate-100 dark:bg-slate-900 rounded-2xl overflow-hidden shadow-inner flex flex-col relative border border-slate-300">
+               <div className="w-24 h-24 md:w-full md:h-auto md:aspect-[3/4] shrink-0 bg-slate-100 dark:bg-slate-900 rounded-xl md:rounded-2xl overflow-hidden shadow-inner flex flex-col relative border border-slate-300">
                  <TemplateMini type={template.type} />
                 
                  {data.templateId === template.id && (
@@ -69,7 +69,7 @@ export const TemplateGrid = ({ onSelectAction }: { onSelectAction: () => void })
                  }`} />
               </div>
               
-              <div className="mt-5 flex flex-col gap-1 px-1">
+              <div className="mt-0 md:mt-5 flex flex-col gap-1.5 md:gap-1 px-1 justify-center">
                 <h3 className="font-black text-xs uppercase tracking-wider text-slate-800">{template.name}</h3>
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{template.category} Premium</span>
               </div>
