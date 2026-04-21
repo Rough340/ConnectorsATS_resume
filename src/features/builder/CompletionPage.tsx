@@ -23,19 +23,19 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
   };
 
   return (
-    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex overflow-hidden no-print">
-      {/* 🎭 Elegant Background Elements */}
-      <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
+    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex overflow-y-auto lg:overflow-hidden no-print">
+      {/* 🎭 Elegant Background Elements - Truly Fixed */}
+      <div className="fixed top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
+      <div className="fixed bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="flex-1 flex flex-col lg:flex-row w-full h-full p-6 lg:p-12 gap-8 lg:gap-16 items-center justify-center relative z-10">
+      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full p-6 lg:p-12 gap-12 lg:gap-16 items-center lg:justify-center relative z-10">
         
         {/* 📄 Left Panel: Large High-Fidelity Preview */}
         <motion.div 
           initial={{ opacity: 0, x: -50, scale: 0.9 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full lg:w-[45%] h-full max-h-[90vh] flex items-center justify-center p-4 lg:p-8"
+          className="w-full lg:w-[45%] h-[60vh] min-h-[400px] lg:h-full lg:max-h-[90vh] flex items-center justify-center p-4 lg:p-8"
         >
           <div className="w-full h-full relative group perspective-2000">
             {/* Architectural Shadow */}
