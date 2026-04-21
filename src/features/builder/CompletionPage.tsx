@@ -123,35 +123,38 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
               </Button>
             </div>
 
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
-              <Button 
-                onClick={() => window.open('#', '_blank')}
-                className="w-full h-20 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.25em] text-sm shadow-2xl hover:scale-[1.02] transition-all active:scale-[0.98] relative flex items-center justify-center gap-4"
-              >
-                Connect to ConnectorsATS
-              </Button>
+            <div className="flex flex-col lg:flex-row items-center gap-6">
+              <div className="relative group w-full max-w-sm">
+                <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+                <Button 
+                  onClick={() => window.open('#', '_blank')}
+                  className="w-full h-20 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.25em] text-sm shadow-2xl hover:scale-[1.02] transition-all active:scale-[0.98] relative flex items-center justify-center gap-4"
+                >
+                  Connect to ConnectorsATS
+                </Button>
+              </div>
+
+              {/* Footer Encouragement - Now alongside the Connect button */}
+              <div className="flex items-center gap-4 py-6 px-8 bg-white/50 backdrop-blur-md rounded-3xl border border-white/20 shadow-sm self-center lg:self-start whitespace-nowrap">
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                  <PartyPopper className="w-5 h-5 text-blue-600" />
+                </div>
+                <p className="text-xs font-bold text-slate-600 tracking-tight leading-tight">
+                  Good luck with your application!<br />
+                  <span className="text-blue-500">You&#39;ve got this.</span>
+                </p>
+              </div>
             </div>
 
             <button 
               onClick={onBackToEdit}
-              className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group"
+              className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group self-center lg:self-start"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Back to Editor
             </button>
           </div>
 
-          {/* Footer Encouragement */}
-          <div className="mt-8 flex items-center gap-4 py-6 px-8 bg-white/50 backdrop-blur-md rounded-3xl border border-white/20 shadow-sm self-center lg:self-start">
-             <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                <PartyPopper className="w-5 h-5 text-blue-600" />
-             </div>
-             <p className="text-xs font-bold text-slate-600 tracking-tight leading-tight">
-               Good luck with your application!<br />
-               <span className="text-blue-500">You&#39;ve got this.</span>
-             </p>
-          </div>
         </motion.div>
       </div>
 
