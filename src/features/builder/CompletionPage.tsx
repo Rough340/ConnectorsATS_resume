@@ -24,7 +24,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
   };
 
   return (
-    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex flex-col overflow-y-auto lg:overflow-hidden no-print">
+    <div className="fixed inset-0 bg-[#F7F3EE] z-[100] flex flex-col lg:h-screen lg:max-h-screen overflow-y-auto lg:overflow-y-hidden no-print">
       <div className="relative z-[110]">
         <Navbar />
       </div>
@@ -125,7 +125,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10">
               <div className="flex flex-col gap-6 w-full lg:w-96">
-                <div className="relative group w-full">
+                <div className="relative group w-full lg:w-96 flex-shrink-0">
                   <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
                   <Button 
                     onClick={() => window.open('#', '_blank')}
@@ -172,6 +172,16 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
         .custom-scrollbar-preview::-webkit-scrollbar-thumb {
           background: rgba(0, 0, 0, 0.1);
           border-radius: 10px;
+        }
+
+        @media (min-width: 1024px) {
+          ::-webkit-scrollbar {
+            display: none;
+          }
+          * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
         }
       `}</style>
     </div>
