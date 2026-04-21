@@ -32,7 +32,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
       <div className="fixed top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full pt-32 lg:pt-52 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
+      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full pt-32 lg:pt-60 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
         
         {/* 📄 Left Panel: Large High-Fidelity Preview */}
         <motion.div 
