@@ -32,7 +32,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
       <div className="fixed top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-orange-100/30 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full pt-32 lg:pt-60 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
+      <div className="flex-1 flex flex-col lg:flex-row w-full h-auto min-h-full pt-32 lg:pt-36 p-6 lg:p-12 gap-12 lg:gap-16 items-center relative z-10">
         
         {/* 📄 Left Panel: Large High-Fidelity Preview */}
         <motion.div 
@@ -123,19 +123,30 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
               </Button>
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center gap-10">
-              <div className="relative group w-full lg:w-96 flex-shrink-0">
-                <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
-                <Button 
-                  onClick={() => window.open('#', '_blank')}
-                  className="w-full h-20 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.25em] text-sm shadow-2xl hover:scale-[1.02] transition-all active:scale-[0.98] relative flex items-center justify-center gap-4"
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10">
+              <div className="flex flex-col gap-6 w-full lg:w-96">
+                <div className="relative group w-full">
+                  <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+                  <Button 
+                    onClick={() => window.open('#', '_blank')}
+                    className="w-full h-20 bg-slate-900 text-white rounded-[2rem] font-black uppercase tracking-[0.25em] text-sm shadow-2xl hover:scale-[1.02] transition-all active:scale-[0.98] relative flex items-center justify-center gap-4"
+                  >
+                    Connect to ConnectorsATS
+                  </Button>
+                </div>
+
+                {/* Back to Editor - Now above Good Luck on mobile, below Connect on desktop */}
+                <button 
+                  onClick={onBackToEdit}
+                  className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group self-center lg:self-start w-full mb-12 lg:mb-0"
                 >
-                  Connect to ConnectorsATS
-                </Button>
+                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                  Back to Editor
+                </button>
               </div>
 
-              {/* Footer Encouragement - Now alongside the Connect button */}
-              <div className="flex items-center gap-4 py-6 px-8 bg-white/50 backdrop-blur-md rounded-3xl border border-white/20 shadow-sm self-center lg:self-start whitespace-nowrap">
+              {/* Footer Encouragement - Now alongside the Connect/Back stack on desktop */}
+              <div className="flex items-center gap-4 py-6 px-8 bg-white/50 backdrop-blur-md rounded-3xl border border-white/20 shadow-sm self-center lg:self-start whitespace-nowrap mb-20 lg:mb-0">
                 <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
                   <PartyPopper className="w-5 h-5 text-blue-600" />
                 </div>
@@ -145,14 +156,6 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
                 </p>
               </div>
             </div>
-
-            <button 
-              onClick={onBackToEdit}
-              className="flex items-center justify-center gap-3 text-slate-400 hover:text-slate-900 font-black uppercase tracking-[0.2em] text-[10px] transition-all group self-center lg:self-start w-full max-w-sm"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              Back to Editor
-            </button>
           </div>
 
         </motion.div>
