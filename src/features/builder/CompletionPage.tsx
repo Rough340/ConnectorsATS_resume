@@ -91,7 +91,6 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
               </h1>
             </div>
           </div>
-        </div>
 
           <p className="text-xl lg:text-2xl font-medium text-slate-500 leading-snug max-w-md text-center lg:text-left tracking-tight">
             We&#39;ve polished every detail. Your professional story is now captured in a high-fidelity visual framework.
