@@ -102,7 +102,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
 
           {/* Action Center */}
           <div className="flex flex-col gap-6 w-full">
-            <div className="relative group w-full max-w-sm">
+            <div className="relative group w-full lg:w-96 flex-shrink-0">
               <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
               <Button 
                 onClick={handleDownload}
@@ -124,7 +124,7 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
             </div>
 
             <div className="flex flex-col lg:flex-row items-center gap-10">
-              <div className="relative group w-full max-w-sm">
+              <div className="relative group w-full lg:w-96 flex-shrink-0">
                 <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
                 <Button 
                   onClick={() => window.open('#', '_blank')}
