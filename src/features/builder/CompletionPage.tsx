@@ -60,19 +60,18 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full lg:w-[45%] flex flex-col items-center lg:items-start gap-10 lg:pl-12"
+          className="w-full lg:w-[45%] flex flex-col items-center lg:items-start gap-10 lg:pl-12 relative"
         >
-          {/* Status Indicator & Watermark */}
-          <div className="flex flex-col items-center lg:items-start gap-4 relative">
-            <motion.img 
-              src="/brand-logo.png" 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 0.2, scale: 1.1 }}
-              transition={{ duration: 2, ease: "easeOut" }}
-              className="absolute top-1/2 left-1/2 lg:left-0 -translate-x-1/2 lg:-translate-x-1/4 -translate-y-1/2 w-[500px] max-w-none h-auto object-contain pointer-events-none opacity-[0.2]"
-              alt=""
-            />
-            <div className="flex flex-col items-center lg:items-start gap-4 p-2 relative z-10">
+          {/* Brand Logo Watermark - Centered in Right Panel for Desktop */}
+          <motion.img 
+            src="/brand-logo.png" 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 0.2, scale: 1.1 }}
+            transition={{ duration: 2, ease: "easeOut" }}
+            className="absolute top-[18%] lg:top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] lg:w-[700px] max-w-none h-auto object-contain pointer-events-none opacity-[0.2] -z-10"
+            alt=""
+          />
+          <div className="flex flex-col items-center lg:items-start gap-4 p-2 relative z-10">
             <motion.div
                initial={{ scale: 0 }}
                animate={{ scale: 1 }}
@@ -91,8 +90,6 @@ export const CompletionPage = ({ preview, onBackToEdit }: CompletionPageProps) =
                 Your Resume<br />is Ready.
               </h1>
             </div>
-          </div>
-        </div>
 
           <p className="text-xl lg:text-2xl font-medium text-slate-500 leading-snug max-w-md text-center lg:text-left tracking-tight">
             We&#39;ve polished every detail. Your professional story is now captured in a high-fidelity visual framework.
